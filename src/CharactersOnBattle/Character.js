@@ -1,4 +1,5 @@
 import Hud from '../Hud.js'
+import Mod from '../Mod.js'
 import State from './States.js'
 /**
  * Clase que representa un personaje
@@ -325,7 +326,8 @@ preUpdate(time, delta)
     }
     setAV(amount)
     {
-        if(amount >= 0) this.actionValue = amount;
+        this.actionValue += amount;
+        if (this.actionValue < 0) this.actionValue = 0;
     }
     getactionsThisBattle()
     {

@@ -26,6 +26,7 @@ export default class Object extends Phaser.GameObjects.Sprite
         this.scene.physics.add.overlap(this, this.player, () =>
         {
             this.player.addObject(this);
+            this.container.destroy();
             this.destroy();
         });
 

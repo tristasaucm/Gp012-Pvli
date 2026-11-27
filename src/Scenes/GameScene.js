@@ -2,6 +2,7 @@ import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.j
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Hud from '../Hud.js'
+import GameManager from '../GameManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -25,10 +26,11 @@ constructor(){
     this.waitingSkill = false;
     this.waitingTarget = false;
 }
-init({posmazX = 100,posmazY = 300,data}){
+init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     //Posicion actual de la mazmorra
     this.posmazX = posmazX;
     this.posmazY = posmazY;
+    this.sala = currentSala;
     //console.log(this.posmazX);
     //console.log(this.posmazY);
     // Lista de los personajes
@@ -73,8 +75,10 @@ create(){
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
 
+    GameManager.Instance.SetEmotionsQueue(this.emotionsQueue);
+    GameManager.Instance.SetEnemiesQueue(this.enemiesQueue);
     // Crea las barras de vida
-    this.hud.createHealthBars(this.charactersQueue);
+    this.hud.createHealthBars();
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
@@ -161,7 +165,7 @@ nextCharactersTurn()
     this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
     if (this.charactersQueue[0].isEnemy()) this.hud.setTurnoRival();
     else this.hud.setTurnoJugador();
-    this.hud.updateHealthBars(this.charactersQueue);
+    this.hud.updateHealthBars();
     
     if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
     else{
@@ -174,7 +178,7 @@ cleanDeadCharacters() {
     const processQueue = (queue) => {
         return queue.filter(character => {
             if (!character.isAlive()) {
-                this.hud.updateHealthBars(this.charactersQueue);
+                this.hud.updateHealthBars();
                 // Destruye el sprite / objeto visual en Phaser para que desaparezca
                 if (character.active) {
                     character.play(character.dieAnim);
@@ -364,7 +368,7 @@ addVictoryPanel(){
         botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
     });
     botonReturnDungeon.on("pointerdown",()=>{
-          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
+          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY,nextSala: true,battle:true});
     });
 }
 addLosePanel(){
@@ -413,7 +417,7 @@ addLosePanel(){
         botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
     });
     botonReturnDungeon.on("pointerdown",()=>{
-          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
+          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY,nextSala: sala });
     });
 }
 }

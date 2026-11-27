@@ -2,7 +2,7 @@
  * Clase que representa un enemigo
  * @extends Phaser.GameObjects.Sprite
  */
-export default class Player extends Phaser.GameObjects.Sprite {
+export default class CombatManager{
 /**
 	 * Constructor de Player
 	 * @param {Scene} scene Escena en la que aparecerá el player

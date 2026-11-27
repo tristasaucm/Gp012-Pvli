@@ -1,4 +1,12 @@
 { "compressionlevel":-1,
+ "editorsettings":
+    {
+     "export":
+        {
+         "format":"json",
+         "target":"Sala1.tmj"
+        }
+    },
  "height":20,
  "infinite":false,
  "layers":[
@@ -62,6 +70,18 @@
                  "width":0,
                  "x":205,
                  "y":329.666666666667
+                }, 
+                {
+                 "height":43.6647173489279,
+                 "id":5,
+                 "name":"Atras",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":15.9410872861165,
+                 "x":111.587611002816,
+                 "y":284.167208143816
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -101,7 +121,7 @@
          "y":0
         }],
  "nextlayerid":4,
- "nextobjectid":5,
+ "nextobjectid":6,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

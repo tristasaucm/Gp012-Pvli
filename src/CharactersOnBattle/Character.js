@@ -1,4 +1,5 @@
 import Hud from '../Hud.js'
+import Mod from '../Mod.js'
 import State from './States.js'
 /**
  * Clase que representa un personaje

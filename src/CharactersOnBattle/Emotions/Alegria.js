@@ -50,12 +50,12 @@ export default class Alegria extends Character
     // Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen.  (Sube la barra de “locura”)
     Ultimate(scene)
     {
-        this.felicidad = new State('Felicidad', 'Attack', 20, 3);
+        this.felicidad = new State('Felicidad', 'Attack', 50, 3);
         scene.emotionsQueue.forEach(emotion => {
             emotion.setAV(0);
             emotion.addPositiveState(this.felicidad);
-            scene.nextCharactersTurn();
         })
+        scene.nextCharactersTurn();
     }
     preUpdate(time, delta)
     {

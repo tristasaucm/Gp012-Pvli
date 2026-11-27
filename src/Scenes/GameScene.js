@@ -123,6 +123,9 @@ create(){
 actualTurn()
 {
     console.log (this.charactersQueue);
+    this.charactersQueue.forEach(element => {
+        console.log(element.constructor.name, element.getCurrentAV());
+    }); 
     if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
     {
         console.log ("[TURNO ENEMIGO]");
@@ -261,62 +264,24 @@ showButtonSkills()
     this.hud.changeBasicButtonFunction(() => {
         this.waitingSkill = false;
         this.waitingTarget = true;
+        this.charactersQueue[0].subtractStatesTurns();
         this.charactersQueue[0].BasicAttack(this);
     });
     /* == BOTÓN HABILIDAD == */
     this.hud.changeHabilityButtonFunction(() => {
         this.waitingSkill = false;
         this.waitingTarget = true;
+        this.charactersQueue[0].subtractStatesTurns();
         this.charactersQueue[0].Skill(this);
     });
     /* == BOTÓN DEFINITIVA == */
     this.hud.changeDefinitiveButtonFunction(() => {
         this.waitingSkill = false;
         this.waitingTarget = true;
+        this.charactersQueue[0].subtractStatesTurns();
         this.charactersQueue[0].Ultimate(this);
     });
 }
-/*
-chooseTarget()
-{
-    this.enemiesQueue.forEach(enemy => {
-
-        enemy.removeAllListeners("pointerdown");
-        enemy.setInteractive();
-
-        enemy.once("pointerdown", () => 
-        {
-            this.selectedEnemy = enemy;
-            this.waitingTarget = false;
-
-            this.enemiesQueue.forEach(e => {
-                e.disableInteractive();
-                e.removeAllListeners("pointerdown");
-            });
-
-            this.hud.disableSkillButtons();
-
-            const enemy1 = this.selectedEnemy;
-
-            enemy1.once('animationcomplete', () =>
-            {
-                enemy1.play(enemy1.idleAnim);
-                this.nextCharactersTurn();
-            });
-            this.charactersQueue[0].doSomethingPlayer(enemy1);
-            enemy1.play(enemy1.hurtAnim);
-
-            return enemy1;
-            
-            if (!this.selectedEnemy.isAlive())
-            {
-                this.selectedEnemy.dieAnim();
-            }
-            
-        });
-    });
-} 
-*/
 
 chooseEnemy(callback)
 {

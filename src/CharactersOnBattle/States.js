@@ -1,7 +1,8 @@
 /**
  * Clase que crea los estados positivos y negativos para cada personaje
  */
-export default class State{
+export default class State extends StateManager
+{
 
     constructor(id, stat, amount, turns)
     {
@@ -27,6 +28,10 @@ export default class State{
     getTurns()
     {
         return this.turns;
+    }
+    setTurns(amount)
+    {
+        this.turns += amount;
     }
     isApplied()
     {

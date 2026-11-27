@@ -80,20 +80,21 @@ preUpdate(time, delta)
     takeDamage (damage)
     {
         this.Health -= damage;
-        this.flashRed();
         this.showDamage(damage);
 
         if (this.Health < 0) this.Health = 0;
     }
-    // El personaje se pone rojo por un instante al recibir daño
-    flashRed() 
+    // El personaje se pone de un color por un instante al recibir daño
+    flashColor(colorV) 
     {
-        this.setTint(0xff0000);
+        this.setTint(colorV);
         this.scene.time.delayedCall(150, () => {this.clearTint();});
     }
     // Enseña el daño recibido
     showDamage(damage) 
     {
+        this.flashColor("#ff3333"); 
+
         let damageText = this.scene.add.text
         (
             this.x,
@@ -180,6 +181,7 @@ preUpdate(time, delta)
     }
 
     /* === ESTADOS NEGATIVOS/POSITIVOS === */
+
     addNegativeState(state) // Añadir un estado negativo
     {
         let i = 0;
@@ -189,6 +191,7 @@ preUpdate(time, delta)
         }
         if (i == this.negativeQueue.length)
         {
+            this.applyOnlyState(state);
             this.negativeQueue.push(state);
         }
     }
@@ -202,6 +205,7 @@ preUpdate(time, delta)
         if (i != this.negativeQueue.length)
         {
             this.negativeQueue.splice(i, 1);
+            this.unpplyOnlyState(state);
         }
     }
     removeAllNegativeState() // Eliminar todo los estados negativos
@@ -217,10 +221,11 @@ preUpdate(time, delta)
         }
         if (i == this.positiveQueue.length)
         {
+            this.applyOnlyState(state);
             this.positiveQueue.push(state);
         }
     }
-    removePositiveState() // Eliminar un estado positivo
+    removePositiveState(state) // Eliminar un estado positivo
     {
         let i = 0;
         while (i < this.positiveQueue.length && this.positiveQueue[i].id != state.id)
@@ -230,6 +235,7 @@ preUpdate(time, delta)
         if (i != this.positiveQueue.length)
         {
             this.positiveQueue.splice(i, 1);
+            this.unpplyOnlyState(state);
         }
     }
     removeAllPositiveState() // Eliminar todos los estados positivos
@@ -267,9 +273,50 @@ preUpdate(time, delta)
 
         return found;
     }
+    subtractStatesTurns()
+    {
+        if (this.statesEmpty()) return;
+        
+        this.positiveQueue.forEach(positiveState => 
+        {
+            if(positiveState.getTurns() == 0)
+            {
+                this.removePositiveState(positiveState);
+            }
+            else positiveState.setTurns(-1);
+        });
+        this.negativeQueue.forEach(negativeState => 
+        {
+            if(negativeState.getTurns() == 0)
+            {
+                this.removeNegativeState(negativeState);
+            }
+            else negativeState.setTurns(-1);
+        });
+    }
+    applyOnlyState(state)
+    {
+        if(state.isApplied()) return;
+        
+        if (state.stat == "Attack")
+        {
+            this.gainDamagePercentage(state.amount);
+            state.setApplied(true);
+        }
+    }
+    unpplyOnlyState(state)
+    {
+        if(!state.isApplied()) return;
+
+        if (state.stat == "Attack")
+        {
+            this.gainDamagePercentage(-state.amount);
+            state.setApplied(false);
+        }
+    }
     applyStates()
     {
-        this.positiveQueue.array.forEach(positiveState => 
+        this.positiveQueue.forEach(positiveState => 
         {
             if(!positiveState.isApplied())
             {
@@ -280,7 +327,7 @@ preUpdate(time, delta)
                 }
             }
         });
-        this.negativeQueue.array.forEach(negativeState => 
+        this.negativeQueue.forEach(negativeState => 
         {
             if(!negativeState.isApplied())
             {
@@ -292,6 +339,11 @@ preUpdate(time, delta)
             }
         });
     }
+    statesEmpty()
+    {
+        return (this.negativeQueue.length == 0 && this.positiveQueue.length == 0);
+    }
+
     /* === ESTADO DEL PERSONAJE === */
 
     // Devuelve si el personaje sigo vivo o no
@@ -325,7 +377,8 @@ preUpdate(time, delta)
     }
     setAV(amount)
     {
-        if(amount >= 0) this.actionValue = amount;
+        this.actionValue += amount;
+        if(this.actionValue < 0) this.actionValue = 0;
     }
     getactionsThisBattle()
     {

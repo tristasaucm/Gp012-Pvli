@@ -403,7 +403,7 @@ addVictoryPanel(){
         botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
     });
     botonReturnDungeon.on("pointerdown",()=>{
-          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY,nextSala: true});
+          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY,nextSala: true,battle:true});
     });
 }
 addLosePanel(){

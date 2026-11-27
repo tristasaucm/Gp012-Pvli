@@ -14,6 +14,7 @@ export default class Selection extends Phaser.Scene {
         this.posY = 0;
         //Creamos el array de las salas visitadas
         this.salasvisitadas = [];
+        this.posArray = 0;
         //Generamos la primera aleatoria
         //this.nextSala =  Phaser.Math.Between(1, 2);
         //La añadimos a las visitadas 
@@ -47,15 +48,22 @@ export default class Selection extends Phaser.Scene {
                      //Si pasamos a la siguiente sala generamos una nueva 
                 this.nextSala = Phaser.Math.Between(1, 2);
                 this.salasvisitadas.push(this.nextSala);
+                this.posArray = currentSala+1;
                 }
                
             }
             else{
                 //Si volvemos, nos ponemos donde estabas antes 
                 //Ponemos el valor de la sala anterior
-                this.nextSala = this.salasvisitadas[currentSala-1];
+                if(currentSala-1 >0){
+                    this.nextSala = this.salasvisitadas[currentSala-1];
                 this.posArray = currentSala-1;
                 this.atras = false;
+                }else {
+                    this.atras = false;
+                    this.posArray = currentSala;
+                }
+                
             }
         }else
         {
@@ -64,6 +72,7 @@ export default class Selection extends Phaser.Scene {
                 //Reseteamos las salas vistadas
                 this.salasvisitadas.length = 0;
                 this.nextSala = Phaser.Math.Between(1, 2);
+                this.posArray = 1;
                 this.salasvisitadas.push(this.nextSala);
             }else
             { //Has perdido la battalla no se que hay que hacer aqui ni porque vuelve a la mazmorra
@@ -77,7 +86,7 @@ export default class Selection extends Phaser.Scene {
         
         //Ponemos el texto para la siguiente sala
         this.sala = 'Sala'+this.nextSala;
-        console.log(this.salasvisitadas.length);
+        console.log(this.posArray);
 
     }
     preload()

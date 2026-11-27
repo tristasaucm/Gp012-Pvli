@@ -1,39 +1,64 @@
+import Mod from '../Mod.js';
+
 /**
  * Clase que crea los estados positivos y negativos para cada personaje
+ * @extends Mod
  */
-export default class State{
 
-    constructor(id, stat, amount, turns)
+export default class State extends Mod{
+
+    constructor(methodName, ID, isFlat, amount, stackable, duration = -1, character = null)
     {
-        this.id = id;
-        this.stat = stat;
-        this.amount = amount;
-        this.turns = turns;
+        super(methodName, isFlat, amount, duration, character);
+        this.ID = ID;
+        this.stackable = stackable;
+        if (this.stackable) this.stacks = 1;
         this.applied = false;
     }
-
+    
+    /* === GETTERS === */
     getID()
     {
-        return this.id;
+        return this.ID;
     }
-    getStat()
+    getStacks()
     {
-        return this.stat;
+        if (this.stackable) return this.stacks;
     }
-    getAmount()
+    isStackable()
     {
-        return this.amount;
-    }
-    getTurns()
-    {
-        return this.turns;
+        return this.stackable; // Getter booleano (*)
     }
     isApplied()
     {
-        return this.applied;
+        return this.applied; // *
+    }
+
+    /* === SETTERS === */
+    setStacks(i)
+    {
+        if (this.stackable) this.stacks += i;
     }
     setApplied(boolean)
     {
         this.applied = boolean;
+    }
+
+    onTurnEnd()
+    {
+        this.duration--;
+        if (this.duration === 0)
+        {
+            if (this.isFlat) this.amount = -this.amount;
+            else this.amount = 1/this.amount;
+
+            this.triggerMod();
+            this.destroy();
+        }
+    }
+
+    triggerMod()
+    {
+        this.character[this.methodName](this.buff);
     }
 }

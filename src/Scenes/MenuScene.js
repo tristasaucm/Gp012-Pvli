@@ -1,3 +1,4 @@
+import GameManager from '../GameManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -11,6 +12,8 @@ export default class Menu extends Phaser.Scene {
 	* Creación de los elementos de la escena principal de juego
 	*/
 	create() {
+
+        new GameManager(this.game);
 
 		//Imagen de fondo
 		this.add.image(0, 0, 'fondomenu').setOrigin(0, 0);

@@ -1,4 +1,5 @@
 import Barra from './Barra.js';
+import GameManager from './GameManager.js'
 /**
  * Clase que representa el hud
  * @extends Phaser.GameObjects.Sprite
@@ -59,37 +60,36 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         this.BarraLocura = new Barra(this.scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
     
     }
-    createHealthBars(charactersQueue) {
+    createHealthBars() {
         this.emotionBars = [];
         this.enemyBars = [];
-
-        charactersQueue.forEach(character => {
-            if (character.isEnemy()) {
-                // Es enemigo -> Creamos barra en el lado de la ansiedad
-                let posY = 60 + (this.enemyBars.length * 40);
-                let bar = new Barra(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
-                this.enemyBars.push(bar);
-            } else {
-                // Es emoción -> Creamos barra en el lado de la alegría
-                let posY = 60 + (this.emotionBars.length * 40);
-                let bar = new Barra(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
-                this.emotionBars.push(bar);
-            }
+        // Creamos barras de los enemigos
+        GameManager.Instance.EnemiesQueue().forEach(character => {
+            // Es enemigo -> Creamos barra en el lado de la ansiedad
+            let posY = 60 + (this.enemyBars.length * 40);
+            let bar = new Barra(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
+            this.enemyBars.push(bar);
         });
+        // Creamos barras de las emociones
+        GameManager.Instance.EmotionsQueue().forEach(character =>{
+            // Es emocion -> Creamos barra en el lado de la alegria
+            let posY = 60 + (this.emotionBars.length * 40);
+            let bar = new Barra(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
+            this.emotionBars.push(bar);
+        })
     }
-    updateHealthBars(charactersQueue) {
-
-        charactersQueue.forEach(character => {
+    updateHealthBars() {
+        // Actualizamos las barras de los enemigos
+        GameManager.Instance.EnemiesQueue().forEach(character => {
             let percentage = character.getCurrentHealthPercentage();
             let characterIndex = character.getIndex();
-            if (character.isEnemy()) 
-            {
-                this.enemyBars[characterIndex].updateFillPercentage(percentage);
-            }
-            else 
-            {
-                this.emotionBars[characterIndex].updateFillPercentage(percentage);
-            }
+            this.enemyBars[characterIndex].updateFillPercentage(percentage);
+        });
+        // Actualizamos las barras de las emociones
+        GameManager.Instance.EmotionsQueue().forEach(character => {
+            let percentage = character.getCurrentHealthPercentage();
+            let characterIndex = character.getIndex();
+            this.emotionBars[characterIndex].updateFillPercentage(percentage);
         });
     }
     setTurnoRival()

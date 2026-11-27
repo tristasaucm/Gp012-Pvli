@@ -1,6 +1,5 @@
 //Imports
 import Player from '../CharactersOnDungeon/Player.js';
-import Ansiedad from '../CharactersOnDungeon/Ansiedad.js';
 import Object from '../Object.js';
 /**
  * Escena principal.

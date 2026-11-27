@@ -2,6 +2,7 @@ import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.j
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Hud from '../Hud.js'
+import GameManager from '../GameManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -74,8 +75,10 @@ create(){
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
 
+    GameManager.Instance.SetEmotionsQueue(this.emotionsQueue);
+    GameManager.Instance.SetEnemiesQueue(this.enemiesQueue);
     // Crea las barras de vida
-    this.hud.createHealthBars(this.charactersQueue);
+    this.hud.createHealthBars();
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
@@ -159,7 +162,7 @@ nextCharactersTurn()
     this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
     if (this.charactersQueue[0].isEnemy()) this.hud.setTurnoRival();
     else this.hud.setTurnoJugador();
-    this.hud.updateHealthBars(this.charactersQueue);
+    this.hud.updateHealthBars();
     
     if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
     else{
@@ -172,7 +175,7 @@ cleanDeadCharacters() {
     const processQueue = (queue) => {
         return queue.filter(character => {
             if (!character.isAlive()) {
-                this.hud.updateHealthBars(this.charactersQueue);
+                this.hud.updateHealthBars();
                 // Destruye el sprite / objeto visual en Phaser para que desaparezca
                 if (character.active) {
                     character.play(character.dieAnim);

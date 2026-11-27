@@ -25,10 +25,11 @@ constructor(){
     this.waitingSkill = false;
     this.waitingTarget = false;
 }
-init({posmazX = 100,posmazY = 300,data}){
+init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     //Posicion actual de la mazmorra
     this.posmazX = posmazX;
     this.posmazY = posmazY;
+    this.sala = currentSala;
     //console.log(this.posmazX);
     //console.log(this.posmazY);
     // Lista de los personajes
@@ -399,7 +400,7 @@ addVictoryPanel(){
         botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
     });
     botonReturnDungeon.on("pointerdown",()=>{
-          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
+          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY,nextSala: true});
     });
 }
 addLosePanel(){
@@ -448,7 +449,7 @@ addLosePanel(){
         botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
     });
     botonReturnDungeon.on("pointerdown",()=>{
-          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
+          this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY,nextSala: sala });
     });
 }
 }

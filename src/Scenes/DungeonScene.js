@@ -15,79 +15,49 @@ export default class Selection extends Phaser.Scene {
         //Creamos el array de las salas visitadas
         this.salasvisitadas = [];
         this.posArray = 0;
-        //Generamos la primera aleatoria
-        //this.nextSala =  Phaser.Math.Between(1, 2);
-        //La añadimos a las visitadas 
-        //this.salasvisitadas.push(this.nextSala);
 	}
     init({posX=0,posY=0,nextSala = true,battle = false,currentSala = this.salasvisitadas.length}){
         
-        //Caso de ir hacia atras 
-        //this.posArray = this.currentSala;
-        //if(currentSala != this.salasvisitadas.length)
-        //{
-        //    if(!nextSala){
-        //        this.atras = true;
-        //        this.nextSala = this.salasvisitadas[currentSala-1];
-        //    }else{
-        //        this.atras = false;
-        //        this.nextSala = this.salasvisitadas[currentSala];
-        //    }
-        //    
-        //
-        //    //Si estamos en una sala atras y queremos ir a la ultima generada
-        //}else{
-            if(!battle){
+        if(!battle){
             //Miramos si hay que pasar a la sala siguiente
             if(nextSala){
-                //Si no estamos en la ultima 
+                //Si no estamos en la ultima antes del combate
                 if(currentSala != this.salasvisitadas.length){
                     this.nextSala =  this.salasvisitadas[currentSala];
                     this.posArray = currentSala+1;
-                }else{
-                     //Si pasamos a la siguiente sala generamos una nueva 
-                this.nextSala = Phaser.Math.Between(1, 2);
-                this.salasvisitadas.push(this.nextSala);
-                this.posArray = currentSala+1;
                 }
-               
+                else{
+                    //Si pasamos a la siguiente sala generamos una nueva 
+                    this.nextSala = Phaser.Math.Between(1, 6);
+                    this.salasvisitadas.push(this.nextSala);
+                    this.posArray = currentSala+1;
+                }
             }
             else{
                 //Si volvemos, nos ponemos donde estabas antes 
                 //Ponemos el valor de la sala anterior
                 if(currentSala-1 >0){
                     this.nextSala = this.salasvisitadas[currentSala-1];
-                this.posArray = currentSala-1;
-                this.atras = false;
-                }else {
+                    this.posArray = currentSala-1;
+                    this.atras = false;
+                }
+                else {
                     this.atras = false;
                     this.posArray = currentSala;
                 }
-                
-            }
-        }else
-        {
-            //Vienes de batalla 
-            if(nextSala){
-                //Reseteamos las salas vistadas
-                this.salasvisitadas.length = 0;
-                this.nextSala = Phaser.Math.Between(1, 2);
-                this.posArray = 1;
-                this.salasvisitadas.push(this.nextSala);
-            }else
-            { //Has perdido la battalla no se que hay que hacer aqui ni porque vuelve a la mazmorra
-
             }
         }
-       
-
-        //}
-       
-        
+        //Vienes de batalla 
+        else if(nextSala){
+            //Reseteamos las salas vistadas
+            this.salasvisitadas.length = 0;
+            this.nextSala = Phaser.Math.Between(1, 6);
+            this.posArray = 1;
+            this.salasvisitadas.push(this.nextSala);
+        }
         //Ponemos el texto para la siguiente sala
         this.sala = 'Sala'+this.nextSala;
         console.log(this.posArray);
-
     }
     preload()
     {
@@ -118,10 +88,10 @@ export default class Selection extends Phaser.Scene {
         //Miramos donde esta el player Spawn
         const PlayerSpawn = map.findObject('Objetos', (obj) => obj.name === 'Player');
         //Si no esta en la posicion 0 es decir esta inicializado de antes
-        if(this.posY == 0 && this.posX == 0){
+        //if(this.posY == 0 && this.posX == 0){
             this.posX = PlayerSpawn.x*globalScale ;
             this.posY = PlayerSpawn.y*globalScale;
-        }
+        //}
         //Si vamos hacia atras
         if(this.atras){
             let jugador = map.findObject('Objetos', (obj) => obj.name === 'Salida');
@@ -135,7 +105,7 @@ export default class Selection extends Phaser.Scene {
         //Camara de la escena
         var camera = this.cameras.main;
         camera.startFollow(player); // hacemos que la camara siga al objeto indicado
-        camera.setBounds(300,400, 900,900);//Limites de la camara
+        //camera.setBounds(300,400, 900,900);//Limites de la camara
         this.physics.add.collider(player,paredes); //Fisicas de collisiones con las paredes
         //Creamos la salida 
         const Salida = map.findObject('Objetos', (obj) => obj.name === 'Salida');
@@ -145,8 +115,8 @@ export default class Selection extends Phaser.Scene {
         const CambioSalaAtras = this.add.zone(Entrada.x * globalScale,Entrada.y * globalScale,Entrada.width* globalScale,Entrada.height* globalScale);
         CambioSala.setOrigin(0);
         CambioSalaAtras.setOrigin(0);
-       this.physics.add.existing(CambioSala,true);
-       this.physics.add.overlap(player, CambioSala,()=>{
+        this.physics.add.existing(CambioSala,true);
+        this.physics.add.overlap(player, CambioSala,()=>{
             if(this.salasvisitadas.length >= 7){
                 //Si ya hemos visitado 7 salas cargamos el combate
                 //this.salasvisitadas.length = 0;

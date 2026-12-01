@@ -59,6 +59,10 @@ export default class load extends Phaser.Scene {
         this.load.tilemapTiledJSON('Tilemapjson','assets/Tilemap/TilemapSalas.json');
         this.load.tilemapTiledJSON('Sala1','assets/Tilemap/Sala1.json');
         this.load.tilemapTiledJSON('Sala2','assets/Tilemap/Sala2.json');
+        this.load.tilemapTiledJSON('Sala3','assets/Tilemap/Sala3.json');
+        this.load.tilemapTiledJSON('Sala4','assets/Tilemap/Sala4.json');
+        this.load.tilemapTiledJSON('Sala5','assets/Tilemap/Sala5.json');
+        this.load.tilemapTiledJSON('Sala6','assets/Tilemap/Sala6.json');
 
         //----Carga de spriteshets----
 

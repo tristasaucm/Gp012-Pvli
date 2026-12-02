@@ -33,29 +33,33 @@ export default class Alegria extends Character
     // Inflige daño a un enemigo. (Baja la barra de “locura”)
     BasicAttack(scene)
     {
-        scene.chooseEnemy(enemy => {
-            enemy.takeDamage(this.Attack);
-            scene.nextCharactersTurn();
-        });
+        scene.CombatManager.chooseTarget(enemy => 
+            {
+                enemy.takeDamage(this.Attack);
+                scene.CombatManager.nextCharactersTurn();
+            },
+            scene.enemiesQueue);
     }
     // Cura a un aliado y elimina los estados negativos que tenga. (Sube la barra de “locura”)
     Skill(scene)
     {
-        scene.chooseAlly(ally => {
-            ally.gainHealthFlat(this.healing);
-            ally.removeAllNegativeState();
-            scene.nextCharactersTurn();
-        });
+        scene.CombatManager.chooseTarget(ally => 
+            {
+                ally.gainHealthFlat(this.healing);
+                ally.removeAllNegativeState();
+                scene.CombatManager.nextCharactersTurn();
+            },
+            scene.emotionsQueue);
     }
     // Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen.  (Sube la barra de “locura”)
     Ultimate(scene)
     {
-        this.felicidad = new State('Felicidad', 'Attack', 20, 3);
+        this.felicidad = new State('Felicidad', 'Attack', 50, 3);
         scene.emotionsQueue.forEach(emotion => {
             emotion.setAV(0);
             emotion.addPositiveState(this.felicidad);
-            scene.nextCharactersTurn();
-        })
+            scene.CombatManager.nextCharactersTurn();
+        });
     }
     preUpdate(time, delta)
     {

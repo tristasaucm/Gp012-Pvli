@@ -1,4 +1,4 @@
-import GameManager from '../GameManager.js'
+import GameManager from '../Managers/GameManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene

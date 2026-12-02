@@ -1,31 +1,75 @@
 {
-    "jar":
-    {
-        "name": "Frasco de emociones",
-        "def": ""
+    "jar": {
+        "name": "objeto",
+        "def": "Almacena y libera emociones concentradas en momentos críticos"
     },
-    
-    "instant":
-    [
+
+    "instant": [
         {
-            "name": "Pastilla de dopamina",
-            "def": ""
+            "name": "objeto",
+            "def": "Recupera 40 puntos de vida de forma inmediata"
+        },
+        {
+            "name": "objeto",
+            "def": "Otorga un turno extra inmediato y sube el ataque en este golpe"
+        },
+        {
+            "name": "objeto",
+            "def": "Elimina todos los estados alterados negativos al instante"
+        },
+        {
+            "name": "objeto",
+            "def": "Restaura el 50% de tu energía mental al momento"
+        },
+        {
+            "name": "objeto",
+            "def": "Inflige daño directo al enemigo basado en tu estrés acumulado"
         }
     ],
 
-    "temporal":
-    [
+    "temporal": [
         {
-            "name": "Batería de euforia",
-            "def": ""
+            "name": "objeto",
+            "def": "Aumenta el ataque y la velocidad un 30% durante 3 turnos"
+        },
+        {
+            "name": "objeto",
+            "def": "Reduce todo el daño recibido a la mitad durante 2 turnos"
+        },
+        {
+            "name": "objeto",
+            "def": "Aumenta la probabilidad de crítico un 50% durante 3 turnos"
+        },
+        {
+            "name": "objeto",
+            "def": "Ralentiza a todos los enemigos en combate durante 2 turnos"
+        },
+        {
+            "name": "objeto",
+            "def": "Duplica el daño mágico pero reduce tu defensa durante 3 turnos"
         }
     ],
 
-    "permanent":
-    [
+    "permanent": [
         {
-            "name": "Neurona de mosca",
-            "def": ""
+            "name": "objeto",
+            "def": "Aumenta permanentemente tu velocidad base en 15 puntos"
+        },
+        {
+            "name": "objeto",
+            "def": "Aumenta permanentemente tu defensa máxima en 25 puntos"
+        },
+        {
+            "name": "objeto",
+            "def": "Aumenta permanentemente tu vida máxima en 50 puntos"
+        },
+        {
+            "name": "objeto",
+            "def": "Aumenta permanentemente tu ataque base en 12 puntos"
+        },
+        {
+            "name": "objeto",
+            "def": "Aumenta permanentemente tu suerte y probabilidad de crítico un 10%"
         }
     ]
 }

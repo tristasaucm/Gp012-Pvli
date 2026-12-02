@@ -99,6 +99,7 @@ export default class load extends Phaser.Scene {
 
         // JSON
         this.load.json('modsconfig', 'data/mods.json');
+        this.load.json('objsconfig', 'data/objects.json');
         
     }
     create()

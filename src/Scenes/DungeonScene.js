@@ -163,20 +163,20 @@ export default class Selection extends Phaser.Scene {
             this.scene.start("menu");
         });
 
-        this.random = new Phaser.Math.RandomDataGenerator();
-    
-        this.objSpawnProb = 400;
+
+        this.objSpawnPerc = 67;
         this.objects = [];
         let fail = false;
 
-        let coinflip = Phaser.Math.Between(0, 100);
+        let coinflip = Phaser.Math.Between(0, 99);
+        this.objsData = this.cache.json.get('objsconfig');
 
         while (this.objects.length < 3 && !fail)
         {
-           if (coinflip < this.objSpawnProb)
+           if (coinflip < this.objSpawnPerc)
            {
-              this.spawnObject(coinflip, suelo);
-              coinflip = Phaser.Math.Between(0, 100);
+                coinflip = Phaser.Math.Between(0, 99);  // reutilizar el coinflip en el spawnObject de la línea siguiente hace que no puedan salir 2 objetos buenísimos
+                this.spawnObject(coinflip, suelo);
            }
            else fail = true;
         }
@@ -186,14 +186,13 @@ export default class Selection extends Phaser.Scene {
         if (this.election)
         {
             let data = this.cache.json.get('modsconfig');
-            this.mod, this.mod2;
 
             let normal = true;
             let trap = false;
 
-            let rnd1 = this.random.between(0, 3);
-            let rnd2 = this.random.between(0, 3);
-        
+            let rnd1 = Phaser.Math.Between(0, 3);
+            let rnd2 = Phaser.Math.Between(0, 3);
+    
             let modsHUD = [];
 
             if (normal)
@@ -201,6 +200,7 @@ export default class Selection extends Phaser.Scene {
                 this.mod = new Mod(data.buffs[rnd1]);
                 modsHUD.push(data.buffs[rnd1]);
 
+                // Esto es para hacer mejoras "complejas", con efectos positivos y negativos, pero aún no está bien implementado porque hay q cambiar el archivo Mod
                 /*let coinflip = this.random.frac();
                 if (coinflip < 0.25) this.buff2 = new Mod(data.hybrids[rnd2]);*/
                 this.mod2 = new Mod(data.buffs[rnd2]);
@@ -240,6 +240,7 @@ export default class Selection extends Phaser.Scene {
                 }
                 ).setOrigin(0.5);
 
+                // Esto es por si acabamos escribiendo el texto a mano, pero es mucho más "complejo" (pesado) 
                 /*let text;
                 if (!this.mods[i].isFlat())
                 {
@@ -259,7 +260,7 @@ export default class Selection extends Phaser.Scene {
                     }
                 }
                 ).setOrigin(0.5);
-        
+
                 this.containers.push(this.add.container(585 + 261 * i, 900, [panel, title, description]));
 
                 this.physics.add.existing(panel);
@@ -273,6 +274,8 @@ export default class Selection extends Phaser.Scene {
                     delay: 2000,
                     callback: () => {
                         this.mods[0].triggerMod();
+                        this.containers[0].list[0].body.enable = false;
+                        this.containers[1].list[0].body.enable = false;
                         this.containers[1].visible = false;
                         }
                     });
@@ -286,6 +289,8 @@ export default class Selection extends Phaser.Scene {
                     delay: 2000,
                     callback: () => {
                         this.mods[1].triggerMod();
+                        this.containers[1].list[0].body.enable = false;
+                        this.containers[0].list[0].body.enable = false;
                         this.containers[0].visible = false;
                         }
                     });
@@ -318,8 +323,21 @@ export default class Selection extends Phaser.Scene {
 
     spawnObject(coinflip, suelo)
     {
-        let object = new Object(this, this.player, 'objeto', 800 + coinflip, 600 + coinflip);
-        this.objSpawnProb /= 2;
+        let object;
+        let auxName;
+
+        let jarSpawnPerc = 35;
+        let instSpawnPerc = jarSpawnPerc + 33;
+        let tempSpawnPerc = instSpawnPerc + 22;
+        let rnd = Phaser.Math.Between(0, 4);
+
+        if (coinflip < jarSpawnPerc) auxName = this.objsData.jar.name;
+        else if (coinflip < instSpawnPerc) auxName = this.objsData.instant[rnd].name;
+        else if (coinflip < tempSpawnPerc) auxName = this.objsData.temporal[rnd].name;
+        else auxName = this.objsData.permanent[rnd].name;
+        
+        object = new Object(this, this.player, auxName, 800 + coinflip, 600 + coinflip);
+        this.objSpawnPerc /= 2;
         this.physics.add.collider(object, suelo);
         this.objects.push(object);
     }

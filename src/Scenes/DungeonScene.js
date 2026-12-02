@@ -194,136 +194,160 @@ export default class Selection extends Phaser.Scene {
         this.scene.start("menu");
     });
 
-
+        
         let objeto = new Object(this, this.player, 'objeto', 800, 600);
         this.physics.add.collider(objeto, suelo);
+    
+        this.objSpawnProb = 0.67;
+        this.objects = [];
+        let fail = false;
 
+        let coinflip = this.rndPerc.frac();
 
-        let data = this.cache.json.get('modsconfig');
-        this.mod, this.mod2;
+        while (this.objects.size < 3 && !fail)
+        {
+           if (coinflip < this.objSpawnProb)
+           {
+              spawnObject();
+              this.objSpawnProb /= 2;
+              coinflip = this.rndPerc.frac();
+           }
+           else fail = true;
+        }
 
-        let election = false;
-        let trap = true;
+        this.election = true;
 
-        this.random = new Phaser.Math.RandomDataGenerator();
-        let rnd1 = this.random.between(0, 3);
-        let rnd2 = this.random.between(0, 3);
+        if (this.election)
+        {
+            let data = this.cache.json.get('modsconfig');
+            this.mod, this.mod2;
+
+            let normal = true;
+            let trap = false;
+
+            this.random = new Phaser.Math.RandomDataGenerator();
+            let rnd1 = this.random.between(0, 3);
+            let rnd2 = this.random.between(0, 3);
         
-        let modsHUD = [];
+            let modsHUD = [];
 
-        if (election)
-        {
-            this.mod = new Mod(data.buffs[rnd1]);
-            modsHUD.push(data.buffs[rnd1]);
-
-            /*let coinflip = this.random.frac();
-            if (coinflip < 0.25) this.buff2 = new Mod(data.hybrids[rnd2]);*/
-            this.mod2 = new Mod(data.buffs[rnd2]);
-            modsHUD.push(data.buffs[rnd2]);
-        }
-
-        else if (trap)
-        {
-            this.mod = new Mod(data.traps[rnd1]);
-            modsHUD.push(data.traps[rnd1]);
-            this.mod2 = new Mod(data.nerfs[rnd2]);
-            modsHUD.push(data.nerfs[rnd2]);
-        }
-
-        else
-        {
-            this.mod = new Mod(data.regens[rnd1]);
-            modsHUD.push(data.regens[rnd1]);
-            this.mod2 = new Mod(data.nulls[rnd2]);
-            modsHUD.push(data.nulls[rnd2]);
-        }
-
-        this.mods = [this.mod, this.mod2];
-
-        this.containers = [];
-        this.timers = [];
-
-        for (let i = 0; i < this.mods.length; i++)
-        {
-            let panel = this.add.rectangle(0, 0, 256, 128, 0xffffff, 0.4);
-            let title = this.add.text(0, -25, modsHUD[i].ID,
+            if (normal)
             {
-                fontSize: '20px',
-                color: '#b010e0',
-                fontStyle: 'bold',
-                align: 'center',
+                this.mod = new Mod(data.buffs[rnd1]);
+                modsHUD.push(data.buffs[rnd1]);
+
+                /*let coinflip = this.random.frac();
+                if (coinflip < 0.25) this.buff2 = new Mod(data.hybrids[rnd2]);*/
+                this.mod2 = new Mod(data.buffs[rnd2]);
+                modsHUD.push(data.buffs[rnd2]);
             }
-            ).setOrigin(0.5);
 
-            let text;
-            if (!this.mods[i].isFlat())
+            else if (trap)
             {
-                text = "Aumenta en un " + this.mods[i].getAmount() * 100 + "% " + data.buffs[rnd1].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
+                this.mod = new Mod(data.traps[rnd1]);
+                modsHUD.push(data.traps[rnd1]);
+                this.mod2 = new Mod(data.nerfs[rnd2]);
+                modsHUD.push(data.nerfs[rnd2]);
             }
-            else text = "Aumenta en " + this.mods[i].getAmount() + " el " + data.buffs[rnd1].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
 
-            let description = this.add.text(0, 25, text,
+            else
             {
-                fontSize: '12px',
-                color: '#dddddd',
-                align: 'center',
-                wordWrap:
+                this.mod = new Mod(data.regens[rnd1]);
+                modsHUD.push(data.regens[rnd1]);
+                this.mod2 = new Mod(data.nulls[rnd2]);
+                modsHUD.push(data.nulls[rnd2]);
+            }
+
+            this.mods = [this.mod, this.mod2];
+
+            this.containers = [];
+            this.timers = [];
+
+            for (let i = 0; i < this.mods.length; i++)
+            {
+                let panel = this.add.rectangle(0, 0, 256, 128, 0xffffff, 0.4);
+                let title = this.add.text(0, -25, modsHUD[i].name,
                 {
-                    width: 256,
-                    useAdvancedWrap: true
+                    fontSize: '20px',
+                    color: '#b010e0',
+                    fontStyle: 'bold',
+                    align: 'center',
                 }
-            }
-            ).setOrigin(0.5);
+                ).setOrigin(0.5);
+
+                /*let text;
+                if (!this.mods[i].isFlat())
+                {
+                    text = "Aumenta en un " + this.mods[i].getAmount() * 100 + "% el " + modsHUD[i].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
+                }
+                else text = "Aumenta en " + this.mods[i].getAmount() + " el " + modsHUD[i].stat + " durante " + this.mods[i].getDuration() + " combate(s)";*/
+
+                let description = this.add.text(0, 25, modsHUD[i].def,
+                {
+                    fontSize: '12px',
+                    color: '#dddddd',
+                    align: 'center',
+                    wordWrap:
+                    {
+                        width: 256,
+                        useAdvancedWrap: true
+                    }
+                }
+                ).setOrigin(0.5);
         
-            this.containers.push(this.add.container(585 + 261 * i, 900, [panel, title, description]));
+                this.containers.push(this.add.container(585 + 261 * i, 900, [panel, title, description]));
 
-            this.physics.add.existing(panel);
+                this.physics.add.existing(panel);
+            }
+
+            this.physics.add.overlap(this.containers[0].list[0], this.player, () =>
+            {
+                if (this.timers[0] == null)
+                {
+                    this.timers[0] = this.time.addEvent({
+                    delay: 2000,
+                    callback: () => {
+                        this.mods[0].triggerMod();
+                        this.containers[1].visible = false;
+                        }
+                    });
+                }
+            });
+            this.physics.add.overlap(this.containers[1].list[0], this.player, () =>
+            {
+                if (this.timers[1] == null)
+                {
+                    this.timers[1] = this.time.addEvent({
+                    delay: 2000,
+                    callback: () => {
+                        this.mods[1].triggerMod();
+                        this.containers[0].visible = false;
+                        }
+                    });
+                }
+            });
         }
-
-        this.physics.add.overlap(this.containers[0].list[0], this.player, () =>
-        {
-            if (this.timers[0] == null)
-            {
-                this.timers[0] = this.time.addEvent({
-                delay: 2000,
-                callback: () => {
-                    this.mods[0].triggerMod();
-                    this.containers[1].visible = false;
-                    }
-                });
-            }
-        });
-        this.physics.add.overlap(this.containers[1].list[0], this.player, () =>
-        {
-            if (this.timers[1] == null)
-            {
-                this.timers[1] = this.time.addEvent({
-                delay: 2000,
-                callback: () => {
-                    this.mods[1].triggerMod();
-                    this.containers[0].visible = false;
-                    }
-                });
-            }
-        });
     }
 
     update()
     {
-        let isInside = this.physics.overlap(this.player, this.containers[0].list[0]);
-
-        if (!isInside && this.timers[0] != null)
+        if (this.election)
         {
-            this.time.removeEvent(this.timers[0]);
-            this.timers[0] = null;
-        }
+            let isInside = this.physics.overlap(this.player, this.containers[0].list[0]);
 
-        let isInside2 = this.physics.overlap(this.player, this.containers[1].list[0]);
+            if (!isInside && this.timers[0] != null)
+            {
+                this.time.removeEvent(this.timers[0]);
+                this.timers[0] = null;
+            }
 
-        if (!isInside2 && this.timers[1] != null)
-        {
-            this.time.removeEvent(this.timers[1]);
-            this.timers[1] = null;
+            let isInside2 = this.physics.overlap(this.player, this.containers[1].list[0]);
+
+            if (!isInside2 && this.timers[1] != null)
+            {
+                this.time.removeEvent(this.timers[1]);
+                this.timers[1] = null;
+            }
         }
     }
 

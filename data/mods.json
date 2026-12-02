@@ -2,32 +2,32 @@
   "buffs": [
     {
       "methodName": "modificarStat",
-      "ID": "el bicho siuuu",
-      "stat": "velocidad",
+      "name": "el bicho siuuu",
+      "def": "aumenta la velocidad un 50% durante 3 turnos",
       "flat": false,
       "amount": 1.5,
       "duration": 3
     },
     {
       "methodName": "modificarStat",
-      "ID": "piel de nokia 3310",
-      "stat": "defensa",
+      "name": "piel de nokia 3310",
+      "def": "aumenta la defensa en 420 puntos durante 5 turnos",
       "flat": true,
       "amount": 420,
       "duration": 5
     },
     {
       "methodName": "modificarStat",
-      "ID": "bendicion de chiquito",
-      "stat": "suerte",
+      "name": "bendicion de chiquito",
+      "def": "aumenta la suerte en 777 puntos para siempre",
       "flat": true,
       "amount": 777,
       "duration": -1
     },
     {
       "methodName": "modificarStat",
-      "ID": "potencia de horno microondas",
-      "stat": "magia",
+      "name": "potencia de horno microondas",
+      "def": "aumenta la magia en 150 puntos durante 3 turnos",
       "flat": true,
       "amount": 150,
       "duration": 3
@@ -36,32 +36,32 @@
   "nerfs": [
     {
       "methodName": "modificarStat",
-      "ID": "ping de 999ms",
-      "stat": "velocidad",
+      "name": "ping de 999ms",
+      "def": "reduce la velocidad a la mitad durante 2 turnos",
       "flat": false,
       "amount": -0.5,
       "duration": 2
     },
     {
       "methodName": "modificarStat",
-      "ID": "resaca del domingo",
-      "stat": "precision",
+      "name": "resaca del domingo",
+      "def": "reduce la precision en 40 puntos durante 4 turnos",
       "flat": true,
       "amount": -40,
       "duration": 4
     },
     {
       "methodName": "modificarStat",
-      "ID": "impuestos de hacienda",
-      "stat": "oro",
+      "name": "impuestos de hacienda",
+      "def": "reduce el oro obtenido un 30% durante 3 turnos",
       "flat": false,
       "amount": -0.3,
       "duration": 3
     },
     {
       "methodName": "modificarStat",
-      "ID": "huesos de cristal",
-      "stat": "defensa",
+      "name": "huesos de cristal",
+      "def": "reduce la defensa en 60 puntos durante 3 turnos",
       "flat": true,
       "amount": -60,
       "duration": 3
@@ -69,18 +69,17 @@
   ],
   "hybrids": [
     {
-      "ID": "destruccion masiva sexo 2",
+      "name": "destruccion masiva sexo 2",
+      "def": "aumenta el ataque en 67 pero reduce la defensa en 30",
       "efectos": [
         {
           "methodName": "modificarStat",
-          "stat": "ataque",
           "flat": true,
           "amount": 67,
           "duration": 69
         },
         {
           "methodName": "modificarStat",
-          "stat": "defensa",
           "flat": true,
           "amount": -30,
           "duration": 69
@@ -88,18 +87,17 @@
       ]
     },
     {
-      "ID": "modo diablo activado",
+      "name": "modo diablo activado",
+      "def": "aumenta el critico en 100 pero reduce tu vida maxima un 30%",
       "efectos": [
         {
           "methodName": "modificarStat",
-          "stat": "critico",
           "flat": true,
           "amount": 100,
           "duration": 2
         },
         {
           "methodName": "modificarStat",
-          "stat": "vidaMax",
           "flat": false,
           "amount": -0.3,
           "duration": 2
@@ -107,18 +105,17 @@
       ]
     },
     {
-      "ID": "cañon de cristal",
+      "name": "cañon de cristal",
+      "def": "duplica tu ataque pero te quita 50 de vida maxima",
       "efectos": [
         {
           "methodName": "modificarStat",
-          "stat": "ataque",
           "flat": false,
           "amount": 2.0,
           "duration": 3
         },
         {
           "methodName": "modificarStat",
-          "stat": "vidaMax",
           "flat": true,
           "amount": -50,
           "duration": 3
@@ -129,32 +126,32 @@
   "traps": [
     {
       "methodName": "modificarStat",
-      "ID": "cepo de osos oxidado",
-      "stat": "velocidad",
+      "name": "cepo de osos oxidado",
+      "def": "reduce tu velocidad en 50 puntos durante 3 turnos",
       "flat": true,
       "amount": -50,
       "duration": 3
     },
     {
       "methodName": "modificarStat",
-      "ID": "maldicion del lag",
-      "stat": "precision",
+      "name": "maldicion del lag",
+      "def": "reduce la precision un 40% durante 2 turnos",
       "flat": false,
       "amount": -0.4,
       "duration": 2
     },
     {
       "methodName": "modificarStat",
-      "ID": "armadura de papel mojado",
-      "stat": "defensa",
+      "name": "armadura de papel mojado",
+      "def": "reduce la defensa a la mitad durante 3 turnos",
       "flat": false,
       "amount": -0.5,
       "duration": 3
     },
     {
       "methodName": "modificarStat",
-      "ID": "fuga de mana",
-      "stat": "magia",
+      "name": "fuga de mana",
+      "def": "reduce la magia en 80 puntos durante 2 turnos",
       "flat": true,
       "amount": -80,
       "duration": 2
@@ -162,18 +159,17 @@
   ],
   "regens": [
     {
-      "ID": "pacto con el churrero",
+      "name": "pacto con el churrero",
+      "def": "cura 80 de vida pero te deja lento (-25 vel) 3 turnos",
       "efectos": [
         {
           "methodName": "curar",
-          "stat": "vida",
           "flat": true,
           "amount": 80,
           "duration": 1
         },
         {
           "methodName": "modificarStat",
-          "stat": "velocidad",
           "flat": true,
           "amount": -25,
           "duration": 3
@@ -181,18 +177,17 @@
       ]
     },
     {
-      "ID": "siesta reparadora dudosa",
+      "name": "siesta reparadora dudosa",
+      "def": "recupera un 50% de vida pero baja tu ataque un 25%",
       "efectos": [
         {
           "methodName": "curar",
-          "stat": "vida",
           "flat": false,
           "amount": 0.5,
           "duration": 1
         },
         {
           "methodName": "modificarStat",
-          "stat": "ataque",
           "flat": false,
           "amount": -0.25,
           "duration": 3
@@ -200,18 +195,17 @@
       ]
     },
     {
-      "ID": "bocadillo de calamares radiactivo",
+      "name": "bocadillo de calamares radiactivo",
+      "def": "cura 120 de vida pero pierdes 35 de precision",
       "efectos": [
         {
           "methodName": "curar",
-          "stat": "vida",
           "flat": true,
           "amount": 120,
           "duration": 1
         },
         {
           "methodName": "modificarStat",
-          "stat": "precision",
           "flat": true,
           "amount": -35,
           "duration": 2
@@ -222,40 +216,40 @@
   "nulls": [
     {
       "methodName": "nada",
-      "ID": "placebo profesional",
-      "stat": "nada",
+      "name": "placebo profesional",
+      "def": "te sientes mas fuerte, pero no cambia absolutamente nada",
       "flat": true,
       "amount": 0,
       "duration": 1
     },
     {
       "methodName": "nada",
-      "ID": "aire acondicionado mental",
-      "stat": "nada",
+      "name": "aire acondicionado mental",
+      "def": "refresca tus ideas sin alterar ninguna estadistica",
       "flat": true,
       "amount": 0,
       "duration": 1
     },
     {
       "methodName": "nada",
-      "ID": "palmadita en la espalda",
-      "stat": "nada",
+      "name": "palmadita en la espalda",
+      "def": "animo campeon, tu puedes (no hace nada)",
       "flat": true,
       "amount": 0,
       "duration": 1
     },
     {
       "methodName": "nada",
-      "ID": "estas mejoras no hacen nada",
-      "stat": "nada",
+      "name": "estas mejoras no hacen nada",
+      "def": "literalmente lo que pone en el titulo",
       "flat": true,
       "amount": 0,
       "duration": 1
     },
     {
       "methodName": "nada",
-      "ID": "efecto espejo retrovisor",
-      "stat": "nada",
+      "name": "efecto espejo retrovisor",
+      "def": "todo sigue exactamente igual que antes",
       "flat": true,
       "amount": 0,
       "duration": 1

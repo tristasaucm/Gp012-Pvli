@@ -209,25 +209,33 @@ export default class Selection extends Phaser.Scene {
         let rnd1 = this.random.between(0, 3);
         let rnd2 = this.random.between(0, 3);
         
+        let modsHUD = [];
+
         if (election)
         {
             this.mod = new Mod(data.buffs[rnd1]);
+            modsHUD.push(data.buffs[rnd1]);
 
             /*let coinflip = this.random.frac();
             if (coinflip < 0.25) this.buff2 = new Mod(data.hybrids[rnd2]);*/
             this.mod2 = new Mod(data.buffs[rnd2]);
+            modsHUD.push(data.buffs[rnd2]);
         }
 
         else if (trap)
         {
             this.mod = new Mod(data.traps[rnd1]);
+            modsHUD.push(data.traps[rnd1]);
             this.mod2 = new Mod(data.nerfs[rnd2]);
+            modsHUD.push(data.nerfs[rnd2]);
         }
 
         else
         {
             this.mod = new Mod(data.regens[rnd1]);
+            modsHUD.push(data.regens[rnd1]);
             this.mod2 = new Mod(data.nulls[rnd2]);
+            modsHUD.push(data.nulls[rnd2]);
         }
 
         this.mods = [this.mod, this.mod2];
@@ -237,8 +245,8 @@ export default class Selection extends Phaser.Scene {
 
         for (let i = 0; i < this.mods.length; i++)
         {
-            let panel = this.add.rectangle(0, 0, 256, 128, 0xffffff, 0.4); 
-            let title = this.add.text(0, -25, data.traps[rnd1].ID,
+            let panel = this.add.rectangle(0, 0, 256, 128, 0xffffff, 0.4);
+            let title = this.add.text(0, -25, modsHUD[i].ID,
             {
                 fontSize: '20px',
                 color: '#b010e0',
@@ -250,7 +258,7 @@ export default class Selection extends Phaser.Scene {
             let text;
             if (!this.mods[i].isFlat())
             {
-                text = "Aumenta en un " + this.mods[i].getAmount() * 100 + "% el " + data.buffs[rnd1].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
+                text = "Aumenta en un " + this.mods[i].getAmount() * 100 + "% " + data.buffs[rnd1].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
             }
             else text = "Aumenta en " + this.mods[i].getAmount() + " el " + data.buffs[rnd1].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
 

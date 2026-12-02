@@ -163,23 +163,20 @@ export default class Selection extends Phaser.Scene {
             this.scene.start("menu");
         });
 
-        
-        let objeto = new Object(this, this.player, 'objeto', 800, 600);
-        this.physics.add.collider(objeto, suelo);
+        this.random = new Phaser.Math.RandomDataGenerator();
     
-        this.objSpawnProb = 0.67;
+        this.objSpawnProb = 400;
         this.objects = [];
         let fail = false;
 
-        let coinflip = this.rndPerc.frac();
+        let coinflip = Phaser.Math.Between(0, 100);
 
-        while (this.objects.size < 3 && !fail)
+        while (this.objects.length < 3 && !fail)
         {
            if (coinflip < this.objSpawnProb)
            {
-              spawnObject();
-              this.objSpawnProb /= 2;
-              coinflip = this.rndPerc.frac();
+              this.spawnObject(coinflip, suelo);
+              coinflip = Phaser.Math.Between(0, 100);
            }
            else fail = true;
         }
@@ -194,7 +191,6 @@ export default class Selection extends Phaser.Scene {
             let normal = true;
             let trap = false;
 
-            this.random = new Phaser.Math.RandomDataGenerator();
             let rnd1 = this.random.between(0, 3);
             let rnd2 = this.random.between(0, 3);
         
@@ -318,6 +314,14 @@ export default class Selection extends Phaser.Scene {
                 this.timers[1] = null;
             }
         }
+    }
+
+    spawnObject(coinflip, suelo)
+    {
+        let object = new Object(this, this.player, 'objeto', 800 + coinflip, 600 + coinflip);
+        this.objSpawnProb /= 2;
+        this.physics.add.collider(object, suelo);
+        this.objects.push(object);
     }
 
 }

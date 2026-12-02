@@ -1,27 +1,31 @@
 {
     "jar":
     {
-        
+        "name": "Frasco de emociones",
+        "def": ""
     },
     
     "instant":
     [
         {
-
+            "name": "Pastilla de dopamina",
+            "def": ""
         }
     ],
 
     "temporal":
     [
         {
-
+            "name": "Batería de euforia",
+            "def": ""
         }
     ],
 
     "permanent":
     [
         {
-
+            "name": "Neurona de mosca",
+            "def": ""
         }
     ]
 }

@@ -2,6 +2,7 @@
 import Player from '../CharactersOnDungeon/Player.js';
 import Object from '../Object.js';
 import Mod from '../Mod.js';
+import GameManager from '../Managers/GameManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -13,86 +14,57 @@ export default class Selection extends Phaser.Scene {
 		super({ key: 'Dungeon' }); //seteamos el nobmre de la escena para el SceneManager
         this.posX = 0;
         this.posY = 0;
-        //Creamos el array de las salas visitadas
-        this.salasvisitadas = [];
         this.posArray = 0;
-        //Generamos la primera aleatoria
-        //this.nextSala =  Phaser.Math.Between(1, 2);
-        //La añadimos a las visitadas 
-        //this.salasvisitadas.push(this.nextSala);
 	}
-    init({posX=0,posY=0,nextSala = true,battle = false,currentSala = this.salasvisitadas.length}){
+    init({posX=0,posY=0,nextSala = true,battle = false, currentSala = GameManager.Instance.NumSalasVisitadas()}){
         
-        //Caso de ir hacia atras 
-        //this.posArray = this.currentSala;
-        //if(currentSala != this.salasvisitadas.length)
-        //{
-        //    if(!nextSala){
-        //        this.atras = true;
-        //        this.nextSala = this.salasvisitadas[currentSala-1];
-        //    }else{
-        //        this.atras = false;
-        //        this.nextSala = this.salasvisitadas[currentSala];
-        //    }
-        //    
-        //
-        //    //Si estamos en una sala atras y queremos ir a la ultima generada
-        //}else{
-            if(!battle){
-            //Miramos si hay que pasar a la sala siguiente
-            if(nextSala){
-                //Si no estamos en la ultima 
-                if(currentSala != this.salasvisitadas.length){
-                    this.nextSala =  this.salasvisitadas[currentSala];
-                    this.posArray = currentSala+1;
-                }else{
-                     //Si pasamos a la siguiente sala generamos una nueva 
-                this.nextSala = Phaser.Math.Between(1, 2);
-                this.salasvisitadas.push(this.nextSala);
-                this.posArray = currentSala+1;
-                }
-               
-            }
-            else{
-                //Si volvemos, nos ponemos donde estabas antes 
-                //Ponemos el valor de la sala anterior
-                if(currentSala-1 >0){
-                    this.nextSala = this.salasvisitadas[currentSala-1];
-                this.posArray = currentSala-1;
-                this.atras = false;
-                }else {
-                    this.atras = false;
-                    this.posArray = currentSala;
-                }
-                
-            }
-        }else
-        {
-            //Vienes de batalla 
-            if(nextSala){
-                //Reseteamos las salas vistadas
-                this.salasvisitadas.length = 0;
-                this.nextSala = Phaser.Math.Between(1, 2);
-                this.posArray = 1;
-                this.salasvisitadas.push(this.nextSala);
-            }else
-            { //Has perdido la battalla no se que hay que hacer aqui ni porque vuelve a la mazmorra
+        this.haySalaDetras = true;
 
+        if (nextSala){
+            // No retrocedemos
+            this.atras = false;
+            // Si venimos de batalla
+            if (battle){
+                // Reiniciamos el array de salas visitadas
+                GameManager.Instance.ResetSalasVisitadas();
+                this.posArray = 0;
+            }
+            // Si estamos llegando a batalla
+            else{
+                // Avanzamos a la siguiente
+                this.posArray = currentSala + 1;
             }
         }
-       
+        else{
+            // Estamos retrocediendo
+            this.atras = true;
+            // Si hay una sala anterior
+            if(currentSala > 1){
+                this.posArray = currentSala - 1;
+            }
+            // Si no hay sala anterior cargamos la misma
+            else {
+                this.haySalaDetras = false;
+                this.posArray = 0;
+            }
+        }
+        // Carga de la sala
+        // Si habia retrocedido y esta volviendo
+        if (this.posArray < GameManager.Instance.NumSalasVisitadas()) this.sala = GameManager.Instance.SalaEnIndice(this.posArray);
+        // Si esta avanzando a una nueva sala
+        else{
+            let opciones = ['Sala', 'SalaBifurcacion'];
+            this.sala = Phaser.Utils.Array.GetRandom(opciones) + Phaser.Math.Between(1, 6);
+            GameManager.Instance.AddSala(this.sala);
+        }
 
-        //}
-       
-        
-        //Ponemos el texto para la siguiente sala
-        this.sala = 'Sala'+this.nextSala;
+        // Comprobacion de salas
+        console.log(this.sala);
         console.log(this.posArray);
-
+        console.log(this.haySalaDetras);
     }
     preload()
     {
-       
        
     }
     create(){
@@ -116,18 +88,17 @@ export default class Selection extends Phaser.Scene {
         paredes.setCollisionByExclusion([-1]);
         //TODO:mirar como hacer que pases por detras de cosas
         // #endregion --- Tilemap---
+
         //Miramos donde esta el player Spawn
         const PlayerSpawn = map.findObject('Objetos', (obj) => obj.name === 'Player');
-        //Si no esta en la posicion 0 es decir esta inicializado de antes
-        if(this.posY == 0 && this.posX == 0){
-            this.posX = PlayerSpawn.x*globalScale ;
-            this.posY = PlayerSpawn.y*globalScale;
-        }
-        //Si vamos hacia atras
+        this.posX = PlayerSpawn.x*globalScale ;
+        this.posY = PlayerSpawn.y*globalScale;
+      
+        // Si vamos hacia atras lo ponemos en la posicion anterior
         if(this.atras){
-            let jugador = map.findObject('Objetos', (obj) => obj.name === 'Salida');
-            this.posX = jugador.x*globalScale -30 ;
-            this.posY = jugador.y*globalScale;
+            let posSalida = map.findObject('Objetos', (obj) => obj.name === 'Salida');
+            this.posX = posSalida.x*globalScale -30 ;
+            this.posY = posSalida.y*globalScale;
         }
         //Puntero del raton activo
         this.pointer = this.input.activePointer;
@@ -135,8 +106,8 @@ export default class Selection extends Phaser.Scene {
         this.player = new Player(this, this.posX,this.posY,200,'personaje',0,this.pointer,'punto');
         //Camara de la escena
         var camera = this.cameras.main;
-        //camera.startFollow(this.player); // hacemos que la camara siga al objeto indicado
-        camera.setBounds(300,400, 900,900);//Limites de la camara
+        camera.startFollow(this.player); // hacemos que la camara siga al objeto indicado
+        //camera.setBounds(300,400, 900,900);//Limites de la camara
         this.physics.add.collider(this.player,paredes); //Fisicas de collisiones con las paredes
         //Creamos la salida 
         const Salida = map.findObject('Objetos', (obj) => obj.name === 'Salida');
@@ -146,53 +117,51 @@ export default class Selection extends Phaser.Scene {
         const CambioSalaAtras = this.add.zone(Entrada.x * globalScale,Entrada.y * globalScale,Entrada.width* globalScale,Entrada.height* globalScale);
         CambioSala.setOrigin(0);
         CambioSalaAtras.setOrigin(0);
-       this.physics.add.existing(CambioSala,true);
-       this.physics.add.overlap(this.player, CambioSala,()=>{
-            if(this.salasvisitadas.length >= 7){
+        this.physics.add.existing(CambioSala,true);
+        this.physics.add.overlap(this.player, CambioSala,()=>{
+            if(this.posArray > 7){
                 //Si ya hemos visitado 7 salas cargamos el combate
                 //this.salasvisitadas.length = 0;
-                this.scene.start("game",{posmazX: this.player.x,posmazY: this.player.y,currentSala: this.actualSala  });
+                this.scene.start("game",{currentSala:this.posArray});
             }else{
                 //Cargamos la siguiente dungeon
-                this.scene.start("Dungeon",{posX: this.player.x,posY: this.player.y,currentSala:this.posArray});
+                this.scene.start("Dungeon",{currentSala:this.posArray});
             }
            
-       });
-       this.physics.add.existing(CambioSalaAtras,true);
-       this.physics.add.overlap(this.player,CambioSalaAtras,()=>{
-
-          
-                this.scene.start("Dungeon",{posX: this.player.x,posY: this.player.y,currentSala: this.posArray,nextSala:false});
-            
-       });
-        /*Muros
-        const muro = this.add.zone(600, 300, 200, 50);
-        this.physics.add.existing(muro,true);
-        this.physics.add.collider(player, muro);
-        */
+        });
+        this.physics.add.existing(CambioSalaAtras,true);
+        if (this.haySalaDetras == false){
+            this.physics.add.collider(this.player,CambioSalaAtras);
+        }
+        else {
+            this.physics.add.overlap(this.player,CambioSalaAtras,()=>{
+            this.scene.start("Dungeon",{currentSala: this.posArray,nextSala:false});            
+            });
+        }
+       
         let botonBackMenu = this.add.text(650, 30 ,"MENU", 
-    {
-        fontSize: "32px",
-        color: "#ffffff",
-        backgroundColor: "#2266aa",
-        padding: { x: 20, y: 10 }
-    });
-    botonBackMenu.setScale(0.8);
-    botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
-    botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
-    botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
-    botonBackMenu.on("pointerover",()=>
-    {
-        botonBackMenu.setScale(1);
-        botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
-    });
-    botonBackMenu.on("pointerout",()=>{
+        {
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 20, y: 10 }
+        });
         botonBackMenu.setScale(0.8);
-        botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
-    });
-    botonBackMenu.on("pointerdown",()=>{
-        this.scene.start("menu");
-    });
+        botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
+        botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
+        botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
+        botonBackMenu.on("pointerover",()=>
+        {
+            botonBackMenu.setScale(1);
+            botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
+        });
+        botonBackMenu.on("pointerout",()=>{
+            botonBackMenu.setScale(0.8);
+            botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
+        });
+        botonBackMenu.on("pointerdown",()=>{
+            this.scene.start("menu");
+        });
 
         
         let objeto = new Object(this, this.player, 'objeto', 800, 600);

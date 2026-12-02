@@ -4,7 +4,6 @@ import Mod from '../Mod.js';
  * Clase que crea los estados positivos y negativos para cada personaje
  * @extends Mod
  */
-
 export default class State extends Mod{
 
     constructor(methodName, ID, isFlat, amount, stackable, duration = -1, character = null)
@@ -28,6 +27,10 @@ export default class State extends Mod{
     isStackable()
     {
         return this.stackable; // Getter booleano (*)
+    }
+    setTurns(amount)
+    {
+        this.turns += amount;
     }
     isApplied()
     {

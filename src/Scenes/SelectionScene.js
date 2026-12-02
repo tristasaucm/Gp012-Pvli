@@ -43,7 +43,7 @@ export default class Selection extends Phaser.Scene {
 
         // Al pulsar el botón
         botonJugar.on("pointerdown", () => {
-            this.scene.start("Dungeon");
+            this.scene.start("Dungeon",{currentSala:-1});
         });
         const botonJugar2 = this.add.text(350, 400, "Juego", {
             fontSize: "32px",

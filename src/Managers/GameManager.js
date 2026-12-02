@@ -14,6 +14,8 @@ export default class GameManager
         GameManager.Instance = this;
         this.emotionsQueue = [];
         this.enemiesQueue = [];
+        //Creamos el array de las salas visitadas
+        this.salasvisitadas = [];
     }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
     SetEmotionsQueue(emotions)
@@ -34,5 +36,20 @@ export default class GameManager
     EnemiesQueue()
     {
         return this.enemiesQueue;
+    }
+    AddSala(sala){
+        this.salasvisitadas.push(sala);
+    }
+    SalaAnteriorA(indice){
+        return this.salasvisitadas[this.salasvisitadas.length - 2];
+    }
+    NumSalasVisitadas(){
+        return this.salasvisitadas.length;
+    }
+    SalaEnIndice(indice){
+        return this.salasvisitadas[indice];
+    }
+    ResetSalasVisitadas(){
+        this.salasvisitadas.length = 0;
     }
 }

@@ -1,5 +1,5 @@
 import Barra from './Barra.js';
-import GameManager from './GameManager.js'
+import GameManager from './Managers/GameManager.js'
 /**
  * Clase que representa el hud
  * @extends Phaser.GameObjects.Sprite

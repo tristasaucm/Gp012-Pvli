@@ -26,26 +26,29 @@ export default class Tristeza extends Character
     }
     BasicAttack(scene)
     {
-        scene.chooseEnemy(enemy => {
-            if (enemy.findNegativeState('Depresion'))
+        scene.chooseTarget(enemy => 
             {
-                scene.enemiesQueue.forEach(enemy1 => {
-                    enemy1.takeDamage(this.Attack);
-                })
-            }   
-            else
-            {
-                enemy.takeDamage(this.Attack);
+                if (enemy.findNegativeState('Depresion'))
+                {
+                    scene.enemiesQueue.forEach(enemy1 => {
+                        enemy1.takeDamage(this.Attack);
+                    })
+                }   
+                else
+                {
+                    enemy.takeDamage(this.Attack);
+                }
             }
-        });
-
+            scene.enemiesQueue);
     }
     Skill(scene)
     {
-        scene.chooseEnemy(enemy => {
-            this.depresion = new State('Depresion', 'Attack', 20, 3);
-            enemy.addNegativeState(this.depresion);
-        });
+        scene.chooseTarget(enemy => 
+            {
+                this.depresion = new State('Depresion', 'Attack', 20, 3);
+                enemy.addNegativeState(this.depresion);
+            }   
+            scene.enemiesQueue);
     }
     Ultimate(scene)
     {

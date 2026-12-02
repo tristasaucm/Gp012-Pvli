@@ -25,7 +25,6 @@ export default class Character extends Phaser.GameObjects.Sprite
      * === CONDICIONES EXTRA ===
      * @param {number} positiveQueue - Array de estados positivos/buffs
      * @param {number} negativeQueue - Array de estados negativos/debuffs
-     * === CONDICIONES EXTRA ===
      * @param {number} actionsThisBattle - Nº de veces que ha actuado en el combate actual
      * @param {number} startQueueIndex - Indice inicial en el array de personajes (para saber cual es su barra de vida)
      * @param {number} codedType - Tipo de enemigo codificado: 0-alegria, 1-ansiedad, 2-trauma, etc.
@@ -94,7 +93,7 @@ preUpdate(time, delta)
     // Enseña el daño recibido
     showDamage(damage) 
     {
-        this.flashColor("#ff3333"); 
+        this.flashColor(0xff3333);   
 
         let damageText = this.scene.add.text
         (
@@ -143,6 +142,8 @@ preUpdate(time, delta)
     // Enseña la curación recibida
     showHeal(heal) 
     {
+        this.flashColor(0x00ff00);   
+
         let healText = this.scene.add.text
         (
             this.x,

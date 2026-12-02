@@ -1,7 +1,3 @@
-/**
- * Clase que representa un enemigo
- * @extends Phaser.GameObjects.Sprite
- */
 export default class CombatManager{
 /**
 	 * 
@@ -50,8 +46,8 @@ export default class CombatManager{
 		
 		if (!this.scene.enemiesQueue.length == 0 && !this.scene.emotionsQueue.length == 0) this.actualTurn();
 		else{
-			if(this.scene.enemiesQueue.length == 0) this.scene.addVictoryPanel();
-			else this.scene.addLosePanel();
+			if(this.scene.enemiesQueue.length == 0) this.scene.PanelManager.addVictoryPanel();
+			else this.scene.PanelManager.addLosePanel();
 		}
 	}
 	cleanDeadCharacters() 
@@ -142,5 +138,23 @@ export default class CombatManager{
 		}
 
 		Phaser.Utils.Array.MoveTo(this.scene.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
+	}
+	chooseTarget(callback, type)
+	{
+		type.forEach(target => {
+
+			target.removeAllListeners("pointerdown");
+			target.setInteractive({useHandCursor:true});
+
+			target.once("pointerdown", () => 
+			{
+				type.forEach(e => 
+				{
+					e.disableInteractive({useHandCursor:false});
+					e.removeAllListeners("pointerdown");
+				});
+				callback(target);
+			});
+		});
 	}
 }

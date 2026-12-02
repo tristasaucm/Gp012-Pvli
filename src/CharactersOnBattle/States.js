@@ -4,12 +4,6 @@ import Mod from '../Mod.js';
  * Clase que crea los estados positivos y negativos para cada personaje
  * @extends Mod
  */
-<<<<<<< HEAD
-export default class State extends StateManager
-{
-=======
->>>>>>> 3276e0fb7f7d35c916733c9d9d09598d01425c22
-
 export default class State extends Mod{
 
     constructor(methodName, ID, isFlat, amount, stackable, duration = -1, character = null)

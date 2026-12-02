@@ -5,24 +5,19 @@ export default class Mod
 {
     /**
      * @param {string} methodName - Nombre LITERAL del método al que se va a llamar
-     * @param {boolean} isFlat - Bool que dice si el modificador numérico es de cantidad "plana" (si no, es proporcional)
+     * @param {boolean} flat - Bool que dice si el modificador numérico es de cantidad "plana" (si no, es proporcional)
      * @param {number} amount - Cambio literal que se va a aplicar
      * @param {number} duration - Número de "tiempos" que va a durar el modificador
      * @param {Character} character - Personaje que recibe el modificador
      */
 
-    constructor(methodName, isFlat, amount, duration = -1, character = null)
+    constructor({methodName, flat, amount, duration = -1}, character = null)
     {
         this.methodName = methodName;
-        this.isFlat = isFlat;
+        this.flat = flat;
         this.amount = amount;
         this.duration = duration;
         this.character = character;
-    }
-
-    init()
-    {
-        this.triggerMod();
     }
 
     /* === GETTERS === */
@@ -30,9 +25,9 @@ export default class Mod
     {
         return this.methodName;
     }
-    getStat()
+    isFlat()
     {
-        return this.stat;
+        return this.flat;
     }
     getAmount()
     {
@@ -75,7 +70,7 @@ export default class Mod
 
     triggerMod()
     {
-        if (this.character == null) { GameManager[this.methodName](this.amount) }
-        else { this.character[this.methodName](this.amount) }
+        /*if (this.character == null) { GameManager[this.methodName](this.amount) }
+        else { this.character[this.methodName](this.amount) }*/
     }
 }

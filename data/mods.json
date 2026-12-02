@@ -1,0 +1,264 @@
+{
+  "buffs": [
+    {
+      "methodName": "modificarStat",
+      "ID": "el bicho siuuu",
+      "stat": "velocidad",
+      "flat": false,
+      "amount": 1.5,
+      "duration": 3
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "piel de nokia 3310",
+      "stat": "defensa",
+      "flat": true,
+      "amount": 420,
+      "duration": 5
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "bendicion de chiquito",
+      "stat": "suerte",
+      "flat": true,
+      "amount": 777,
+      "duration": -1
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "potencia de horno microondas",
+      "stat": "magia",
+      "flat": true,
+      "amount": 150,
+      "duration": 3
+    }
+  ],
+  "nerfs": [
+    {
+      "methodName": "modificarStat",
+      "ID": "ping de 999ms",
+      "stat": "velocidad",
+      "flat": false,
+      "amount": -0.5,
+      "duration": 2
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "resaca del domingo",
+      "stat": "precision",
+      "flat": true,
+      "amount": -40,
+      "duration": 4
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "impuestos de hacienda",
+      "stat": "oro",
+      "flat": false,
+      "amount": -0.3,
+      "duration": 3
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "huesos de cristal",
+      "stat": "defensa",
+      "flat": true,
+      "amount": -60,
+      "duration": 3
+    }
+  ],
+  "hybrids": [
+    {
+      "ID": "destruccion masiva sexo 2",
+      "efectos": [
+        {
+          "methodName": "modificarStat",
+          "stat": "ataque",
+          "flat": true,
+          "amount": 67,
+          "duration": 69
+        },
+        {
+          "methodName": "modificarStat",
+          "stat": "defensa",
+          "flat": true,
+          "amount": -30,
+          "duration": 69
+        }
+      ]
+    },
+    {
+      "ID": "modo diablo activado",
+      "efectos": [
+        {
+          "methodName": "modificarStat",
+          "stat": "critico",
+          "flat": true,
+          "amount": 100,
+          "duration": 2
+        },
+        {
+          "methodName": "modificarStat",
+          "stat": "vidaMax",
+          "flat": false,
+          "amount": -0.3,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "ID": "cañon de cristal",
+      "efectos": [
+        {
+          "methodName": "modificarStat",
+          "stat": "ataque",
+          "flat": false,
+          "amount": 2.0,
+          "duration": 3
+        },
+        {
+          "methodName": "modificarStat",
+          "stat": "vidaMax",
+          "flat": true,
+          "amount": -50,
+          "duration": 3
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "methodName": "modificarStat",
+      "ID": "cepo de osos oxidado",
+      "stat": "velocidad",
+      "flat": true,
+      "amount": -50,
+      "duration": 3
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "maldicion del lag",
+      "stat": "precision",
+      "flat": false,
+      "amount": -0.4,
+      "duration": 2
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "armadura de papel mojado",
+      "stat": "defensa",
+      "flat": false,
+      "amount": -0.5,
+      "duration": 3
+    },
+    {
+      "methodName": "modificarStat",
+      "ID": "fuga de mana",
+      "stat": "magia",
+      "flat": true,
+      "amount": -80,
+      "duration": 2
+    }
+  ],
+  "regens": [
+    {
+      "ID": "pacto con el churrero",
+      "efectos": [
+        {
+          "methodName": "curar",
+          "stat": "vida",
+          "flat": true,
+          "amount": 80,
+          "duration": 1
+        },
+        {
+          "methodName": "modificarStat",
+          "stat": "velocidad",
+          "flat": true,
+          "amount": -25,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "ID": "siesta reparadora dudosa",
+      "efectos": [
+        {
+          "methodName": "curar",
+          "stat": "vida",
+          "flat": false,
+          "amount": 0.5,
+          "duration": 1
+        },
+        {
+          "methodName": "modificarStat",
+          "stat": "ataque",
+          "flat": false,
+          "amount": -0.25,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "ID": "bocadillo de calamares radiactivo",
+      "efectos": [
+        {
+          "methodName": "curar",
+          "stat": "vida",
+          "flat": true,
+          "amount": 120,
+          "duration": 1
+        },
+        {
+          "methodName": "modificarStat",
+          "stat": "precision",
+          "flat": true,
+          "amount": -35,
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "nulls": [
+    {
+      "methodName": "nada",
+      "ID": "placebo profesional",
+      "stat": "nada",
+      "flat": true,
+      "amount": 0,
+      "duration": 1
+    },
+    {
+      "methodName": "nada",
+      "ID": "aire acondicionado mental",
+      "stat": "nada",
+      "flat": true,
+      "amount": 0,
+      "duration": 1
+    },
+    {
+      "methodName": "nada",
+      "ID": "palmadita en la espalda",
+      "stat": "nada",
+      "flat": true,
+      "amount": 0,
+      "duration": 1
+    },
+    {
+      "methodName": "nada",
+      "ID": "estas mejoras no hacen nada",
+      "stat": "nada",
+      "flat": true,
+      "amount": 0,
+      "duration": 1
+    },
+    {
+      "methodName": "nada",
+      "ID": "efecto espejo retrovisor",
+      "stat": "nada",
+      "flat": true,
+      "amount": 0,
+      "duration": 1
+    }
+  ]
+}

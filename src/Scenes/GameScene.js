@@ -3,6 +3,7 @@ import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Hud from '../Hud.js'
 import GameManager from '../GameManager.js'
+import CombatManager from '../CombatManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -13,42 +14,31 @@ export default class Game extends Phaser.Scene{
      * @param {Character[]} charactersQueue - Lista completa de los personajes (emociones y enemigos) del combate, ordenada para determinar a quién le toca
      * @param {Character[]} emotionsQueue - Lista completa de las emociones que van a estar en combate
      * @param {Character[]} enemiesQueue - Lista completa de los enemigos que van a estar en combate
-     * @param {Bool} waitingSkill - Se esta esperando que el jugador eliga una habilidad
-     * @param {Bool} waitingTarget - Se esta esperando que el jugador eliga un target
      * @param {Character} selectedEnemy - Enemigo seleccionado
      */
 
-constructor(){
+constructor()
+{
     super({key: 'game'});
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-    this.waitingSkill = false;
-    this.waitingTarget = false;
+    this.CombatManager = new CombatManager(this)
 }
 init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     //Posicion actual de la mazmorra
     this.posmazX = posmazX;
     this.posmazY = posmazY;
     this.sala = currentSala;
-    //console.log(this.posmazX);
-    //console.log(this.posmazY);
+
     // Lista de los personajes
-    // this.emotionsQueue = data.emotionsQueue;
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-    this.waitingSkill = false;
-    this.waitingTarget = false;
 
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
-preload(){
-   
-}
 create(){
-
-    
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
     
@@ -70,6 +60,7 @@ create(){
     // Creamos personaje para la escena
     this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
     characterIndex++;
+
     this.emotionsQueue[0].play('alegria_idle');
 
     // Mete todos los enemigos y personajes
@@ -122,205 +113,24 @@ create(){
         this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
     });
 
-    this.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
-}
-actualTurn()
-{
-    console.log (this.charactersQueue);
-    if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
-    {
-        console.log ("[TURNO ENEMIGO]");
-
-        this.hud.disableSkillButtons();
-        this.charactersQueue[0].once('animationcomplete', () =>
-        {
-            // Volver a idle según el enemigo
-            this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);
-            this.charactersQueue[0].doSomethingAI(this.emotionsQueue);
-            // Avanzar el turno después
-            this.nextCharactersTurn();
-        });
-        this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
-    }
-    else
-    {
-        console.log ("[TURNO JUGADOR]");
-        
-        this.waitingSkill = true;
-        this.waitingTarget = false;
-
-        this.showButtonSkills();
-        this.hud.enableSkillButtons();
-    }
-
-}
-// Serie de funciones para calcular el siguiente turno
-nextCharactersTurn()
-{
-    this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
-    this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)
-    this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
-    if (this.charactersQueue[0].isEnemy()) this.hud.setTurnoRival();
-    else this.hud.setTurnoJugador();
-    this.hud.updateHealthBars();
-    
-    if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
-    else{
-        if(this.enemiesQueue.length == 0) this.addVictoryPanel();
-        else this.addLosePanel();
-    }
-}
-cleanDeadCharacters() {
-    // Funcion auxiliar para procesar cualquier array de personajes
-    const processQueue = (queue) => {
-        return queue.filter(character => {
-            if (!character.isAlive()) {
-                this.hud.updateHealthBars();
-                // Destruye el sprite / objeto visual en Phaser para que desaparezca
-                if (character.active) {
-                    character.play(character.dieAnim);
-                    character.once('animationcomplete', () =>
-                    {
-                        character.destroy();
-                    });
-                }
-                return false; // Lo elimina del array
-            }
-            return true; // Lo mantiene en el array si sigue vivo
-        });
-    };
-
-    // Aplicamos la limpieza a todas las colas
-    this.enemiesQueue = processQueue(this.enemiesQueue);
-    this.emotionsQueue = processQueue(this.emotionsQueue);
-    this.charactersQueue = processQueue(this.charactersQueue);
-}
-// Actualiza el action value de todos los personajes
-updateaVs()
-{
-    let sus = this.charactersQueue[0].getCurrentAV();  // aV actual del personaje que acaba de actuar
-    
-    this.charactersQueue.forEach((character) =>  // forEach: por cada 'character' en 'charactersQueue'...
-    {
-        character.setAV(-sus); // Se le resta el 'sus' de antes al aV de cada personaje
-    });
-
-    this.charactersQueue[0].setAV(this.charactersQueue[0].getBaseAV());  // Se reinicia el aV del personaje que acaba de actuar, devolviendo su valor al suyo base
+    this.CombatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
 
-// Orden de prioridades: aV actual, velocidad actual, enemigo > emoción, y menor nº de acciones en este combate. Si todo esto coincide, se lanza una moneda
-resortCharactersQueue()
-{
-    let i = 0;
-    let found = false;
-
-    let first = this.charactersQueue[0];
-    
-    while ((i + 1) < this.charactersQueue.length && !found)  // La condición está a (i + 1) para que no compare al elemento [0] consigo mismo
-    {
-        let act = this.charactersQueue[i + 1];
-
-        if (first.getCurrentAV() < act.getCurrentAV()) found = true;  // Compara aVs...
-        
-        else if (first.getCurrentAV() == act.getCurrentAV())
-        {
-            if (first.getCurrentSpeed() > act.getCurrentSpeed()) found = true;  // Compara velocidades...
-            else if (first.getCurrentSpeed() == act.getCurrentSpeed())
-            {
-                if (first.isEnemy())  // Mira si 'first' es 'Enemy' y después compara
-                {
-                    if (act.isEnemy())
-                    {
-                        if (first.getactionsThisBattle() < act.getactionsThisBattle()) found = true;
-                        else if (first.getactionsThisBattle() == act.getactionsThisBattle())
-                        {
-                            let coinflip = this.rndPerc.frac();
-                            if (coinflip < 0.5) found = true; 
-                        }
-                    }
-
-                    else found = true;
-                }
-
-                else if (!act.isEnemy())  // Si 'first' no es 'Enemy' tiene que ser 'Alegria' (próximamente 'Emotion' o algo así)...
-                {
-                    if (first.getactionsThisBattle() < act.getactionsThisBattle()) found = true;  // Compara nº de acciones en este combate...
-                    else if (first.getactionsThisBattle() == act.getactionsThisBattle())
-                    {
-                        let coinflip = this.rndPerc.frac();  // Si TODO coincide, "tira una moneda"
-                        if (coinflip < 0.5) found = true;  // Si sale menos de 0,5 (se podría poner al revés), 'first' gana la prioridad
-                    }
-                }
-            }
-        }
-
-        if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
-    }
-
-    Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
-}
 showButtonSkills()
 {
     /* == BOTÓN BÁSICO == */
     this.hud.changeBasicButtonFunction(() => {
-        this.waitingSkill = false;
-        this.waitingTarget = true;
         this.charactersQueue[0].BasicAttack(this);
     });
     /* == BOTÓN HABILIDAD == */
     this.hud.changeHabilityButtonFunction(() => {
-        this.waitingSkill = false;
-        this.waitingTarget = true;
         this.charactersQueue[0].Skill(this);
     });
     /* == BOTÓN DEFINITIVA == */
-    this.hud.changeDefinitiveButtonFunction(() => {
-        this.waitingSkill = false;
-        this.waitingTarget = true;
+    this.hud.changeDefinitiveButtonFunction(() => { 
         this.charactersQueue[0].Ultimate(this);
     });
 }
-/*
-chooseTarget()
-{
-    this.enemiesQueue.forEach(enemy => {
-
-        enemy.removeAllListeners("pointerdown");
-        enemy.setInteractive();
-
-        enemy.once("pointerdown", () => 
-        {
-            this.selectedEnemy = enemy;
-            this.waitingTarget = false;
-
-            this.enemiesQueue.forEach(e => {
-                e.disableInteractive();
-                e.removeAllListeners("pointerdown");
-            });
-
-            this.hud.disableSkillButtons();
-
-            const enemy1 = this.selectedEnemy;
-
-            enemy1.once('animationcomplete', () =>
-            {
-                enemy1.play(enemy1.idleAnim);
-                this.nextCharactersTurn();
-            });
-            this.charactersQueue[0].doSomethingPlayer(enemy1);
-            enemy1.play(enemy1.hurtAnim);
-
-            return enemy1;
-            
-            if (!this.selectedEnemy.isAlive())
-            {
-                this.selectedEnemy.dieAnim();
-            }
-            
-        });
-    });
-} 
-*/
 
 chooseEnemy(callback)
 {
@@ -456,3 +266,45 @@ addLosePanel(){
     });
 }
 }
+
+/*
+chooseTarget()
+{
+    this.enemiesQueue.forEach(enemy => {
+
+        enemy.removeAllListeners("pointerdown");
+        enemy.setInteractive();
+
+        enemy.once("pointerdown", () => 
+        {
+            this.selectedEnemy = enemy;
+            this.waitingTarget = false;
+
+            this.enemiesQueue.forEach(e => {
+                e.disableInteractive();
+                e.removeAllListeners("pointerdown");
+            });
+
+            this.hud.disableSkillButtons();
+
+            const enemy1 = this.selectedEnemy;
+
+            enemy1.once('animationcomplete', () =>
+            {
+                enemy1.play(enemy1.idleAnim);
+                this.nextCharactersTurn();
+            });
+            this.charactersQueue[0].doSomethingPlayer(enemy1);
+            enemy1.play(enemy1.hurtAnim);
+
+            return enemy1;
+            
+            if (!this.selectedEnemy.isAlive())
+            {
+                this.selectedEnemy.dieAnim();
+            }
+            
+        });
+    });
+} 
+*/

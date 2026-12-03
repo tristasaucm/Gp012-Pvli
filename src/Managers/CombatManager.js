@@ -7,6 +7,7 @@ export default class CombatManager{
 	constructor(scene)
     {
 		this.scene = scene;
+		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
 	actualTurn()
 	{
@@ -127,7 +128,7 @@ export default class CombatManager{
 						if (first.getactionsThisBattle() < act.getactionsThisBattle()) found = true;  // Compara nº de acciones en este combate...
 						else if (first.getactionsThisBattle() == act.getactionsThisBattle())
 						{
-							let coinflip = this.scene.rndPerc.frac();  // Si TODO coincide, "tira una moneda"
+							let coinflip = this.rndPerc.frac();  // Si TODO coincide, "tira una moneda"
 							if (coinflip < 0.5) found = true;  // Si sale menos de 0,5 (se podría poner al revés), 'first' gana la prioridad
 						}
 					}

@@ -74,6 +74,32 @@
                  "width":10,
                  "x":480,
                  "y":96
+                }, 
+                {
+                 "height":0,
+                 "id":6,
+                 "name":"SpawnObjeto",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":161.666666666667,
+                 "y":327.666666666667
+                }, 
+                {
+                 "height":0,
+                 "id":7,
+                 "name":"PanelesEleccion",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":335.333333333333,
+                 "y":290
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -113,7 +139,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":6,
+ "nextobjectid":8,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

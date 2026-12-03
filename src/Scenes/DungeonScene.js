@@ -15,7 +15,7 @@ export default class Selection extends Phaser.Scene {
         this.posX = 0;
         this.posY = 0;
 	}
-    init({nextSala = true,battle = false}){
+    init({battle = false}){
         
         // Si venimos de batalla
         if (battle){

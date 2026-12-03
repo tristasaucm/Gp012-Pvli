@@ -59,7 +59,7 @@ export default class PanelManager{
             botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
         });
         botonReturnDungeon.on("pointerdown",()=>{
-            this.scene.scene.start("Dungeon",{posX: this.scene.posmazX,posY: this.scene.posmazY,nextSala: true,battle:true});
+            this.scene.scene.start("Dungeon",{battle:true});
         });
     }
     addLosePanel()
@@ -72,7 +72,7 @@ export default class PanelManager{
             color: "#5f0000",
             fontStyle: 'bold'
         }).setOrigin(0.5,0.5);
-        let botonReturnMenu = this.add.scene.text(500, 350 ,"MENU", 
+        let botonReturnMenu = this.add.scene.text(400, 350 ,"MENU", 
         {
             fontSize: "32px",
             color: "#ffffff",
@@ -90,26 +90,6 @@ export default class PanelManager{
         });
         botonReturnMenu.on("pointerdown",()=>{
             this.scene.scene.start("menu");
-        });
-
-        let botonReturnDungeon = this.scene.add.text(325, 350 ,"Avanzar", 
-        {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 },
-            fontStyle: 'bold'
-        });
-        botonReturnDungeon.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        botonReturnDungeon.setInteractive({ useHandCursor: true })
-        botonReturnDungeon.on("pointerover",()=>{ 
-            botonReturnDungeon.setScale(1).setStyle({ backgroundColor: "#4488dd" });
-        });
-        botonReturnDungeon.on("pointerout",()=>{ 
-            botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
-        });
-        botonReturnDungeon.on("pointerdown",()=>{
-            this.scene.scene.start("Dungeon",{posX: this.scene.posmazX,posY: this.scene.posmazY,nextSala: sala });
         });
     }
 }

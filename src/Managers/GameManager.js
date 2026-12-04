@@ -12,6 +12,7 @@ export default class GameManager
         this.game = game;
 
         GameManager.Instance = this;
+        this.Craiziness = 0;
         this.emotionsQueue = [];
         this.enemiesQueue = [];
     }
@@ -34,5 +35,11 @@ export default class GameManager
     EnemiesQueue()
     {
         return this.enemiesQueue;
+    }
+    setCraizines(Craiziness){
+        this.Craiziness = Craiziness;
+    }
+    getCraiziness(){
+        return this.Craiziness;
     }
 }

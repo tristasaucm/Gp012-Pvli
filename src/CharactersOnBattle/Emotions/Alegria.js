@@ -37,6 +37,7 @@ export default class Alegria extends Character
             {
                 enemy.takeDamage(this.Attack);
                 scene.CombatManager.nextCharactersTurn();
+                scene.BarraLocura.gainCrazinessPercentage(20);
             },
             scene.enemiesQueue);
     }
@@ -48,6 +49,7 @@ export default class Alegria extends Character
                 ally.gainHealthFlat(this.healing);
                 ally.removeAllNegativeState();
                 scene.CombatManager.nextCharactersTurn();
+                scene.BarraLocura.loseCraizinessPercentage(20);
             },
             scene.emotionsQueue);
     }

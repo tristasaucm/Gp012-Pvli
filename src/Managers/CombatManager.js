@@ -1,3 +1,4 @@
+import GameManager from './GameManager.js';
 export default class CombatManager{
 /**
 	 * 
@@ -43,7 +44,6 @@ export default class CombatManager{
 		if (this.scene.charactersQueue[0].isEnemy()) this.scene.hud.setTurnoRival();
 		else this.scene.hud.setTurnoJugador();
 		this.scene.hud.updateHealthBars();
-		
 		if (!this.scene.enemiesQueue.length == 0 && !this.scene.emotionsQueue.length == 0) this.actualTurn();
 		else{
 			if(this.scene.enemiesQueue.length == 0) this.scene.PanelManager.addVictoryPanel();

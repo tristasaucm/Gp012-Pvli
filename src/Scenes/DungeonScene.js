@@ -1,6 +1,8 @@
 //Imports
 import Player from '../CharactersOnDungeon/Player.js';
 import Object from '../Object.js';
+import GameManager from '../Managers/GameManager.js';
+import BarraLocura from '../Managers/BarraLocura.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -15,10 +17,12 @@ export default class Selection extends Phaser.Scene {
         //Creamos el array de las salas visitadas
         this.salasvisitadas = [];
         this.posArray = 0;
+        
         //Generamos la primera aleatoria
         //this.nextSala =  Phaser.Math.Between(1, 2);
         //La añadimos a las visitadas 
         //this.salasvisitadas.push(this.nextSala);
+        
 	}
     init({posX=0,posY=0,nextSala = true,battle = false,currentSala = this.salasvisitadas.length}){
         
@@ -195,6 +199,7 @@ export default class Selection extends Phaser.Scene {
 
         const objeto = new Object(this, player, 'objeto', 800, 600);
         this.physics.add.collider(objeto, suelo);
+        this.BarraLocura = new BarraLocura(this);
     }
 
 }

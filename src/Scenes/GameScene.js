@@ -1,10 +1,11 @@
 import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.js';
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
-import Hud from '../Hud.js'
-import GameManager from '../Managers/GameManager.js'
-import CombatManager from '../Managers/CombatManager.js'
-import PanelManager from '../Managers/PanelManager.js'
+import Hud from '../Hud.js';
+import GameManager from '../Managers/GameManager.js';
+import CombatManager from '../Managers/CombatManager.js';
+import PanelManager from '../Managers/PanelManager.js';
+import BarraLocura from '../Managers/BarraLocura.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -37,7 +38,7 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-
+    
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
 create(){
@@ -46,6 +47,7 @@ create(){
     
     /* == HUD Y FONDOS == */
     this.hud = new Hud(this);
+    this.BarraLocura = new BarraLocura(this);
     
     /* == PERSONAJES EN COMBATE Y TURNOS == */ //(temporal)
     let enemyIndex = 0;

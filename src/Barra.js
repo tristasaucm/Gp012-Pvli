@@ -29,6 +29,25 @@ export default class Barra extends Phaser.GameObjects.Sprite {
     }
     updateFillPercentage(newPercentage)
     {
-        this.rellenoBarra.setCrop(0,0,this.rellenoBarra.width * newPercentage,this.rellenoBarra.height);
+        this.scene.tweens.addCounter({
+        from: this.porcentajeRelleno,
+        to: newPercentage,
+        duration: 600,
+        ease: 'Power2',
+        //Cuando se actualiza guardamos el nuevo porcentaje por el que va el tween
+        onUpdate: (tween) => {
+            const value = tween.getValue();
+            this.porcentajeRelleno = value;
+            
+            // Actualizamos la barra
+            this.rellenoBarra.setCrop(
+                0, 
+                0, 
+                this.rellenoBarra.width * value, 
+                this.rellenoBarra.height
+            );
+        }
+    });
+       
     }
 }

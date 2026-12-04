@@ -17,8 +17,41 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         // Botones de accion del jugador
         this.BotonBasico = this.scene.add.image(290,600,'fondoBotonCombate').setOrigin(1,1).setScale(1.5).setScrollFactor(0, 0);
         this.BotonBasico.setInteractive({useHandCursor:true});
-        this.BotonBasico.on("pointerover", ()=>{this.BotonBasico.setScale(1.7); this.TextoBasico.setScale(1.2);});
-        this.BotonBasico.on("pointerout", ()=>{this.BotonBasico.setScale(1.5); this.TextoBasico.setScale(1);});
+        this.BotonBasico.on("pointerover", ()=>{
+        this.scene.tweens.add
+        ({
+            targets: this.BotonBasico,
+            scale: 1.7,
+            alpha: 255,
+            duration: 100,
+        });
+        //Poner aqui el texto de las estadisticas de los ataques
+        this.scene.tweens.add
+        ({
+            targets: this.TextoBasico,
+            scale: 1.2,
+            alpha: 255,
+            duration: 100,
+        });
+
+        });
+        this.BotonBasico.on("pointerout", ()=>{
+        this.scene.tweens.add
+        ({
+            targets: this.BotonBasico,
+            scale: 1.5,
+            alpha: 255,
+            duration: 100,
+        });
+        //Poner de nuevo aqui el texto del ataque basico
+        this.scene.tweens.add
+        ({
+            targets: this.TextoBasico,
+            scale: 1,
+            alpha: 255,
+            duration: 100,
+        });
+        });
         this.TextoBasico = this.scene.add.text(275, 560, "Ataque Básico", {
         fontSize: '20px',
         color: '#ffffff',
@@ -27,8 +60,40 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         
         this.BotonHabilidad = this.scene.add.image(400,600,'fondoBotonCombate').setOrigin(0.5,1).setScale(1.5).setScrollFactor(0, 0);
         this.BotonHabilidad.setInteractive({useHandCursor:true});
-        this.BotonHabilidad.on("pointerover", ()=>{this.BotonHabilidad.setScale(1.7); this.TextoHabilidad.setScale(1.2);});
-        this.BotonHabilidad.on("pointerout", ()=>{this.BotonHabilidad.setScale(1.5); this.TextoHabilidad.setScale(1);});       
+        this.BotonHabilidad.on("pointerover", ()=>{
+        this.scene.tweens.add
+        ({
+            targets: this.BotonHabilidad,
+            scale: 1.7,
+            alpha: 255,
+            duration: 100,
+        });
+        //Quitar el texto de habilidad para poner las estadisticas
+        this.scene.tweens.add
+        ({
+            targets: this.TextoHabilidad,
+            scale: 1.2,
+            alpha: 255,
+            duration: 100,
+        });
+        });
+        this.BotonHabilidad.on("pointerout", ()=>{
+        this.scene.tweens.add
+        ({
+            targets: this.BotonHabilidad,
+            scale: 1.5,
+            alpha: 255,
+            duration: 100,
+        });
+        //Poner de nuevo aqui el texto de habilidad
+        this.scene.tweens.add
+        ({
+            targets: this.TextoHabilidad,
+            scale: 1,
+            alpha: 255,
+            duration: 100,
+        });
+        });       
         this.TextoHabilidad = this.scene.add.text(400, 560, "Habilidad", {
         fontSize: '20px',
         color: '#ffffff',
@@ -37,8 +102,40 @@ export default class Hud extends Phaser.GameObjects.Sprite {
 
         this.BotonDefinitiva = this.scene.add.image(510,600,'fondoBotonCombate').setOrigin(0,1).setScale(1.5).setScrollFactor(0, 0);
         this.BotonDefinitiva.setInteractive({useHandCursor:true});
-        this.BotonDefinitiva.on("pointerover", ()=>{this.BotonDefinitiva.setScale(1.7); this.TextoDefinitiva.setScale(1.2);});
-        this.BotonDefinitiva.on("pointerout", ()=>{this.BotonDefinitiva.setScale(1.5); this.TextoDefinitiva.setScale(1);});
+        this.BotonDefinitiva.on("pointerover", ()=>{
+        this.scene.tweens.add
+        ({
+            targets: this.BotonDefinitiva,
+            scale: 1.7,
+            alpha: 255,
+            duration: 100,
+        });
+        //Quitar texto de definitiva y poner lo que hace
+        this.scene.tweens.add
+        ({
+            targets: this.TextoDefinitiva,
+            scale: 1.2,
+            alpha: 255,
+            duration: 100,
+        });
+        });
+        this.BotonDefinitiva.on("pointerout", ()=>{
+            this.scene.tweens.add
+            ({
+                targets: this.BotonDefinitiva,
+                scale: 1.5,
+                alpha: 255,
+                duration: 100,
+            });
+            //Aqui poner el texto de nuevo de definitiva
+            this.scene.tweens.add
+            ({
+                targets: this.TextoDefinitiva,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
         this.TextoDefinitiva = this.scene.add.text(540, 560, "Definitiva", {
         fontSize: '20px',
         color: '#ffffff',
@@ -48,8 +145,23 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         // Boton de cambio de personajes
         this.botonCambio = this.scene.add.image(30,30,'botonCambio').setOrigin(0.5,0.5).setScale(0.6).setScrollFactor(0, 0);
         this.botonCambio.setInteractive({useHandCursor:true});
-        this.botonCambio.on("pointerover", ()=>{this.botonCambio.setScale(0.8);});
-        this.botonCambio.on("pointerout", ()=>{this.botonCambio.setScale(0.6);});
+        this.botonCambio.on("pointerover", ()=>{
+        this.scene.tweens.add
+        ({
+            targets: this.botonCambio,
+            scale: 0.8,
+            alpha: 255,
+            duration: 50,
+        });});
+        this.botonCambio.on("pointerout", ()=>{
+            this.scene.tweens.add
+        ({
+            targets: this.botonCambio,
+            scale: 0.6,
+            alpha: 255,
+            duration: 50,
+        });
+        });
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
         this.rellenosBarras = ['barraAlegria', 'barraAnsiedad', 'barraTrauma'];
@@ -57,7 +169,7 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         // Almacenarán las referencias a las barras visuales
         this.emotionBars = [];
         this.enemyBars = [];
-        this.BarraLocura = new Barra(this.scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
+       // this.BarraLocura = new Barra(this.scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
     
     }
     createHealthBars() {
@@ -94,13 +206,37 @@ export default class Hud extends Phaser.GameObjects.Sprite {
     }
     setTurnoRival()
     {
-        this.Turno.setScale(0.7);
-        this.TurnoRival.setScale(1);
+        this.scene.tweens.add
+        ({
+            targets: this.Turno,
+            scale: 0.7,
+            alpha: 255,
+            duration: 150,
+        });
+           this.scene.tweens.add
+        ({
+            targets: this.TurnoRival,
+            scale: 1,
+            alpha: 255,
+            duration: 150,
+        });
     }
     setTurnoJugador()
     {
-        this.Turno.setScale(1);
-        this.TurnoRival.setScale(0.7);
+        this.scene.tweens.add
+        ({
+            targets: this.TurnoRival,
+            scale: 0.7,
+            alpha: 255,
+            duration: 150,
+        });
+           this.scene.tweens.add
+        ({
+            targets: this.Turno,
+            scale: 1,
+            alpha: 255,
+            duration: 150,
+        });
     }
     changeBasicButtonFunction(callback) 
     {

@@ -79,7 +79,14 @@ preUpdate(time, delta)
     // Pierde vida en relación a una cantidad fija
     takeDamage (damage)
     {
-        this.Health -= damage;
+        this.scene.tweens.add
+        ({
+            targets: this.Health,
+            Value:this.Health -=damage ,
+            alpha: 255,
+            duration: 300,
+        });
+        //this.Health -= damage;
         this.showDamage(damage);
 
         if (this.Health < 0) this.Health = 0;
@@ -127,7 +134,7 @@ preUpdate(time, delta)
     gainHealthPercentage (amount)
     {
         const actHealth = this.Health;
-        this.Health += this.baseHealth * amount/100;
+        this.Health +=this.baseHealth * amount/100;
         if (this.Health > this.baseHealth) this.Health = this.baseHealth;
         this.showHeal(this.Health - actHealth);
     }

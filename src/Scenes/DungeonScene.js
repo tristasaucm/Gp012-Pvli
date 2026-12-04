@@ -135,8 +135,6 @@ export default class Selection extends Phaser.Scene {
             this.scene.start("menu");
         });
 
-        const objeto = new Object(this, player, 'objeto', 800, 600);
-        this.physics.add.collider(objeto, suelo);
         this.BarraLocura = new BarraLocura(this);
 
 
@@ -331,7 +329,6 @@ export default class Selection extends Phaser.Scene {
         object = new Object(this, this.player, auxName, posObjetosX + coinflip, posObjetosY + coinflip);
         this.objSpawnPerc /= 2;
         this.objects.push(object);
->>>>>>> main
     }
 
 }

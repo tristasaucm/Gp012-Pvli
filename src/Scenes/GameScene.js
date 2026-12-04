@@ -38,7 +38,6 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-    
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
 create(){

@@ -1,4 +1,4 @@
-import Barra from '../Barra.js';
+import Bar from '../Bar.js';
 import GameManager from './GameManager.js';
 import PanelManager from './PanelManager.js';
 export default class BarraLocura extends Phaser.GameObjects.Sprite {
@@ -6,7 +6,7 @@ export default class BarraLocura extends Phaser.GameObjects.Sprite {
         super(scene);
         this.scene.add.existing(this);
         //Creamos la barra 
-         this.BarraLocura = new Barra(scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
+         this.BarraLocura = new Bar(scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
          //Ponemos la cantidad de locura a 0
          this.Craiziness = GameManager.Instance.getCraiziness();
          this.baseCraizines = 1;

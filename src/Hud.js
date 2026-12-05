@@ -1,4 +1,4 @@
-import Barra from './Barra.js';
+import Bar from './Bar.js';
 import GameManager from './Managers/GameManager.js'
 /**
  * Clase que representa el hud
@@ -179,14 +179,14 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         GameManager.Instance.EnemiesQueue().forEach(character => {
             // Es enemigo -> Creamos barra en el lado de la ansiedad
             let posY = 60 + (this.enemyBars.length * 40);
-            let bar = new Barra(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
+            let bar = new Bar(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
             this.enemyBars.push(bar);
         });
         // Creamos barras de las emociones
         GameManager.Instance.EmotionsQueue().forEach(character =>{
             // Es emocion -> Creamos barra en el lado de la alegria
             let posY = 60 + (this.emotionBars.length * 40);
-            let bar = new Barra(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
+            let bar = new Bar(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
             this.emotionBars.push(bar);
         })
     }

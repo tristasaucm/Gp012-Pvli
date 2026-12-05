@@ -16,7 +16,7 @@ export default class Player extends Phaser.GameObjects.Sprite {
 	 * @param {number} prePosX - punto del frame anterior en x del player
 	 * @param {number} prePosY - punto del frame anterior en y del player
 	 * @param {number} margenError - margen de error de la llegada al punto del jugador
-     * @param {Object[]} inventory - Inventario de objetos del jugador
+     * @param {Item[]} inventory - Inventario de objetos del jugador
 	 */
 	constructor(scene, x, y, speed, imgKey,dt,pointer,imgPunt)
     {
@@ -129,8 +129,8 @@ export default class Player extends Phaser.GameObjects.Sprite {
 
     }
 
-    addObject(object)
+    addItem(item)
     {
-        this.inventory.push(object);
+        this.inventory.push(item);
     }
 }

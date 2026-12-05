@@ -1,6 +1,7 @@
 import Character from '../Character.js';
 import State from '../../State.js';
 import {combatManager} from '../../Managers/CombatManager.js';
+import {hud} from '../../Hud.js';
 /**
  * Clase que representa un personaje Alegria
  * @extends Character
@@ -38,7 +39,7 @@ export default class Alegria extends Character
             {
                 enemy.takeDamage(this.Attack);
                 combatManager.nextCharactersTurn();
-                this.scene.BarraLocura.gainCrazinessPercentage(20);
+                hud.gainCrazinessPercentage(20);
             },
             scene.enemiesQueue);
     }
@@ -50,7 +51,7 @@ export default class Alegria extends Character
                 ally.gainHealthFlat(this.healing);
                 ally.removeAllNegativeState();
                 combatManager.nextCharactersTurn();
-                this.scene.BarraLocura.loseCraizinessPercentage(20);
+                hud.loseCraizinessPercentage(20);
             },
             scene.emotionsQueue);
     }

@@ -5,7 +5,6 @@ import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
 import {panelManager} from '../Managers/PanelManager.js';
-import BarraLocura from '../Managers/BarraLocura.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -42,10 +41,6 @@ create(){
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
     
-    /* == HUD Y FONDOS == */
-    hud.init(this);
-    panelManager.init(this);
-    this.BarraLocura = new BarraLocura(this,270);
     
     /* == PERSONAJES EN COMBATE Y TURNOS == */ //(temporal)
     let enemyIndex = 0;
@@ -67,17 +62,12 @@ create(){
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
-
     
     gameManager.SetEmotionsQueue(this.emotionsQueue);
     gameManager.SetEnemiesQueue(this.enemiesQueue);
-    // Crea las barras de vida
-    hud.createHealthBars();
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
-
-    combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue);
 
     // Posicionamos las emociones
     this.emotionsQueue[0].setPosition(250, 350);
@@ -152,6 +142,12 @@ create(){
         botonPausa.on("pointerdown", () => {
             panelManager.addPausePanel(true);
         });
+        
+    /* == HUD Y FONDOS == */
+    hud.init(this, true);
+    panelManager.init(this);
+
+    combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue);
     combatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
 }

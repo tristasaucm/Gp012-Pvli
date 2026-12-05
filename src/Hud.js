@@ -8,11 +8,125 @@ class Hud{
     constructor()
     {
         this.scene = null;
+
+        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
+        this.rellenosBarras = ['barraAlegria', 'barraAnsiedad', 'barraTrauma'];
+
+        // Almacenarán las referencias a las barras visuales
+        this.emotionBars = [];
+        this.enemyBars = [];
+        this.hudCombateAgregado = false;
     }
-    init(scene)
+    init(scene, battle=false)
     {
         this.scene = scene;
-        // Indicadores Turno
+        // Hud de combate en caso de batalla
+        if (battle){
+            this.AgregarHudCombate();
+        }
+        this.createHealthBars();
+        this.updateHealthBars();
+        this.BarraLocura = new Bar(scene, 750,400,'fondoBarraLocura','barraLocura',270,2,0,-18);
+        this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());
+    }
+    createHealthBars() {
+        this.emotionBars = [];
+        this.enemyBars = [];
+        // Creamos barras de los enemigos
+        gameManager.EnemiesQueue().forEach(character => {
+            // Es enemigo -> Creamos barra en el lado de la ansiedad
+            let posY = 60 + (this.enemyBars.length * 40);
+            let bar = new Bar(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
+            this.enemyBars.push(bar);
+        });
+        // Creamos barras de las emociones
+        gameManager.EmotionsQueue().forEach(character =>{
+            // Es emocion -> Creamos barra en el lado de la alegria
+            let posY = 60 + (this.emotionBars.length * 40);
+            let bar = new Bar(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
+            this.emotionBars.push(bar);
+        })
+    }
+    updateHealthBars() {
+        // Actualizamos las barras de los enemigos
+        gameManager.EnemiesQueue().forEach(character => {
+            let percentage = character.getCurrentHealthPercentage();
+            let characterIndex = character.getIndex();
+            this.enemyBars[characterIndex].updateFillPercentage(percentage);
+        });
+        // Actualizamos las barras de las emociones
+        gameManager.EmotionsQueue().forEach(character => {
+            let percentage = character.getCurrentHealthPercentage();
+            let characterIndex = character.getIndex();
+            this.emotionBars[characterIndex].updateFillPercentage(percentage);
+        });
+    }
+    setTurnoRival()
+    {
+        this.scene.tweens.add
+        ({
+            targets: this.Turno,
+            scale: 0.7,
+            alpha: 255,
+            duration: 150,
+        });
+           this.scene.tweens.add
+        ({
+            targets: this.TurnoRival,
+            scale: 1,
+            alpha: 255,
+            duration: 150,
+        });
+    }
+    setTurnoJugador()
+    {
+        this.scene.tweens.add
+        ({
+            targets: this.TurnoRival,
+            scale: 0.7,
+            alpha: 255,
+            duration: 150,
+        });
+           this.scene.tweens.add
+        ({
+            targets: this.Turno,
+            scale: 1,
+            alpha: 255,
+            duration: 150,
+        });
+    }
+    changeBasicButtonFunction(callback) 
+    {
+        this.BotonBasico.once("pointerdown", callback);
+    }
+    changeDefinitiveButtonFunction(callback) 
+    {
+        this.BotonDefinitiva.once("pointerdown", callback);
+    }
+    changeHabilityButtonFunction(callback) 
+    {
+        this.BotonHabilidad.once("pointerdown", callback);
+    }
+    enableSkillButtons()
+    {
+        this.BotonBasico.setVisible(true);
+        this.BotonHabilidad.setVisible(true);
+        this.BotonDefinitiva.setVisible(true);
+        this.TextoDefinitiva.setVisible(true)
+        this.TextoBasico.setVisible(true)
+        this.TextoHabilidad.setVisible(true)
+    }
+    disableSkillButtons()
+    {
+        this.BotonBasico.setVisible(false);
+        this.BotonHabilidad.setVisible(false);
+        this.BotonDefinitiva.setVisible(false);
+        this.TextoDefinitiva.setVisible(false)
+        this.TextoBasico.setVisible(false)
+        this.TextoHabilidad.setVisible(false)
+    }
+    AgregarHudCombate(){
+        this.hudCombateAgregado = true;
         this.Turno = this.scene.add.image(400,0,'indicadorTurno').setOrigin(1,0).setScale(0.7).setScrollFactor(0, 0);
         this.TurnoRival = this.scene.add.image(400,0,'indicadorTurnoRival').setOrigin(0,0).setScale(0.7).setScrollFactor(0, 0);
 
@@ -164,110 +278,37 @@ class Hud{
             duration: 50,
         });
         });
-
-        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
-        this.rellenosBarras = ['barraAlegria', 'barraAnsiedad', 'barraTrauma'];
-
-        // Almacenarán las referencias a las barras visuales
-        this.emotionBars = [];
-        this.enemyBars = [];
-       // this.BarraLocura = new Barra(this.scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
     }
-    createHealthBars() {
-        this.emotionBars = [];
-        this.enemyBars = [];
-        // Creamos barras de los enemigos
-        gameManager.EnemiesQueue().forEach(character => {
-            // Es enemigo -> Creamos barra en el lado de la ansiedad
-            let posY = 60 + (this.enemyBars.length * 40);
-            let bar = new Bar(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
-            this.enemyBars.push(bar);
-        });
-        // Creamos barras de las emociones
-        gameManager.EmotionsQueue().forEach(character =>{
-            // Es emocion -> Creamos barra en el lado de la alegria
-            let posY = 60 + (this.emotionBars.length * 40);
-            let bar = new Bar(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
-            this.emotionBars.push(bar);
-        })
+    EliminaHudCombate(){
+        this.hudCombateAgregado = false;
+        this.Turno.destroy();
+        this.TurnoRival.destroy();
+        // Botones de accion del jugador
+        this.BotonBasico.destroy();
+        this.TextoBasico.destroy();
+        this.BotonHabilidad.destroy();   
+        this.TextoHabilidad.destroy();
+        this.BotonDefinitiva.destroy();
+        this.TextoDefinitiva.destroy();
+        this.botonCambio.destroy();
     }
-    updateHealthBars() {
-        // Actualizamos las barras de los enemigos
-        gameManager.EnemiesQueue().forEach(character => {
-            let percentage = character.getCurrentHealthPercentage();
-            let characterIndex = character.getIndex();
-            this.enemyBars[characterIndex].updateFillPercentage(percentage);
-        });
-        // Actualizamos las barras de las emociones
-        gameManager.EmotionsQueue().forEach(character => {
-            let percentage = character.getCurrentHealthPercentage();
-            let characterIndex = character.getIndex();
-            this.emotionBars[characterIndex].updateFillPercentage(percentage);
-        });
-    }
-    setTurnoRival()
+    gainCrazinessPercentage (amount)
     {
-        this.scene.tweens.add
-        ({
-            targets: this.Turno,
-            scale: 0.7,
-            alpha: 255,
-            duration: 150,
-        });
-           this.scene.tweens.add
-        ({
-            targets: this.TurnoRival,
-            scale: 1,
-            alpha: 255,
-            duration: 150,
-        });
+        gameManager.AddCraiziness(amount/100);
+        //poner que cuando llegamos a un porcentaje tiramos un dado para ver si nos tenemos que atacar a nostros mismos 
+        //y si llegamos al maximo perdemos
+        if (gameManager.getCraiziness() >= 1){
+            panelManager.addLosePanel();
+        } //Cambiamos o sacamos un panel de derrota
+        console.log(gameManager.getCraiziness())
+        this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());
+       
     }
-    setTurnoJugador()
+    // Gana vida en relación a una cantidad fija
+    loseCraizinessPercentage (amount)
     {
-        this.scene.tweens.add
-        ({
-            targets: this.TurnoRival,
-            scale: 0.7,
-            alpha: 255,
-            duration: 150,
-        });
-           this.scene.tweens.add
-        ({
-            targets: this.Turno,
-            scale: 1,
-            alpha: 255,
-            duration: 150,
-        });
-    }
-    changeBasicButtonFunction(callback) 
-    {
-        this.BotonBasico.once("pointerdown", callback);
-    }
-    changeDefinitiveButtonFunction(callback) 
-    {
-        this.BotonDefinitiva.once("pointerdown", callback);
-    }
-    changeHabilityButtonFunction(callback) 
-    {
-        this.BotonHabilidad.once("pointerdown", callback);
-    }
-    enableSkillButtons()
-    {
-        this.BotonBasico.setVisible(true);
-        this.BotonHabilidad.setVisible(true);
-        this.BotonDefinitiva.setVisible(true);
-        this.TextoDefinitiva.setVisible(true)
-        this.TextoBasico.setVisible(true)
-        this.TextoHabilidad.setVisible(true)
-    }
-    disableSkillButtons()
-    {
-        this.BotonBasico.setVisible(false);
-        this.BotonHabilidad.setVisible(false);
-        this.BotonDefinitiva.setVisible(false);
-        this.TextoDefinitiva.setVisible(false)
-        this.TextoBasico.setVisible(false)
-        this.TextoHabilidad.setVisible(false)
+        gameManager.AddCraiziness(-amount/100);
+        this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());
     }
 }
 export const hud = new Hud();

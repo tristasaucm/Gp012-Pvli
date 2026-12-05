@@ -107,7 +107,7 @@ class PanelManager{
             fontSize: "64px",
             color: "#5f0000",
             fontStyle: 'bold'
-        }).setOrigin(0.5,0.5);
+        }).setOrigin(0.5,0.5).setScrollFactor(0, 0);
         let botonReturnMenu = this.scene.add.text(400, 300 ,"MENU", 
         {
             fontSize: "32px",

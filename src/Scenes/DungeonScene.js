@@ -2,7 +2,7 @@
 import Player from '../CharactersOnDungeon/Player.js';
 import Item from '../Item.js';
 import { gameManager } from '../Managers/GameManager.js';
-import BarraLocura from '../Managers/BarraLocura.js';
+import { hud } from '../Hud.js';
 import Mod from '../Mod.js';
 import {panelManager} from '../Managers/PanelManager.js';
 /**
@@ -39,8 +39,7 @@ export default class Selection extends Phaser.Scene {
         gameManager.AddSala(this.sala);
         
         // Comprobacion de salas
-        console.log(this.sala);
-        console.log(gameManager.NumSalasVisitadas() - 1);
+        console.log(this.sala + " agregada en pos: " + (gameManager.NumSalasVisitadas() - 1));
         console.log("Eleccion: " + this.election);
     }
     preload()
@@ -151,9 +150,6 @@ export default class Selection extends Phaser.Scene {
         botonPausa.on("pointerdown", () => {
             panelManager.addPausePanel(false);
         });
-
-        this.BarraLocura = new BarraLocura(this);
-
 
         this.objSpawnPerc = 67;
         this.items = [];
@@ -313,6 +309,7 @@ export default class Selection extends Phaser.Scene {
                 }
             });
         }
+        hud.init(this);
     }
 
     update()

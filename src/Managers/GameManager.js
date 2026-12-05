@@ -11,6 +11,13 @@ class GameManager
         //Creamos el array de las salas visitadas
         this.salasvisitadas = [];
     }
+    reset(){
+        this.Craiziness = 0;
+        this.emotionsQueue = [];
+        this.enemiesQueue = [];
+        //Creamos el array de las salas visitadas
+        this.salasvisitadas = [];
+    }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
     SetEmotionsQueue(emotions)
     {
@@ -31,8 +38,9 @@ class GameManager
     {
         return this.enemiesQueue;
     }
-    setCraizines(Craiziness){
-        this.Craiziness = Craiziness;
+    AddCraiziness(Craiziness){
+        this.Craiziness += Craiziness;
+        if (this.Craiziness < 0) this.Craiziness = 0;
     }
     getCraiziness(){
         return this.Craiziness;

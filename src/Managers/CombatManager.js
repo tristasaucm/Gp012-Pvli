@@ -100,6 +100,8 @@ class CombatManager{
 		this.enemiesQueue = processQueue(this.enemiesQueue);
 		this.emotionsQueue = processQueue(this.emotionsQueue);
 		this.charactersQueue = processQueue(this.charactersQueue);
+		gameManager.SetEmotionsQueue(this.emotionsQueue);
+		gameManager.SetEnemiesQueue(this.enemiesQueue);
 	}
 	// Actualiza el action value de todos los personajes
 	updateaVs()

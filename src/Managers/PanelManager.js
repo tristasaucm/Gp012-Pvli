@@ -117,7 +117,7 @@ export default class PanelManager{
         botonReturnMenu.setInteractive({ useHandCursor: true })
         botonReturnMenu.on("pointerover",()=>{ 
             botonReturnMenu.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
+            this.scene.tweens.add
             ({
                 targets: botonReturnMenu,
                 scale: 1,

@@ -1,21 +1,24 @@
-export default class PanelManager{
+import {hud} from '../Hud.js';
+/*
+    Clase que crea paneles
+*/
+class PanelManager{
 /**
 	 * 
 	 * @param {Scene} scene // Escena donde enseñar el panel
      * 
 	 */
-	constructor(scene)
-    {        
-        if (PanelManager.Instance) return PanelManager.Instance;
+	constructor()
+    {
 
-		this.scene = scene;
-        PanelManager.Instance = this;
-        
     }
-    
+    init(scene)
+    {
+		this.scene = scene;
+    }
     addVictoryPanel()
     {
-        this.scene.hud.disableSkillButtons();
+        hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
         this.scene.add.text(400, 250 ,"Victoria", 
         {
@@ -65,7 +68,7 @@ export default class PanelManager{
     }
     addLosePanel()
     {
-        this.scene.hud.disableSkillButtons();
+        hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
         this.scene.add.text(400, 250 ,"Derrota", 
         {
@@ -95,7 +98,7 @@ export default class PanelManager{
     }
     addPausePanel(battle = false){
         if(battle){
-        this.scene.hud.disableSkillButtons();
+        hud.disableSkillButtons();
         }
         
       let panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
@@ -170,7 +173,7 @@ export default class PanelManager{
         });
         botonReturnPartida.on("pointerdown",()=>{
             if(battle){
-            this.scene.hud.enableSkillButtons();
+            hud.enableSkillButtons();
             }
             botonReturnMenu.destroy();
             botonReturnPartida.destroy();
@@ -179,3 +182,4 @@ export default class PanelManager{
         });
     }
 }
+export const panelManager = new PanelManager();

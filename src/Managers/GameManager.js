@@ -1,17 +1,10 @@
 /**
  * Clase que se encarga de manejar datos del juego
  */
-export default class GameManager
+class GameManager
 {
-    static Instance = null;
-
-    constructor(game)
+    constructor()
     {
-        if (GameManager.Instance) return GameManager.Instance;
-
-        this.game = game;
-
-        GameManager.Instance = this;
         this.Craiziness = 0;
         this.emotionsQueue = [];
         this.enemiesQueue = [];
@@ -60,3 +53,4 @@ export default class GameManager
         this.salasvisitadas.length = 0;
     }
 }
+    export const gameManager = new GameManager();

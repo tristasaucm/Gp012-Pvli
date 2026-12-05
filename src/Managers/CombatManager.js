@@ -1,40 +1,64 @@
-import GameManager from './GameManager.js';
-export default class CombatManager{
+import {gameManager} from './GameManager.js';
+import {hud} from '../Hud.js';
+import {panelManager} from '../Managers/PanelManager.js';
+class CombatManager{
 /**
 	 * 
 	 * @param {Scene} scene // Tener un puntero a todos los atributos de la escena de combate
      * 
 	 */
-	constructor(scene)
+	constructor()
     {
-		this.scene = scene;
+    	this.charactersQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
+	init(characters, emotions, enemies){
+		this.charactersQueue = characters;
+		this.emotionsQueue = emotions;
+		this.enemiesQueue = enemies;
+	}
 	actualTurn()
 	{
-		console.log (this.scene.charactersQueue);
-		if (this.scene.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
+		console.log (this.charactersQueue);
+		if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
 		{
 			console.log ("[TURNO ENEMIGO]");
 
-			this.scene.hud.disableSkillButtons();
-			this.scene.charactersQueue[0].once('animationcomplete', () =>
+			hud.disableSkillButtons();
+			this.charactersQueue[0].once('animationcomplete', () =>
 			{
 				// Volver a idle según el enemigo
-				this.scene.charactersQueue[0].play(this.scene.charactersQueue[0].idleAnim);
-				this.scene.charactersQueue[0].doSomethingAI(this.scene.emotionsQueue);
+				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);
+				this.charactersQueue[0].doSomethingAI(this.emotionsQueue);
 				// Avanzar el turno después
-				this.scene.CombatManager.nextCharactersTurn();
+				this.nextCharactersTurn();
 			});
-			this.scene.charactersQueue[0].play(this.scene.charactersQueue[0].attackAnim);
+			this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
 		}
 		else
 		{
 			console.log ("[TURNO JUGADOR]");
 
-			this.scene.showButtonSkills();
-			this.scene.hud.enableSkillButtons();
+			this.changeAndShowButtonSkills();
 		}
+	}
+	
+	changeAndShowButtonSkills()
+	{
+	    /* == BOTÓN BÁSICO == */
+	    hud.changeBasicButtonFunction(() => {
+	        this.charactersQueue[0].BasicAttack(this);
+	    });
+	    /* == BOTÓN HABILIDAD == */
+	    hud.changeHabilityButtonFunction(() => {
+	        this.charactersQueue[0].Skill(this);
+	    });
+	    /* == BOTÓN DEFINITIVA == */
+	    hud.changeDefinitiveButtonFunction(() => { 
+	        this.charactersQueue[0].Ultimate(this);
+	    });
+		// Mostrar los botones
+		hud.enableSkillButtons();
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
@@ -42,13 +66,13 @@ export default class CombatManager{
 		this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
 		this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)
 		this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
-		if (this.scene.charactersQueue[0].isEnemy()) this.scene.hud.setTurnoRival();
-		else this.scene.hud.setTurnoJugador();
-		this.scene.hud.updateHealthBars();
-		if (!this.scene.enemiesQueue.length == 0 && !this.scene.emotionsQueue.length == 0) this.actualTurn();
+		if (this.charactersQueue[0].isEnemy()) hud.setTurnoRival();
+		else hud.setTurnoJugador();
+		hud.updateHealthBars();
+		if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
 		else{
-			if(this.scene.enemiesQueue.length == 0) this.scene.PanelManager.addVictoryPanel();
-			else this.scene.PanelManager.addLosePanel();
+			if(this.enemiesQueue.length == 0) panelManager.addVictoryPanel();
+			else panelManager.addLosePanel();
 		}
 	}
 	cleanDeadCharacters() 
@@ -57,7 +81,7 @@ export default class CombatManager{
 		const processQueue = (queue) => {
 			return queue.filter(character => {
 				if (!character.isAlive()) {
-					this.scene.hud.updateHealthBars();
+					hud.updateHealthBars();
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
 					if (character.active) {
 						character.play(character.dieAnim);
@@ -73,21 +97,21 @@ export default class CombatManager{
 		};
 
 		// Aplicamos la limpieza a todas las colas
-		this.scene.enemiesQueue = processQueue(this.scene.enemiesQueue);
-		this.scene.emotionsQueue = processQueue(this.scene.emotionsQueue);
-		this.scene.charactersQueue = processQueue(this.scene.charactersQueue);
+		this.enemiesQueue = processQueue(this.enemiesQueue);
+		this.emotionsQueue = processQueue(this.emotionsQueue);
+		this.charactersQueue = processQueue(this.charactersQueue);
 	}
 	// Actualiza el action value de todos los personajes
 	updateaVs()
 	{
-		let sus = this.scene.charactersQueue[0].getCurrentAV();  // aV actual del personaje que acaba de actuar
+		let sus = this.charactersQueue[0].getCurrentAV();  // aV actual del personaje que acaba de actuar
 		
-		this.scene.charactersQueue.forEach((character) =>  // forEach: por cada 'character' en 'charactersQueue'...
+		this.charactersQueue.forEach((character) =>  // forEach: por cada 'character' en 'charactersQueue'...
 		{
 			character.setAV(-sus); // Se le resta el 'sus' de antes al aV de cada personaje
 		});
 
-		this.scene.charactersQueue[0].setAV(this.scene.charactersQueue[0].getBaseAV());  // Se reinicia el aV del personaje que acaba de actuar, devolviendo su valor al suyo base
+		this.charactersQueue[0].setAV(this.charactersQueue[0].getBaseAV());  // Se reinicia el aV del personaje que acaba de actuar, devolviendo su valor al suyo base
 	}
 	// Orden de prioridades: aV actual, velocidad actual, enemigo > emoción, y menor nº de acciones en este combate. Si todo esto coincide, se lanza una moneda
 	resortCharactersQueue()
@@ -95,11 +119,11 @@ export default class CombatManager{
 		let i = 0;
 		let found = false;
 
-		let first = this.scene.charactersQueue[0];
+		let first = this.charactersQueue[0];
 		
-		while ((i + 1) < this.scene.charactersQueue.length && !found)  // La condición está a (i + 1) para que no compare al elemento [0] consigo mismo
+		while ((i + 1) < this.charactersQueue.length && !found)  // La condición está a (i + 1) para que no compare al elemento [0] consigo mismo
 		{
-			let act = this.scene.charactersQueue[i + 1];
+			let act = this.charactersQueue[i + 1];
 
 			if (first.getCurrentAV() < act.getCurrentAV()) found = true;  // Compara aVs...
 			
@@ -138,7 +162,7 @@ export default class CombatManager{
 			if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
 		}
 
-		Phaser.Utils.Array.MoveTo(this.scene.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
+		Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
 	}
 	chooseTarget(callback, type)
 	{
@@ -159,3 +183,4 @@ export default class CombatManager{
 		});
 	}
 }
+export const combatManager = new CombatManager();

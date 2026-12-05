@@ -1,10 +1,10 @@
 import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.js';
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
-import Hud from '../Hud.js';
-import GameManager from '../Managers/GameManager.js';
-import CombatManager from '../Managers/CombatManager.js';
-import PanelManager from '../Managers/PanelManager.js';
+import {hud} from '../Hud.js';
+import {gameManager} from '../Managers/GameManager.js';
+import {combatManager} from '../Managers/CombatManager.js';
+import {panelManager} from '../Managers/PanelManager.js';
 import BarraLocura from '../Managers/BarraLocura.js';
 /**
  * Escena principal.
@@ -25,8 +25,6 @@ constructor()
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-    this.CombatManager = new CombatManager(this)
-    this.PanelManager = new PanelManager(this)
 }
 init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     //Posicion actual de la mazmorra
@@ -45,7 +43,8 @@ create(){
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
     
     /* == HUD Y FONDOS == */
-    this.hud = new Hud(this);
+    hud.init(this);
+    panelManager.init(this);
     this.BarraLocura = new BarraLocura(this,270);
     
     /* == PERSONAJES EN COMBATE Y TURNOS == */ //(temporal)
@@ -69,13 +68,16 @@ create(){
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
 
-    GameManager.Instance.SetEmotionsQueue(this.emotionsQueue);
-    GameManager.Instance.SetEnemiesQueue(this.enemiesQueue);
+    
+    gameManager.SetEmotionsQueue(this.emotionsQueue);
+    gameManager.SetEnemiesQueue(this.enemiesQueue);
     // Crea las barras de vida
-    this.hud.createHealthBars();
+    hud.createHealthBars();
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
+
+    combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue);
 
     // Posicionamos las emociones
     this.emotionsQueue[0].setPosition(250, 350);
@@ -148,29 +150,8 @@ create(){
 
         // Al pulsar el botón
         botonPausa.on("pointerdown", () => {
-            PanelManager.Instance.addPausePanel(true);
+            panelManager.addPausePanel(true);
         });
-    this.CombatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
-}
-
-showButtonSkills()
-{
-    /* == BOTÓN BÁSICO == */
-    this.hud.changeBasicButtonFunction(() => {
-        this.charactersQueue[0].BasicAttack(this);
-    });
-    /* == BOTÓN HABILIDAD == */
-    this.hud.changeHabilityButtonFunction(() => {
-        this.charactersQueue[0].Skill(this);
-    });
-    /* == BOTÓN DEFINITIVA == */
-    this.hud.changeDefinitiveButtonFunction(() => { 
-        this.charactersQueue[0].Ultimate(this);
-    });
-}
-
-showTurnsUI()
-{
-
+    combatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
 }

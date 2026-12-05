@@ -1,10 +1,10 @@
 //Imports
 import Player from '../CharactersOnDungeon/Player.js';
 import Item from '../Item.js';
-import GameManager from '../Managers/GameManager.js';
+import { gameManager } from '../Managers/GameManager.js';
 import BarraLocura from '../Managers/BarraLocura.js';
 import Mod from '../Mod.js';
-import PanelManager from '../Managers/PanelManager.js';
+import {panelManager} from '../Managers/PanelManager.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -16,7 +16,6 @@ export default class Selection extends Phaser.Scene {
 		super({ key: 'Dungeon' }); //seteamos el nobmre de la escena para el SceneManager
         this.posX = 0;
         this.posY = 0;
-        this.PanelManager = new PanelManager(this);
     
 	}
     init({battle = false}){
@@ -24,7 +23,7 @@ export default class Selection extends Phaser.Scene {
         // Si venimos de batalla
         if (battle){
             // Reiniciamos el array de salas visitadas
-            GameManager.Instance.ResetSalasVisitadas();
+            gameManager.ResetSalasVisitadas();
         }
         // Carga de la sala
         let opciones = ['Sala', 'SalaBifurcacion'];
@@ -37,11 +36,11 @@ export default class Selection extends Phaser.Scene {
         else{
             this.election = false;
         }
-        GameManager.Instance.AddSala(this.sala);
+        gameManager.AddSala(this.sala);
         
         // Comprobacion de salas
         console.log(this.sala);
-        console.log(GameManager.Instance.NumSalasVisitadas() - 1);
+        console.log(gameManager.NumSalasVisitadas() - 1);
         console.log("Eleccion: " + this.election);
     }
     preload()
@@ -49,6 +48,7 @@ export default class Selection extends Phaser.Scene {
        
     }
     create(){
+        panelManager.init(this);
         //--- Constantes---
         const globalScale = 2.5;
         // #region --- Tilemap---
@@ -97,7 +97,7 @@ export default class Selection extends Phaser.Scene {
         // Trigger de la salida para cambiar de sala
         this.physics.add.overlap(this.player, CambioSala,()=>{
             //Si ya hemos visitado 7 salas cargamos el combate
-            if(GameManager.Instance.NumSalasVisitadas() > 7){
+            if(gameManager.NumSalasVisitadas() > 7){
                 this.scene.start("game");
             }
             //Cargamos la siguiente dungeon
@@ -149,7 +149,7 @@ export default class Selection extends Phaser.Scene {
 
         // Al pulsar el botón
         botonPausa.on("pointerdown", () => {
-            PanelManager.Instance.addPausePanel(false);
+            panelManager.addPausePanel(false);
         });
 
         this.BarraLocura = new BarraLocura(this);

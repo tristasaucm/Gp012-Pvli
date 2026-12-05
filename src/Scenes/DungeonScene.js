@@ -4,6 +4,7 @@ import Object from '../Object.js';
 import GameManager from '../Managers/GameManager.js';
 import BarraLocura from '../Managers/BarraLocura.js';
 import Mod from '../Mod.js';
+import PanelManager from '../Managers/PanelManager.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -15,6 +16,7 @@ export default class Selection extends Phaser.Scene {
 		super({ key: 'Dungeon' }); //seteamos el nobmre de la escena para el SceneManager
         this.posX = 0;
         this.posY = 0;
+        this.PanelManager = new PanelManager(this);
     
 	}
     init({battle = false}){
@@ -111,28 +113,43 @@ export default class Selection extends Phaser.Scene {
         this.physics.add.existing(ColliderEntrada,true);
         this.physics.add.collider(this.player,ColliderEntrada);
        
-        let botonBackMenu = this.add.text(650, 30 ,"MENU", 
-        {
+        const botonPausa = this.add.text(760, 25, "[]", {
             fontSize: "32px",
             color: "#ffffff",
             backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 }
+            padding: { x: 5, y: 5 }
         });
-        botonBackMenu.setScale(0.8);
-        botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
-        botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
-        botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
-        botonBackMenu.on("pointerover",()=>
-        {
-            botonBackMenu.setScale(1);
-            botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
+
+        botonPausa.setOrigin(0.5);
+        botonPausa.setInteractive({ useHandCursor: true });
+        botonPausa.setScrollFactor(0, 0);
+        // Al pasar el ratón por encima
+        botonPausa.on("pointerover", () => {
+            botonPausa.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
         });
-        botonBackMenu.on("pointerout",()=>{
-            botonBackMenu.setScale(0.8);
-            botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
+
+        // Al retirar el ratón
+        botonPausa.on("pointerout", () => {
+            botonPausa.setStyle({ backgroundColor: "#2266aa" });
+            this.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
         });
-        botonBackMenu.on("pointerdown",()=>{
-            this.scene.start("menu");
+
+        // Al pulsar el botón
+        botonPausa.on("pointerdown", () => {
+            PanelManager.Instance.addPausePanel(false);
         });
 
         this.BarraLocura = new BarraLocura(this);

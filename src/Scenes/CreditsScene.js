@@ -49,11 +49,23 @@ export default class Credits extends Phaser.Scene{
         botonBackMenu.setInteractive({ useHandCursor: true });
 
         botonBackMenu.on("pointerover",()=>{
-            botonBackMenu.setScale(1.2);
+            this.tweens.add
+            ({
+                targets: botonBackMenu,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
             botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
         });
         botonBackMenu.on("pointerout",()=>{
-            botonBackMenu.setScale(1);
+             this.tweens.add
+            ({
+                targets: botonBackMenu,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
             botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
         });
         botonBackMenu.on("pointerdown",()=>{

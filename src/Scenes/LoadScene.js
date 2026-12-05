@@ -15,8 +15,9 @@ export default class load extends Phaser.Scene {
             text: 'Cargando...',
             style: {
                 fontFamily: "Comic Sans MS",
-                font: '32px',
-                fill: '#aa2bcd'
+                font: '64px',
+                fill: '#aa2bcd',
+                fontStyle: 'Bold'
             }
         });
         loadText.setOrigin(0.5);

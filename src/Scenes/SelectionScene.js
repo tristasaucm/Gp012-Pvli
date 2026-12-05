@@ -32,13 +32,25 @@ export default class Selection extends Phaser.Scene {
         // Al pasar el ratón por encima
         botonJugar.on("pointerover", () => {
             botonJugar.setStyle({ backgroundColor: "#4488dd" });
-            botonJugar.setScale(1.2);
+            this.tweens.add
+            ({
+                targets: botonJugar,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al retirar el ratón
         botonJugar.on("pointerout", () => {
             botonJugar.setStyle({ backgroundColor: "#2266aa" });
-            botonJugar.setScale(1);
+            this.tweens.add
+            ({
+                targets: botonJugar,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al pulsar el botón
@@ -58,13 +70,25 @@ export default class Selection extends Phaser.Scene {
         // Al pasar el ratón por encima
         botonJugar2.on("pointerover", () => {
             botonJugar2.setStyle({ backgroundColor: "#4488dd" });
-            botonJugar2.setScale(1.2);
+            this.tweens.add
+            ({
+                targets: botonJugar2,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al retirar el ratón
         botonJugar2.on("pointerout", () => {
             botonJugar2.setStyle({ backgroundColor: "#2266aa" });
-            botonJugar2.setScale(1);
+            this.tweens.add
+            ({
+                targets: botonJugar2,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al pulsar el botón

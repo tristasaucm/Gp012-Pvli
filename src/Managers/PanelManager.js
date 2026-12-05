@@ -10,6 +10,7 @@ export default class PanelManager{
 
 		this.scene = scene;
         PanelManager.Instance = this;
+        
     }
     
     addVictoryPanel()
@@ -72,7 +73,7 @@ export default class PanelManager{
             color: "#5f0000",
             fontStyle: 'bold'
         }).setOrigin(0.5,0.5);
-        let botonReturnMenu = this.add.scene.text(400, 350 ,"MENU", 
+        let botonReturnMenu = this.scene.add.text(400, 350 ,"MENU", 
         {
             fontSize: "32px",
             color: "#ffffff",
@@ -90,6 +91,91 @@ export default class PanelManager{
         });
         botonReturnMenu.on("pointerdown",()=>{
             this.scene.scene.start("menu");
+        });
+    }
+    addPausePanel(battle = false){
+        if(battle){
+        this.scene.hud.disableSkillButtons();
+        }
+        
+      let panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
+      let texto=  this.scene.add.text(400, 225 ,"Pausa", 
+        {
+            fontSize: "64px",
+            color: "#5f0000",
+            fontStyle: 'bold'
+        }).setOrigin(0.5,0.5);
+        let botonReturnMenu = this.scene.add.text(400, 300 ,"MENU", 
+        {
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 20, y: 10 },
+            fontStyle: 'bold'
+        });
+        botonReturnMenu.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
+        botonReturnMenu.setInteractive({ useHandCursor: true })
+        botonReturnMenu.on("pointerover",()=>{ 
+            botonReturnMenu.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add
+            ({
+                targets: botonReturnMenu,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        botonReturnMenu.on("pointerout",()=>{ 
+            botonReturnMenu.setStyle({ backgroundColor: "#2266aa" });
+             this.scene.tweens.add
+            ({
+                targets: botonReturnMenu,
+                scale: 0.8,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        botonReturnMenu.on("pointerdown",()=>{
+            this.scene.scene.start("menu");
+        });
+        let botonReturnPartida = this.scene.add.text(400, 375 ,"Volver", 
+        {
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 20, y: 10 },
+            fontStyle: 'bold'
+        });
+        botonReturnPartida.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
+        botonReturnPartida.setInteractive({ useHandCursor: true })
+        botonReturnPartida.on("pointerover",()=>{ 
+            botonReturnPartida.setStyle({ backgroundColor: "#4488dd" });
+             this.scene.tweens.add
+            ({
+                targets: botonReturnPartida,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        botonReturnPartida.on("pointerout",()=>{ 
+            botonReturnPartida.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
+            this.scene.tweens.add
+            ({
+                targets: botonReturnPartida,
+                scale: 0.8,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        botonReturnPartida.on("pointerdown",()=>{
+            if(battle){
+            this.scene.hud.enableSkillButtons();
+            }
+            botonReturnMenu.destroy();
+            botonReturnPartida.destroy();
+            panel.destroy();
+            texto.destroy();
         });
     }
 }

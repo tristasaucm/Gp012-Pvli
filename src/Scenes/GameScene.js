@@ -46,7 +46,7 @@ create(){
     
     /* == HUD Y FONDOS == */
     this.hud = new Hud(this);
-    this.BarraLocura = new BarraLocura(this);
+    this.BarraLocura = new BarraLocura(this,270);
     
     /* == PERSONAJES EN COMBATE Y TURNOS == */ //(temporal)
     let enemyIndex = 0;
@@ -89,29 +89,67 @@ create(){
 
     /* == BOTÓN MENU == */
     this.pointer = this.input.activePointer;
-    let botonBackMenu = this.add.text(650, 30 ,"MAZMORRA", 
-    {
-        fontSize: "32px",
-        color: "#ffffff",
-        backgroundColor: "#2266aa",
-        padding: { x: 20, y: 10 }
-    });
-    botonBackMenu.setScale(0.8);
-    botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
-    botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
-    botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
-    botonBackMenu.on("pointerover",()=>
-    {
-        botonBackMenu.setScale(1);
-        botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
-    });
-    botonBackMenu.on("pointerout",()=>{
-        botonBackMenu.setScale(0.8);
-        botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
-    });
-    botonBackMenu.on("pointerdown",()=>{
-        this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
-    });
+    //let botonBackMenu = this.add.text(650, 30 ,"MAZMORRA", 
+    //{
+    //    fontSize: "32px",
+    //    color: "#ffffff",
+    //    backgroundColor: "#2266aa",
+    //    padding: { x: 20, y: 10 }
+    //});
+    //botonBackMenu.setScale(0.8);
+    //botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
+    //botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
+    //botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
+    //botonBackMenu.on("pointerover",()=>
+    //{
+    //    botonBackMenu.setScale(1);
+    //    botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
+    //});
+    //botonBackMenu.on("pointerout",()=>{
+    //    botonBackMenu.setScale(0.8);
+    //    botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
+    //});
+    //botonBackMenu.on("pointerdown",()=>{
+    //    this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
+    //});
+       const botonPausa = this.add.text(760, 25, "[]", {
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 5, y: 5 }
+        });
+
+        botonPausa.setOrigin(0.5);
+        botonPausa.setInteractive({ useHandCursor: true });
+
+        // Al pasar el ratón por encima
+        botonPausa.on("pointerover", () => {
+            botonPausa.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+
+        // Al retirar el ratón
+        botonPausa.on("pointerout", () => {
+            botonPausa.setStyle({ backgroundColor: "#2266aa" });
+            this.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+
+        // Al pulsar el botón
+        botonPausa.on("pointerdown", () => {
+            PanelManager.Instance.addPausePanel(true);
+        });
     this.CombatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
 

@@ -1,6 +1,6 @@
 import Hud from '../Hud.js'
 import Mod from '../Mod.js'
-import State from './States.js'
+import State from '../State.js'
 /**
  * Clase que representa un personaje
  * @extends Phaser.GameObjects.Sprite

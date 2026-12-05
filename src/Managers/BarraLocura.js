@@ -1,4 +1,4 @@
-import Barra from '../Barra.js';
+import Bar from '../Bar.js';
 import GameManager from './GameManager.js';
 import PanelManager from './PanelManager.js';
 export default class BarraLocura extends Phaser.GameObjects.Sprite {

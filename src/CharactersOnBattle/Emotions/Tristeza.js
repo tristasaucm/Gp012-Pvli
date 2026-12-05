@@ -38,7 +38,7 @@ export default class Tristeza extends Character
                 {
                     enemy.takeDamage(this.Attack);
                 }
-            }
+            },
             scene.enemiesQueue);
     }
     Skill(scene)
@@ -47,7 +47,7 @@ export default class Tristeza extends Character
             {
                 this.depresion = new State('Depresion', 'Attack', 20, 3);
                 enemy.addNegativeState(this.depresion);
-            }   
+            },   
             scene.enemiesQueue);
     }
     Ultimate(scene)

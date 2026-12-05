@@ -1,6 +1,6 @@
 //Imports
 import Player from '../CharactersOnDungeon/Player.js';
-import Object from '../Object.js';
+import Item from '../Item.js';
 import GameManager from '../Managers/GameManager.js';
 import BarraLocura from '../Managers/BarraLocura.js';
 import Mod from '../Mod.js';
@@ -156,7 +156,7 @@ export default class Selection extends Phaser.Scene {
 
 
         this.objSpawnPerc = 67;
-        this.objects = [];
+        this.items = [];
         let fail = false;
 
         let coinflip = Phaser.Math.Between(0, 99);
@@ -168,13 +168,13 @@ export default class Selection extends Phaser.Scene {
         let posObjetosY = posSpawnObjetos.y*globalScale;
 
         // Spawn de hasta 3 objetos
-        while (this.objects.length < 3 && !fail)
+        while (this.items.length < 3 && !fail)
         {
             // Cuando se da la probabilidad para spawnear otro objeto
             if (coinflip < this.objSpawnPerc)
             {
                 // Crea un objeto
-                this.spawnObject(posObjetosX, posObjetosY, coinflip, suelo);
+                this.spawnObject(posObjetosX, posObjetosY, coinflip);
 
                 // Para la generacion del siguiente objeto
                 coinflip = Phaser.Math.Between(0, 99);
@@ -192,38 +192,53 @@ export default class Selection extends Phaser.Scene {
 
             let rnd1 = Phaser.Math.Between(0, 3);
             let rnd2 = Phaser.Math.Between(0, 3);
+            while (rnd2 === rnd1) rnd2 = Phaser.Math.Between(0, 3);
+
+            this.mod3 = null;
     
             let modsHUD = [];
 
             if (normal)
             {
-                this.mod = new Mod(data.buffs[rnd1]);
-                modsHUD.push(data.buffs[rnd1]);
+                let coinflip = Phaser.Math.Between(0, 99);
+                if (coinflip < 25)
+                {
+                    this.mod = new Mod(data.hybrids.normal[rnd1].effects[0], this[data.hybrids.normal[rnd1].effects[0].character]);
+                    this.mod2 = new Mod(data.hybrids.normal[rnd1].effects[1], this[data.hybrids.normal[rnd1].effects[1].character]);
+                    modsHUD.push(data.hybrids.normal[rnd1]);
 
-                // Esto es para hacer mejoras "complejas", con efectos positivos y negativos, pero aún no está bien implementado porque hay q cambiar el archivo Mod
-                /*let coinflip = this.random.frac();
-                if (coinflip < 0.25) this.buff2 = new Mod(data.hybrids[rnd2]);*/
-                this.mod2 = new Mod(data.buffs[rnd2]);
+                    this.mod3 = new Mod(data.buffs[rnd2], data.buffs[rnd2].character);
+                }
+
+                else
+                {
+                    this.mod = new Mod(data.buffs[rnd1], this[data.buffs[rnd1].character]);
+                    this.mod2 = new Mod(data.buffs[rnd2], this[data.buffs[rnd2].character]);
+                    modsHUD.push(data.buffs[rnd1]);
+                }
+
                 modsHUD.push(data.buffs[rnd2]);
             }
 
             else if (trap)
             {
-                this.mod = new Mod(data.traps[rnd1]);
+                this.mod = new Mod(data.traps[rnd1], this[data.traps[rnd1].character]);
                 modsHUD.push(data.traps[rnd1]);
-                this.mod2 = new Mod(data.nerfs[rnd2]);
+                this.mod2 = new Mod(data.nerfs[rnd2], this[data.nerfs[rnd2].character]);
                 modsHUD.push(data.nerfs[rnd2]);
             }
 
             else
             {
-                this.mod = new Mod(data.regens[rnd1]);
-                modsHUD.push(data.regens[rnd1]);
-                this.mod2 = new Mod(data.nulls[rnd2]);
+                this.mod = new Mod(data.hybrids.regen[rnd1].effects[0], this[data.hybrids.regen[rnd1].effects[0].character]);
+                this.mod2 = new Mod(data.hybrids.regen[rnd1].effects[1], this[data.hybrids.regen[rnd1].effects[1].character]);
+                modsHUD.push(data.hybrids.regen[rnd1]);
+
+                this.mod3 = new Mod(data.nulls[rnd2], this[data.nulls[rnd2].character]);
                 modsHUD.push(data.nulls[rnd2]);
             }
 
-            this.mods = [this.mod, this.mod2];
+            this.mods = [this.mod, this.mod2, this.mod3];
 
             this.containers = [];
             this.timers = [];
@@ -231,7 +246,7 @@ export default class Selection extends Phaser.Scene {
             const posPaneles = map.findObject('Objetos', (obj) => obj.name === 'PanelesEleccion');
             let posPanel1X = posPaneles.x*globalScale - 130;
             const posPanelesY =  posPaneles.y*globalScale;
-            for (let i = 0; i < this.mods.length; i++)
+            for (let i = 0; i < 2; i++)
             {
                 let panel = this.add.rectangle(0, 0, 256, 128, 0xffffff, 0.4);
                 let title = this.add.text(0, -25, modsHUD[i].name,
@@ -242,14 +257,6 @@ export default class Selection extends Phaser.Scene {
                     align: 'center',
                 }
                 ).setOrigin(0.5);
-
-                // Esto es por si acabamos escribiendo el texto a mano, pero es mucho más "complejo" (pesado) 
-                /*let text;
-                if (!this.mods[i].isFlat())
-                {
-                    text = "Aumenta en un " + this.mods[i].getAmount() * 100 + "% el " + modsHUD[i].stat + " durante " + this.mods[i].getDuration() + " combate(s)";
-                }
-                else text = "Aumenta en " + this.mods[i].getAmount() + " el " + modsHUD[i].stat + " durante " + this.mods[i].getDuration() + " combate(s)";*/
 
                 let description = this.add.text(0, 25, modsHUD[i].def,
                 {
@@ -277,6 +284,7 @@ export default class Selection extends Phaser.Scene {
                     delay: 2000,
                     callback: () => {
                         this.mods[0].triggerMod();
+                        if (this.mods[2] != null) this.mods[1].triggerMod();
                         this.containers[0].list[0].body.enable = false;
                         this.containers[1].list[0].body.enable = false;
                         this.containers[1].visible = false;
@@ -293,7 +301,8 @@ export default class Selection extends Phaser.Scene {
                     this.timers[1] = this.time.addEvent({
                     delay: 2000,
                     callback: () => {
-                        this.mods[1].triggerMod();
+                        if (this.mods[2] != null) this.mods[2].triggerMod();
+                        else this.mods[1].triggerMod();
                         this.containers[1].list[0].body.enable = false;
                         this.containers[0].list[0].body.enable = false;
                         this.containers[0].visible = false;
@@ -328,9 +337,9 @@ export default class Selection extends Phaser.Scene {
         }
     }
 
-    spawnObject(posObjetosX, posObjetosY, coinflip, suelo)
+    spawnObject(posObjetosX, posObjetosY, coinflip)
     {
-        let object;
+        let item;
         let auxName;
 
         let jarSpawnPerc = 35;
@@ -343,9 +352,9 @@ export default class Selection extends Phaser.Scene {
         else if (coinflip < tempSpawnPerc) auxName = this.objsData.temporal[rnd].name;
         else auxName = this.objsData.permanent[rnd].name;
         
-        object = new Object(this, this.player, auxName, posObjetosX + coinflip, posObjetosY + coinflip);
-        this.objSpawnPerc /= 2;
-        this.objects.push(object);
+        item = new Item(this, this.player, auxName, posObjetosX + coinflip, posObjetosY + coinflip);
+        this.itemSpawnPerc /= 2;
+        this.items.push(item);
     }
 
 }

@@ -1,5 +1,5 @@
 import Character from '../Character.js';
-import State from '../States.js'
+import State from '../../State.js'
 /**
  * Clase que representa un personaje Alegria
  * @extends Character

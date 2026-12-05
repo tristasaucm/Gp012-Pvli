@@ -3,7 +3,7 @@
  * @extends Phaser.GameObjects.Sprite
  */
 
-export default class Object extends Phaser.GameObjects.Sprite
+export default class Item extends Phaser.GameObjects.Sprite
 {
     /**
      * @param {Scene} scene - Escena en la que aparecerá el objeto
@@ -25,7 +25,7 @@ export default class Object extends Phaser.GameObjects.Sprite
 
         this.scene.physics.add.overlap(this, this.player, () =>
         {
-            this.player.addObject(this);
+            this.player.addItem(this);
             this.container.destroy();
             this.destroy();
         });

@@ -2,7 +2,7 @@
  * Clase que representa un enemigo
  * @extends Phaser.GameObjects.Sprite
  */
-export default class Barra extends Phaser.GameObjects.Sprite {
+export default class Bar extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, fondo, relleno, angle, scale, offsetRellenoX, offsetRellenoY)
     {
         super(scene, x, y);

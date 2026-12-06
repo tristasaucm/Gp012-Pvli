@@ -1,6 +1,7 @@
 import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.js';
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
+import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
@@ -15,7 +16,6 @@ export default class Game extends Phaser.Scene{
      * @param {Character[]} charactersQueue - Lista completa de los personajes (emociones y enemigos) del combate, ordenada para determinar a quién le toca
      * @param {Character[]} emotionsQueue - Lista completa de las emociones que van a estar en combate
      * @param {Character[]} enemiesQueue - Lista completa de los enemigos que van a estar en combate
-     * @param {Character} selectedEnemy - Enemigo seleccionado
      */
 
 constructor()
@@ -59,8 +59,11 @@ create(){
     // Creamos personaje para la escena
     this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
     characterIndex++;
+    this.emotionsQueue.push(new Tristeza(this, 'alegria', 400, 30, 100, characterIndex))
+    characterIndex++;
 
     this.emotionsQueue[0].play('alegria_idle');
+    this.emotionsQueue[1].play('tristeza_idle');
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
@@ -74,6 +77,8 @@ create(){
     // Posicionamos las emociones
     this.emotionsQueue[0].setPosition(250, 350);
     this.emotionsQueue[0].setScale(4);
+    this.emotionsQueue[1].setPosition(100, 350);
+    this.emotionsQueue[1].setScale(4);
 
     // Posicionamos los enemigos
     this.enemiesQueue[0].setPosition(550, 270);

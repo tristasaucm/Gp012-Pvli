@@ -37,6 +37,7 @@ export default class Miedo extends Character
                 enemy.takeDamage(this.Attack);
             })
         }
+        scene.event.emit("CoordinatedAttack");
     }
     Skill(scene)
     {
@@ -57,6 +58,7 @@ export default class Miedo extends Character
             this.BasicAttack(scene);
             this.cargaValentia = 2; 
         }
+        scene.event.emit("CoordinatedAttack");
     }
     preUpdate(time, delta)
     {

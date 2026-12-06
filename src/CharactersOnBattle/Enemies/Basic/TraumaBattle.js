@@ -31,9 +31,13 @@ export default class TraumaBattle extends Character
     {
         return true;
     }
+    RandomNumber(min, max)
+    {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+    }
     doSomethingAI(emotionsQueue)  // Método auxiliar para comprobar que la lógica de aVs funciona
 	{
-        emotionsQueue[0].takeDamage(this.BasicAttack());
+        emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].takeDamage(this.BasicAttack());
 	}
     getHurtAnim()
     {

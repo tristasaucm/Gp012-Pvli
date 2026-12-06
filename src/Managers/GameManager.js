@@ -8,8 +8,10 @@ class GameManager
         this.Craiziness = 0;
         this.emotionsQueue = [];
         this.enemiesQueue = [];
-        //Creamos el array de las salas visitadas
+        // Creamos el array de las salas visitadas
         this.salasvisitadas = [];
+        // Numero de salas hasta el proximo cmbate
+        this.salasParaCombate = Phaser.Math.Between(3, 5);
     }
     reset(){
         this.Craiziness = 0;
@@ -51,13 +53,15 @@ class GameManager
     SalaAnteriorA(indice){
         return this.salasvisitadas[this.salasvisitadas.length - 2];
     }
-    NumSalasVisitadas(){
-        return this.salasvisitadas.length;
+    TocaSalaCombate(){
+        return this.salasvisitadas.length > this.salasParaCombate;
     }
     SalaEnIndice(indice){
         return this.salasvisitadas[indice];
     }
     ResetSalasVisitadas(){
+        // Numero de salas hasta el proximo cmbate
+        this.salasParaCombate = Phaser.Math.Between(3, 5);
         this.salasvisitadas.length = 0;
     }
 }

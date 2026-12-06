@@ -38,6 +38,8 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
 create(){
+    // Reiniciamos el array de salas visitadas
+    gameManager.ResetSalasVisitadas();
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
     

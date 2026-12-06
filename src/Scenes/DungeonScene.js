@@ -19,12 +19,6 @@ export default class Selection extends Phaser.Scene {
     
 	}
     init({battle = false}){
-        
-        // Si venimos de batalla
-        if (battle){
-            // Reiniciamos el array de salas visitadas
-            gameManager.ResetSalasVisitadas();
-        }
         // Carga de la sala
         let opciones = ['Sala', 'SalaBifurcacion'];
         let tipoSalaElegida = Phaser.Utils.Array.GetRandom(opciones);
@@ -39,7 +33,7 @@ export default class Selection extends Phaser.Scene {
         gameManager.AddSala(this.sala);
         
         // Comprobacion de salas
-        console.log(this.sala + " agregada en pos: " + (gameManager.NumSalasVisitadas() - 1));
+        console.log(this.sala + " agregada en pos: " + (gameManager.salasvisitadas.length - 1));
         console.log("Eleccion: " + this.election);
     }
     preload()
@@ -109,7 +103,7 @@ export default class Selection extends Phaser.Scene {
 
             this.cameras.main.once('camerafadeoutcomplete', () =>
             {
-                if (gameManager.NumSalasVisitadas() > 7)
+                if (gameManager.TocaSalaCombate())
                 {
                     this.scene.start("game");
                 }

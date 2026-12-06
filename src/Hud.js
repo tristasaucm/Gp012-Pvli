@@ -1,5 +1,6 @@
 import Bar from './Bar.js';
 import {gameManager} from './Managers/GameManager.js'
+import {panelManager} from './Managers/PanelManager.js'
 /**
  * Clase que representa el hud
  * @extends Phaser.GameObjects.Sprite

@@ -1,4 +1,4 @@
-import GameManager from '../Managers/GameManager.js'
+import { gameManager } from '../Managers/GameManager.js'
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -12,9 +12,7 @@ export default class Menu extends Phaser.Scene {
 	* Creación de los elementos de la escena principal de juego
 	*/
 	create() {
-
-        new GameManager(this.game);
-
+        gameManager.reset(); // Para que no se guarden las cosas entre partidas
 		//Imagen de fondo
 		this.add.image(0, 0, 'fondomenu').setOrigin(0, 0);
 
@@ -49,13 +47,25 @@ export default class Menu extends Phaser.Scene {
         // Al pasar el ratón por encima
         botonJugar.on("pointerover", () => {
             botonJugar.setStyle({ backgroundColor: "#4488dd" });
-            botonJugar.setScale(1.2);
+            this.tweens.add
+            ({
+                targets: botonJugar,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al retirar el ratón
         botonJugar.on("pointerout", () => {
             botonJugar.setStyle({ backgroundColor: "#2266aa" });
-            botonJugar.setScale(1);
+            this.tweens.add
+            ({
+                targets: botonJugar,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al pulsar el botón
@@ -76,13 +86,25 @@ export default class Menu extends Phaser.Scene {
         // Al pasar el ratón por encima
         botonCreditos.on("pointerover", () => {
             botonCreditos.setStyle({ backgroundColor: "#4488dd" });
-            botonCreditos.setScale(1.2);
+            this.tweens.add
+            ({
+                targets: botonCreditos,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al retirar el ratón
         botonCreditos.on("pointerout", () => {
             botonCreditos.setStyle({ backgroundColor: "#2266aa" });
-            botonCreditos.setScale(1);
+             this.tweens.add
+            ({
+                targets: botonCreditos,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al pulsar el botón
@@ -103,13 +125,25 @@ export default class Menu extends Phaser.Scene {
         // Al pasar el ratón por encima
         botonPantCompleta.on("pointerover", () => {
             botonPantCompleta.setStyle({ backgroundColor: "#4488dd" });
-            botonPantCompleta.setScale(1.2);
+            this.tweens.add
+            ({
+                targets: botonPantCompleta,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al retirar el ratón
         botonPantCompleta.on("pointerout", () => {
             botonPantCompleta.setStyle({ backgroundColor: "#2266aa" });
-            botonPantCompleta.setScale(1);
+            this.tweens.add
+            ({
+                targets: botonPantCompleta,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
         });
 
         // Al pulsar el botón

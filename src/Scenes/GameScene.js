@@ -2,10 +2,10 @@ import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.j
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
-import Hud from '../Hud.js'
-import GameManager from '../Managers/GameManager.js'
-import CombatManager from '../Managers/CombatManager.js'
-import PanelManager from '../Managers/PanelManager.js'
+import {hud} from '../Hud.js';
+import {gameManager} from '../Managers/GameManager.js';
+import {combatManager} from '../Managers/CombatManager.js';
+import {panelManager} from '../Managers/PanelManager.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -16,18 +16,14 @@ export default class Game extends Phaser.Scene{
      * @param {Character[]} charactersQueue - Lista completa de los personajes (emociones y enemigos) del combate, ordenada para determinar a quién le toca
      * @param {Character[]} emotionsQueue - Lista completa de las emociones que van a estar en combate
      * @param {Character[]} enemiesQueue - Lista completa de los enemigos que van a estar en combate
-     * @param {Character} selectedEnemy - Enemigo seleccionado
      */
 
 constructor()
 {
     super({key: 'game'});
     this.emotionsQueue = [];
-    this.invocationQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-    this.CombatManager = new CombatManager(this)
-    this.PanelManager = new PanelManager(this)
 }
 init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     //Posicion actual de la mazmorra
@@ -39,15 +35,12 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
 create(){
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
     
-    /* == HUD Y FONDOS == */
-    this.hud = new Hud(this);
     
     /* == PERSONAJES EN COMBATE Y TURNOS == */ //(temporal)
     let enemyIndex = 0;
@@ -64,7 +57,7 @@ create(){
     // Creamos personaje para la escena
     this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
     characterIndex++;
-    this.emotionsQueue.push(new Tristeza(this, 'tristeza', 400, 30, 100, characterIndex))
+    this.emotionsQueue.push(new Tristeza(this, 'alegria', 400, 30, 100, characterIndex))
     characterIndex++;
 
     this.emotionsQueue[0].play('alegria_idle');
@@ -72,11 +65,9 @@ create(){
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
-
-    GameManager.Instance.SetEmotionsQueue(this.emotionsQueue);
-    GameManager.Instance.SetEnemiesQueue(this.enemiesQueue);
-    // Crea las barras de vida
-    this.hud.createHealthBars();
+    
+    gameManager.SetEmotionsQueue(this.emotionsQueue);
+    gameManager.SetEnemiesQueue(this.enemiesQueue);
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
@@ -95,49 +86,73 @@ create(){
 
     /* == BOTÓN MENU == */
     this.pointer = this.input.activePointer;
-    let botonBackMenu = this.add.text(650, 30 ,"MAZMORRA", 
-    {
-        fontSize: "32px",
-        color: "#ffffff",
-        backgroundColor: "#2266aa",
-        padding: { x: 20, y: 10 }
-    });
-    botonBackMenu.setScale(0.8);
-    botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
-    botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
-    botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
-    botonBackMenu.on("pointerover",()=>
-    {
-        botonBackMenu.setScale(1);
-        botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
-    });
-    botonBackMenu.on("pointerout",()=>{
-        botonBackMenu.setScale(0.8);
-        botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
-    });
-    botonBackMenu.on("pointerdown",()=>{
-        this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
-    });
-    this.CombatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
-}
+    //let botonBackMenu = this.add.text(650, 30 ,"MAZMORRA", 
+    //{
+    //    fontSize: "32px",
+    //    color: "#ffffff",
+    //    backgroundColor: "#2266aa",
+    //    padding: { x: 20, y: 10 }
+    //});
+    //botonBackMenu.setScale(0.8);
+    //botonBackMenu.setOrigin(0.5,0.5);//Cambiamos su origen
+    //botonBackMenu.setInteractive({ useHandCursor: true }); // hacemos que sea un botón
+    //botonBackMenu.setScrollFactor(0,0);//Ponemos que pertenezca al HUD
+    //botonBackMenu.on("pointerover",()=>
+    //{
+    //    botonBackMenu.setScale(1);
+    //    botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
+    //});
+    //botonBackMenu.on("pointerout",()=>{
+    //    botonBackMenu.setScale(0.8);
+    //    botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
+    //});
+    //botonBackMenu.on("pointerdown",()=>{
+    //    this.scene.start("Dungeon",{posX: this.posmazX,posY: this.posmazY});
+    //});
+       const botonPausa = this.add.text(760, 25, "[]", {
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 5, y: 5 }
+        });
 
-showButtonSkills()
-{
-    /* == BOTÓN BÁSICO == */
-    this.hud.changeBasicButtonFunction(() => {
-        this.charactersQueue[0].BasicAttack(this);
-    });
-    /* == BOTÓN HABILIDAD == */
-    this.hud.changeHabilityButtonFunction(() => {
-        this.charactersQueue[0].Skill(this);
-    });
-    /* == BOTÓN DEFINITIVA == */
-    this.hud.changeDefinitiveButtonFunction(() => { 
-        this.charactersQueue[0].Ultimate(this);
-    });
-}
-showTurnsUI()
-{
+        botonPausa.setOrigin(0.5);
+        botonPausa.setInteractive({ useHandCursor: true });
 
+        // Al pasar el ratón por encima
+        botonPausa.on("pointerover", () => {
+            botonPausa.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+
+        // Al retirar el ratón
+        botonPausa.on("pointerout", () => {
+            botonPausa.setStyle({ backgroundColor: "#2266aa" });
+            this.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+
+        // Al pulsar el botón
+        botonPausa.on("pointerdown", () => {
+            panelManager.addPausePanel(true);
+        });
+        
+    /* == HUD Y FONDOS == */
+    hud.init(this, true);
+    panelManager.init(this);
+
+    combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue);
+    combatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
 }

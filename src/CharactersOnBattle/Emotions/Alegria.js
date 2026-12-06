@@ -1,5 +1,7 @@
 import Character from '../Character.js';
-import State from '../States.js'
+import State from '../../State.js';
+import {combatManager} from '../../Managers/CombatManager.js';
+import {hud} from '../../Hud.js';
 /**
  * Clase que representa un personaje Alegria
  * @extends Character
@@ -33,21 +35,23 @@ export default class Alegria extends Character
     // Inflige daño a un enemigo. (Baja la barra de “locura”)
     BasicAttack(scene)
     {
-        scene.CombatManager.chooseTarget(enemy => 
+        combatManager.chooseTarget(enemy => 
             {
                 enemy.takeDamage(this.Attack);
-                scene.CombatManager.nextCharactersTurn();
+                combatManager.nextCharactersTurn();
+                hud.gainCrazinessPercentage(20);
             },
             scene.enemiesQueue);
     }
     // Cura a un aliado y elimina los estados negativos que tenga. (Sube la barra de “locura”)
     Skill(scene)
     {
-        scene.CombatManager.chooseTarget(ally => 
+        combatManager.chooseTarget(ally => 
             {
                 ally.gainHealthFlat(this.healing);
                 ally.removeAllNegativeState();
-                scene.CombatManager.nextCharactersTurn();
+                combatManager.nextCharactersTurn();
+                hud.loseCraizinessPercentage(20);
             },
             scene.emotionsQueue);
     }
@@ -58,7 +62,7 @@ export default class Alegria extends Character
         scene.emotionsQueue.forEach(emotion => {
             emotion.setAV(0);
             emotion.addPositiveState(this.felicidad);
-            scene.CombatManager.nextCharactersTurn();
+            combatManager.nextCharactersTurn();
         });
     }
     preUpdate(time, delta)

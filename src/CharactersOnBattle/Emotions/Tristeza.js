@@ -1,4 +1,7 @@
 import Character from '../Character.js';
+import State from '../../State.js';
+import {combatManager} from '../../Managers/CombatManager.js';
+import {hud} from '../../Hud.js';
 /**
  * Clase que representa un personaje Tristeza
  * @extends Character
@@ -26,7 +29,7 @@ export default class Tristeza extends Character
     }
     BasicAttack(scene)
     {
-        scene.CombatManager.chooseTarget(enemy => 
+        combatManager.chooseTarget(enemy => 
             {
                 if (enemy.findNegativeState('Depresion'))
                 {
@@ -38,17 +41,17 @@ export default class Tristeza extends Character
                 {
                     enemy.takeDamage(this.Attack);
                 }
-                scene.CombatManager.nextCharactersTurn();
+                combatManager.nextCharactersTurn();
             },
             scene.enemiesQueue);
     }
     Skill(scene)
     {
-        scene.CombatManager.chooseTarget(enemy => 
+        combatManager.chooseTarget(enemy => 
             {
                 this.depresion = new State('Depresion', 'Attack', 20, 3);
                 enemy.addNegativeState(this.depresion);
-                scene.CombatManager.nextCharactersTurn();
+                combatManager.nextCharactersTurn();
             },
             scene.enemiesQueue);
     }
@@ -63,7 +66,7 @@ export default class Tristeza extends Character
             {
                 enemy.addNegativeState(this.depresion);
             }
-            scene.CombatManager.nextCharactersTurn();
+            combatManager.nextCharactersTurn();
         })
     }
     preUpdate(time, delta)

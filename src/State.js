@@ -1,4 +1,4 @@
-import Mod from '../Mod.js';
+import Mod from './Mod.js';
 
 /**
  * Clase que crea los estados positivos y negativos para cada personaje

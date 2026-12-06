@@ -1,10 +1,10 @@
-import Barra from './Barra.js';
+import Bar from './Bar.js';
 import GameManager from './GameManager.js';
 /**
  * Clase que representa el hud
  * @extends Phaser.GameObjects.Sprite
  */
-export default class Hud extends Phaser.GameObjects.Sprite {
+export default class DungeonHud extends Phaser.GameObjects.Sprite {
     constructor(scene)
     {
         super(scene);
@@ -17,7 +17,7 @@ export default class Hud extends Phaser.GameObjects.Sprite {
 
         // Almacenan las referencias a las barras visuales
         this.emotionBars = [];
-        this.BarraLocura = new Barra(this.scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
+        this.BarraLocura = new Bar(this.scene, 750,270,'fondoBarraLocura','barraLocura',270,2,0,-18);
     
     }
     createHealthBars() {
@@ -26,7 +26,7 @@ export default class Hud extends Phaser.GameObjects.Sprite {
         GameManager.Instance.EmotionsQueue().forEach(character => {
             // Es emocion -> Creamos barra en el lado de la alegria
             let posY = 60 + (this.emotionBars.length * 40);
-            let bar = new Barra(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
+            let bar = new Bar(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
             this.emotionBars.push(bar);
         });
     }

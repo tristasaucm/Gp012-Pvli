@@ -1,6 +1,7 @@
 import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.js';
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
+import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import Hud from '../Hud.js'
 import GameManager from '../Managers/GameManager.js'
 import CombatManager from '../Managers/CombatManager.js'
@@ -22,6 +23,7 @@ constructor()
 {
     super({key: 'game'});
     this.emotionsQueue = [];
+    this.invocationQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
     this.CombatManager = new CombatManager(this)
@@ -62,8 +64,11 @@ create(){
     // Creamos personaje para la escena
     this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
     characterIndex++;
+    this.emotionsQueue.push(new Tristeza(this, 'tristeza', 400, 30, 100, characterIndex))
+    characterIndex++;
 
     this.emotionsQueue[0].play('alegria_idle');
+    this.emotionsQueue[1].play('tristeza_idle');
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
@@ -79,6 +84,8 @@ create(){
     // Posicionamos las emociones
     this.emotionsQueue[0].setPosition(250, 350);
     this.emotionsQueue[0].setScale(4);
+    this.emotionsQueue[1].setPosition(100, 350);
+    this.emotionsQueue[1].setScale(4);
 
     // Posicionamos los enemigos
     this.enemiesQueue[0].setPosition(550, 270);
@@ -129,7 +136,6 @@ showButtonSkills()
         this.charactersQueue[0].Ultimate(this);
     });
 }
-
 showTurnsUI()
 {
 

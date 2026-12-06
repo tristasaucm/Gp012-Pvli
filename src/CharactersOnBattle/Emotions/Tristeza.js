@@ -26,7 +26,7 @@ export default class Tristeza extends Character
     }
     BasicAttack(scene)
     {
-        scene.chooseTarget(enemy => 
+        scene.CombatManager.chooseTarget(enemy => 
             {
                 if (enemy.findNegativeState('Depresion'))
                 {
@@ -38,16 +38,18 @@ export default class Tristeza extends Character
                 {
                     enemy.takeDamage(this.Attack);
                 }
-            }
+                scene.CombatManager.nextCharactersTurn();
+            },
             scene.enemiesQueue);
     }
     Skill(scene)
     {
-        scene.chooseTarget(enemy => 
+        scene.CombatManager.chooseTarget(enemy => 
             {
                 this.depresion = new State('Depresion', 'Attack', 20, 3);
                 enemy.addNegativeState(this.depresion);
-            }   
+                scene.CombatManager.nextCharactersTurn();
+            },
             scene.enemiesQueue);
     }
     Ultimate(scene)
@@ -61,6 +63,7 @@ export default class Tristeza extends Character
             {
                 enemy.addNegativeState(this.depresion);
             }
+            scene.CombatManager.nextCharactersTurn();
         })
     }
     preUpdate(time, delta)

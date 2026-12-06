@@ -1,4 +1,5 @@
 import Character from '../Character.js';
+import IraInv from './IraInv.js';
 /**
  * Clase que representa un personaje Ira
  * @extends Character
@@ -10,11 +11,6 @@ export default class Ira extends Character
 	 * Constructor de Ira
      * @param {nombre} skills // Habilidades del personaje
 	 */
-
-    preload(scene) 
-    {
-        scene.load.image()
-    }
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index);
@@ -23,19 +19,36 @@ export default class Ira extends Character
             { nombre: "Habilidad"},
             { nombre: "Definitiva"}
         ]
+        this.invocationAlive = false;
+        this.invocationTurns = 0;
     }
-    BasicAttack()
+    BasicAttack(scene)
     {
-        return this.Attack;
+        scene.enemiesQueue.forEach(enemy => 
+        {
+            enemy.takeDamage(this.Attack);
+        })
     }
-    Skill()
+    Skill(scene)
     {
-        return this.Attack;
+        if (!this.invocationAlive)
+        {
+            let invocationTurns = 3;
+            this.invocation = new IraInv(scene, 'iraInvocacion', this.baseHealth, this.baseAttack, 0, 0, invocationTurns);
+            scene.invocationQueue.push(this.invocation);
+            this.invocationAlive = true;
+        }
     }
-    Ultimate()
+    Ultimate(scene)
     {
-        return this.Attack;
+        if (this.invocationAlive)
+        {
+            this.invocation.SetImprovedAttack();
+            let invocationTurns = 5;
+            this.invocation.SetTurns(invocationTurns);
+        }
     }
+    
     preUpdate(time, delta)
     {
         // Actualizar la barra de vida de alegria para que este constantemente con la vida actual del personaje

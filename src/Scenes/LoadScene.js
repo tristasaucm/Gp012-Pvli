@@ -78,6 +78,10 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('alegriaIdle', 'assets/Characters/Alegria/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
         this.load.spritesheet('alegriaWalk', 'assets/Characters/Alegria/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
         
+        /* === TRISTEZA === */
+        this.load.spritesheet('tristezaIdle', 'assets/Characters/Tristeza/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('tristezaWalk', 'assets/Characters/Tristeza/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
+        
         //Mira cuando la carga a terminado y se carga el menu
          this.load.on('complete', () => {
             loadText.destroy();
@@ -152,6 +156,20 @@ export default class load extends Phaser.Scene {
         this.anims.create({
         	key: 'alegria_walk',
         	frames: this.anims.generateFrameNumbers('alegriaWalk', { start: 0, end: 5 }),
+        	frameRate: 10,
+        	repeat: -1,
+    	});
+
+        /* == TRISTEZA == */
+        this.anims.create({
+        	key: 'tristeza_idle',
+        	frames: this.anims.generateFrameNumbers('tristezaIdle', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'tristeza_walk',
+        	frames: this.anims.generateFrameNumbers('tristezaWalk', { start: 0, end: 6 }),
         	frameRate: 10,
         	repeat: -1,
     	});

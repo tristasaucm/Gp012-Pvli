@@ -47,6 +47,8 @@ export default class Selection extends Phaser.Scene {
        
     }
     create(){
+        this.cameras.main.fadeIn(500, 0, 0, 0);
+        this.changingRoom = false;
         panelManager.init(this);
         //--- Constantes---
         const globalScale = 2.5;
@@ -93,17 +95,31 @@ export default class Selection extends Phaser.Scene {
         // Cuando ha salido una eleccion ponemos un collider en la salida
         if (this.election) this.colliderSalida = this.physics.add.collider(this.player, CambioSala);
         
-        // Trigger de la salida para cambiar de sala
-        this.physics.add.overlap(this.player, CambioSala,()=>{
-            //Si ya hemos visitado 7 salas cargamos el combate
-            if(gameManager.NumSalasVisitadas() > 7){
-                this.scene.start("game");
-            }
-            //Cargamos la siguiente dungeon
-            else{
-                this.scene.start("Dungeon");
-            }
-           
+        this.physics.add.overlap(this.player, CambioSala, () =>
+        {
+            this.player.pointx = this.player.body.center.x;
+            this.player.pointy = this.player.body.center.y;
+            this.player.cursor.x = this.pointx;
+            this.player.cursor.y = this.pointy;
+            this.player.cursor.setVisible(true);
+
+            if (this.changingRoom) return;
+        
+            this.changingRoom = true;
+
+            this.cameras.main.once('camerafadeoutcomplete', () =>
+            {
+                if (gameManager.NumSalasVisitadas() > 7)
+                {
+                    this.scene.start("game");
+                }
+                else
+                {
+                    this.scene.start("Dungeon");
+                }
+            });
+        
+            this.cameras.main.fadeOut(500, 0, 0, 0);
         });
         //Creamos la entrada para ir atras 
         const Entrada = map.findObject('Objetos',(obj) => obj.name === 'Atras');

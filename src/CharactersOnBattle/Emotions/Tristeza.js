@@ -80,12 +80,4 @@ export default class Tristeza extends Character
     {
         return false;
     }
-    getSkills()
-    {
-        return this.skills;
-    }
-    doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-		enemy.takeDamage(this.BasicAttack());
-	}
 }

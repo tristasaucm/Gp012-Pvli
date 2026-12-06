@@ -27,18 +27,15 @@ class CombatManager{
 			hud.disableSkillButtons();
 			this.charactersQueue[0].once('animationcomplete', () =>
 			{
-				// Volver a idle según el enemigo
-				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);
-				this.charactersQueue[0].doSomethingAI(this.emotionsQueue);
-				// Avanzar el turno después
-				this.nextCharactersTurn();
+				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);	// Volver a idle según el enemigo
+				this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+				this.nextCharactersTurn();	// Avanzar el turno después
 			});
 			this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
 		}
 		else
 		{
 			console.log ("[TURNO JUGADOR]");
-
 			this.changeAndShowButtonSkills();
 		}
 	}
@@ -79,7 +76,8 @@ class CombatManager{
 	{
 		// Funcion auxiliar para procesar cualquier array de personajes
 		const processQueue = (queue) => {
-			return queue.filter(character => {
+			return queue.filter(character => 
+			{
 				if (!character.isAlive()) {
 					hud.updateHealthBars();
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
@@ -171,13 +169,12 @@ class CombatManager{
 		type.forEach(target => {
 
 			target.removeAllListeners("pointerdown");
-			target.setInteractive({useHandCursor:true});
-
+			target.setInteractive();
 			target.once("pointerdown", () => 
 			{
 				type.forEach(e => 
 				{
-					e.disableInteractive({useHandCursor:false});
+					e.disableInteractive();
 					e.removeAllListeners("pointerdown");
 				});
 				callback(target);

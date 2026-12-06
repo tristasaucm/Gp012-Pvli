@@ -34,6 +34,7 @@ export default class Character extends Phaser.GameObjects.Sprite
         super(scene, 0, 0, imgKey);
         this.scene.add.existing(this);
         this.setDisplaySize(100,100);
+        this.setScale(4);
 
         /* === STATS BASE === */
         this.baseHealth = baseHealth;
@@ -373,7 +374,11 @@ preUpdate(time, delta)
     }
     getCurrentHealthPercentage()
     {
-        return this.Health/this.baseHealth
+        return this.Health/this.baseHealth;
+    }
+    getIsFullHealth()
+    {
+        return this.Health == this.baseHealth;
     }
     getBaseAV()  //  AV = Action Value
     {

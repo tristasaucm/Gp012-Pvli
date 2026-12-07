@@ -25,6 +25,9 @@ constructor()
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
+
+    this.storedEmotionQueue = [];
+    this.storedEnemiesQueue = [];
 }
 init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     //Posicion actual de la mazmorra
@@ -36,6 +39,8 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
+    this.storedEmotionQueue = [];
+    this.storedEnemiesQueue = [];
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
 create()
@@ -43,14 +48,13 @@ create()
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
 
-    this.createEnemies(3);
+    this.createEnemies(5);
 
-    let characterIndex = 0;
     // Creamos personaje para la escena
+    let characterIndex = 0;
     this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
     characterIndex++;
     this.emotionsQueue.push(new Tristeza(this, 'tristeza', 400, 30, 100, characterIndex))
-    characterIndex++;
 
     this.emotionsQueue[0].play('alegria_idle');
     this.emotionsQueue[1].play('tristeza_idle');
@@ -78,7 +82,7 @@ create()
     panelManager.init(this);
     panelManager.setPauseButton();
 
-    combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue);
+    combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue, this.storedEnemiesQueue, this.storedEmotionsQueue);
     combatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
 createEnemies(amount)
@@ -89,22 +93,48 @@ createEnemies(amount)
     for (let i = 0; i < amount; i++)
     {
         /* == ENEMIGOS RANDOM == */ 
-        switch (rnd) 
+        
+        if (i < 3)
         {
-            case (0):
-                this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex))
-                enemyIndex++;
-                break;
-            case (1):
-                this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex))
-                enemyIndex++;
-                break;
-            case (2):
-                this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
-                enemyIndex++;
-                break;
+            switch (rnd) 
+            {
+                case (0):
+                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex))
+                    enemyIndex++;
+                    break;
+                case (1):
+                    this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex))
+                    enemyIndex++;
+                    break;
+                case (2):
+                    this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
+                    enemyIndex++;
+                    break;
+            }
+        }
+        else
+        {
+            switch (rnd) 
+            {
+                case (0):
+                    this.storedEnemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex))
+                    enemyIndex++;
+                    break;
+                case (1):
+                    this.storedEnemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex))
+                    enemyIndex++;
+                    break;
+                case (2):
+                    this.storedEnemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
+                    enemyIndex++;
+                    break;
+            }
         }
         rnd = Math.floor(Math.random() * 3);
     }
+    this.storedEnemiesQueue.forEach(enemy => 
+    {
+        enemy.setVisible(false);
+    });
 }
 }

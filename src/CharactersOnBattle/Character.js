@@ -55,10 +55,10 @@ export default class Character extends Phaser.GameObjects.Sprite
         /* === CONDICIONES EXTRA === */
         this.actionsThisBattle = 0;
 
-        /* === Indice de enemigo === */
+        /* === Indice de personaje === */
         this.startQueueIndex = index;
 
-        /* === Tipo de enemigo codificado === */
+        /* === Tipo de personaje codificado === */
         this.codedType = CodedType;
     }
 
@@ -404,6 +404,10 @@ preUpdate(time, delta)
     getIndex()
     {
         return this.startQueueIndex;
+    }
+    setIndex(amount)
+    {
+        this.startQueueIndex = amount;
     }
     getCodedType()
     {

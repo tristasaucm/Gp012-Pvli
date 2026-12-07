@@ -11,6 +11,7 @@ class Hud{
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
         this.rellenosBarras = ['barraAlegria', 'barraAnsiedad', 'barraTrauma'];
+        this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
 
         // Almacenarán las referencias a las barras visuales
         this.emotionBars = [];
@@ -97,24 +98,35 @@ class Hud{
     }
     changeBasicButtonFunction(callback) 
     {
-        this.BotonBasico.once("pointerdown", callback);
-    }
-    changeDefinitiveButtonFunction(callback) 
-    {
-        this.BotonDefinitiva.once("pointerdown", callback);
+        this.BotonBasico.once("pointerdown", () => {
+            this.BotonBasico.setTint(0x42F73B);
+            callback();
+        });
     }
     changeHabilityButtonFunction(callback) 
     {
-        this.BotonHabilidad.once("pointerdown", callback);
+        this.BotonHabilidad.once("pointerdown", () => {
+            this.BotonHabilidad.setTint(0x42F73B);
+            callback();
+        });
     }
-    enableSkillButtons()
+    changeDefinitiveButtonFunction(callback) 
     {
+        this.BotonDefinitiva.once("pointerdown", () => {
+            this.BotonDefinitiva.setTint(0x42F73B);
+            callback();
+        });
+    }
+    enableSkillButtons(character)
+    {
+        this.updateButtonColors(this.rellenosBotones[character.getCodedType()]);
+        this.updateButtonText(character.getSkills());
         this.BotonBasico.setVisible(true);
         this.BotonHabilidad.setVisible(true);
         this.BotonDefinitiva.setVisible(true);
-        this.TextoDefinitiva.setVisible(true)
-        this.TextoBasico.setVisible(true)
-        this.TextoHabilidad.setVisible(true)
+        this.TextoDefinitiva.setVisible(true);
+        this.TextoBasico.setVisible(true);
+        this.TextoHabilidad.setVisible(true);
     }
     disableSkillButtons()
     {
@@ -122,15 +134,15 @@ class Hud{
         this.BotonHabilidad.setVisible(false);
         this.BotonDefinitiva.setVisible(false);
         this.TextoDefinitiva.setVisible(false)
-        this.TextoBasico.setVisible(false)
-        this.TextoHabilidad.setVisible(false)
+        this.TextoBasico.setVisible(false);
+        this.TextoHabilidad.setVisible(false);
     }
     AgregarHudCombate(){
         this.hudCombateAgregado = true;
         this.Turno = this.scene.add.image(400,0,'indicadorTurno').setOrigin(1,0).setScale(0.7).setScrollFactor(0, 0);
         this.TurnoRival = this.scene.add.image(400,0,'indicadorTurnoRival').setOrigin(0,0).setScale(0.7).setScrollFactor(0, 0);
 
-        // Botones de accion del jugador
+        /* === BOTÓN BÁSICO === */
         this.BotonBasico = this.scene.add.image(290,600,'fondoBotonCombate').setOrigin(1,1).setScale(1.5).setScrollFactor(0, 0);
         this.BotonBasico.setInteractive({useHandCursor:true});
         this.BotonBasico.on("pointerover", ()=>{
@@ -141,7 +153,7 @@ class Hud{
             alpha: 255,
             duration: 100,
         });
-        //Poner aqui el texto de las estadisticas de los ataques
+        this.TextoBasico.setText(this.TextoBasicoDesc);
         this.scene.tweens.add
         ({
             targets: this.TextoBasico,
@@ -159,7 +171,7 @@ class Hud{
             alpha: 255,
             duration: 100,
         });
-        //Poner de nuevo aqui el texto del ataque basico
+        this.TextoBasico.setText("Ataque Básico");
         this.scene.tweens.add
         ({
             targets: this.TextoBasico,
@@ -168,11 +180,8 @@ class Hud{
             duration: 100,
         });
         });
-        this.TextoBasico = this.scene.add.text(275, 560, "Ataque Básico", {
-        fontSize: '20px',
-        color: '#ffffff',
-        fontStyle: 'bold'
-        }).setOrigin(1, 1);
+
+        /* === BOTÓN HABILIDAD === */
         
         this.BotonHabilidad = this.scene.add.image(400,600,'fondoBotonCombate').setOrigin(0.5,1).setScale(1.5).setScrollFactor(0, 0);
         this.BotonHabilidad.setInteractive({useHandCursor:true});
@@ -184,6 +193,7 @@ class Hud{
             alpha: 255,
             duration: 100,
         });
+        this.TextoHabilidad.setText(this.TextoHabilidadDesc);
         //Quitar el texto de habilidad para poner las estadisticas
         this.scene.tweens.add
         ({
@@ -201,6 +211,7 @@ class Hud{
             alpha: 255,
             duration: 100,
         });
+        this.TextoHabilidad.setText("Habilidad");
         //Poner de nuevo aqui el texto de habilidad
         this.scene.tweens.add
         ({
@@ -210,11 +221,8 @@ class Hud{
             duration: 100,
         });
         });       
-        this.TextoHabilidad = this.scene.add.text(400, 560, "Habilidad", {
-        fontSize: '20px',
-        color: '#ffffff',
-        fontStyle: 'bold'
-        }).setOrigin(0.5, 1);
+
+        /* === BOTÓN DEFINITIVA === */
 
         this.BotonDefinitiva = this.scene.add.image(510,600,'fondoBotonCombate').setOrigin(0,1).setScale(1.5).setScrollFactor(0, 0);
         this.BotonDefinitiva.setInteractive({useHandCursor:true});
@@ -226,6 +234,7 @@ class Hud{
             alpha: 255,
             duration: 100,
         });
+        this.TextoDefinitiva.setText(this.TextoDefinitivaDesc);
         //Quitar texto de definitiva y poner lo que hace
         this.scene.tweens.add
         ({
@@ -236,26 +245,43 @@ class Hud{
         });
         });
         this.BotonDefinitiva.on("pointerout", ()=>{
-            this.scene.tweens.add
-            ({
-                targets: this.BotonDefinitiva,
-                scale: 1.5,
-                alpha: 255,
-                duration: 100,
-            });
-            //Aqui poner el texto de nuevo de definitiva
-            this.scene.tweens.add
-            ({
-                targets: this.TextoDefinitiva,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
+        this.scene.tweens.add
+        ({
+            targets: this.BotonDefinitiva,
+            scale: 1.5,
+            alpha: 255,
+            duration: 100,
         });
+        this.TextoDefinitiva.setText("Definitiva");
+        //Aqui poner el texto de nuevo de definitiva
+        this.scene.tweens.add
+        ({
+            targets: this.TextoDefinitiva,
+            scale: 1,
+            alpha: 255,
+            duration: 100,
+        });
+        });
+
+        this.TextoBasico = this.scene.add.text(275, 560, "Ataque Básico", {
+        fontSize: '20px',
+        color: '#ffffff',
+        fontStyle: 'bold',
+        wordWrap: { width: 180 }
+        }).setOrigin(1, 1);
+
+        this.TextoHabilidad = this.scene.add.text(400, 560, "Habilidad", {
+        fontSize: '20px',
+        color: '#ffffff',
+        fontStyle: 'bold',
+        wordWrap: { width: 180 }
+        }).setOrigin(0.5, 1);
+        
         this.TextoDefinitiva = this.scene.add.text(540, 560, "Definitiva", {
         fontSize: '20px',
         color: '#ffffff',
-        fontStyle: 'bold'
+        fontStyle: 'bold',
+        wordWrap: { width: 180 }
         }).setOrigin(0, 1);
 
         // Boton de cambio de personajes
@@ -270,7 +296,7 @@ class Hud{
             duration: 50,
         });});
         this.botonCambio.on("pointerout", ()=>{
-            this.scene.tweens.add
+        this.scene.tweens.add
         ({
             targets: this.botonCambio,
             scale: 0.6,
@@ -309,6 +335,26 @@ class Hud{
     {
         gameManager.AddCraiziness(-amount/100);
         this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());
+    }
+    updateButtonColors(color)
+    {
+        this.BotonBasico.setTint(color);
+        this.BotonHabilidad.setTint(color);
+        this.BotonDefinitiva.setTint(color);
+    }
+    updateButtonText(skills)
+    {
+        this.TextoBasicoDesc = skills[0];
+        this.TextoHabilidadDesc = skills[1];
+        this.TextoDefinitivaDesc = skills[2];
+    }
+    updateTurnsUI()
+    {
+        this.turns = this.scene.charactersQueue;
+
+        this.turns.forEach(element => {
+
+        });
     }
 }
 export const hud = new Hud();

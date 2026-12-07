@@ -12,10 +12,12 @@ class CombatManager{
     	this.charactersQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
-	init(characters, emotions, enemies){
+	init(characters, emotions, enemies, storedEnemies, storedEmotions){
 		this.charactersQueue = characters;
 		this.emotionsQueue = emotions;
 		this.enemiesQueue = enemies;
+		this.storedEnemiesQueue = storedEnemies;
+		this.storedEmotionsQueue = storedEmotions;
 	}
 	actualTurn()
 	{
@@ -42,6 +44,9 @@ class CombatManager{
 	
 	changeAndShowButtonSkills()
 	{
+		// Mostrar los botones
+		hud.enableSkillButtons(this.charactersQueue[0]);
+
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
@@ -54,8 +59,6 @@ class CombatManager{
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
 	    });
-		// Mostrar los botones
-		hud.enableSkillButtons();
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
@@ -85,6 +88,7 @@ class CombatManager{
 						character.play(character.dieAnim);
 						character.once('animationcomplete', () =>
 						{
+							this.updateEnemies(character);
 							character.destroy();
 						});
 					}
@@ -180,6 +184,25 @@ class CombatManager{
 				callback(target);
 			});
 		});
+	}
+	updateEnemies(enemy)
+	{
+		if (this.enemiesQueue.length < 3 && this.storedEnemiesQueue.length > 0)
+		{
+			let x = enemy.x;
+			let y = enemy.y;
+
+			this.charactersQueue.push(this.storedEnemiesQueue[0]);
+			this.enemiesQueue.push(this.storedEnemiesQueue[0]);
+
+			this.storedEnemiesQueue[0].setPosition(x, y);
+			this.storedEnemiesQueue[0].setVisible(true);
+			this.storedEnemiesQueue[0].setIndex(enemy.getIndex());
+			
+			hud.updateHealthBars();
+			this.resortCharactersQueue();
+			this.storedEnemiesQueue.shift();
+		}
 	}
 }
 export const combatManager = new CombatManager();

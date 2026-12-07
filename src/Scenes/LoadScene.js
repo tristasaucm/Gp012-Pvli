@@ -61,6 +61,10 @@ export default class load extends Phaser.Scene {
         this.load.image('indicadorTurnoRival','assets/hud/IndicadorTurnoRival.png');
         this.load.image('fondoBotonCombate','assets/hud/FondoBotonCombate.png');
         this.load.image('punto','assets/objects/punto.png');
+        this.load.image('marcoAlegria', 'assets/TurnsUI/Alegria.png');
+        this.load.image('marcoTrauma', 'assets/TurnsUI/Trauma.png');
+        this.load.image('marcoAnsiedad', 'assets/TurnsUI/Ansiedad.png');
+
         //Carga del tilemap
         this.load.image('Tiles','assets/Tilemap/TilemapSalas.png');
         this.load.image('Tiled','assets/Tilemap/Tilemap.png');
@@ -91,6 +95,12 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('traumaAttack', 'assets/Enemies/Trauma/Attack/AttackSheet.png', { frameWidth: 40, frameHeight: 40 });
         this.load.spritesheet('traumaDie', 'assets/Enemies/Trauma/Die/DieSheet.png', { frameWidth: 40, frameHeight: 40 });
         this.load.spritesheet('traumaHurt', 'assets/Enemies/Trauma/Hurt/HurtSheet.png', { frameWidth: 40, frameHeight: 40 });
+
+        /* === PESADILLA === */
+        this.load.spritesheet('pesadillaIdle', 'assets/Enemies/Pesadilla/Idle/IdleSheet.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('pesadillaAttack', 'assets/Enemies/Pesadilla/Attack/AttackSheet1.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('pesadillaDie', 'assets/Enemies/Pesadilla/Die/DieSheet.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('pesadillaHurt', 'assets/Enemies/Pesadilla/Hurt/HurtSheet.png', { frameWidth: 64, frameHeight: 64 });
 
         /* === ALEGRIA === */
         this.load.spritesheet('alegriaIdle', 'assets/Characters/Alegria/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
@@ -164,6 +174,32 @@ export default class load extends Phaser.Scene {
         this.anims.create({
         	key: 'trauma_hurt',
         	frames: this.anims.generateFrameNumbers('traumaHurt', { start: 0, end: 3 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+
+        /* == PESADILLA == */
+        this.anims.create({
+        	key: 'pesadilla_idle',
+        	frames: this.anims.generateFrameNumbers('pesadillaIdle', { start: 0, end: 8 }),
+        	frameRate: 8,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'pesadilla_attack',
+        	frames: this.anims.generateFrameNumbers('pesadillaAttack', { start: 0, end: 7 }),
+        	frameRate: 8,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'pesadilla_die',
+        	frames: this.anims.generateFrameNumbers('pesadillaDie', { start: 0, end: 10 }),
+        	frameRate: 5,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'pesadilla_hurt',
+        	frames: this.anims.generateFrameNumbers('pesadillaHurt', { start: 0, end: 4 }),
         	frameRate: 6,
         	repeat: 0,
     	});

@@ -15,11 +15,12 @@ class CombatManager{
 		this.originalEmotionQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
-	init(characters, emotions, enemies){
+	init(characters, emotions, enemies, storedEnemies, storedEmotions){
 		this.charactersQueue = characters;
 		this.emotionsQueue = emotions;
 		this.enemiesQueue = enemies;
-		this.originalEmotionQueue = emotions;
+		this.storedEnemiesQueue = storedEnemies;
+		this.storedEmotionsQueue = storedEmotions;
 	}
 	actualTurn()
 	{
@@ -31,24 +32,24 @@ class CombatManager{
 			hud.disableSkillButtons();
 			this.charactersQueue[0].once('animationcomplete', () =>
 			{
-				// Volver a idle según el enemigo
-				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);
-				this.charactersQueue[0].doSomethingAI(this.emotionsQueue);
-				// Avanzar el turno después
-				this.nextCharactersTurn();
+				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);	// Volver a idle según el enemigo
+				this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+				this.nextCharactersTurn();	// Avanzar el turno después
 			});
 			this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
 		}
 		else
 		{
 			console.log ("[TURNO JUGADOR]");
-
 			this.changeAndShowButtonSkills();
 		}
 	}
 	
 	changeAndShowButtonSkills()
 	{
+		// Mostrar los botones
+		hud.enableSkillButtons(this.charactersQueue[0]);
+
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
@@ -61,8 +62,6 @@ class CombatManager{
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
 	    });
-		// Mostrar los botones
-		hud.enableSkillButtons();
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
@@ -83,7 +82,8 @@ class CombatManager{
 	{
 		// Funcion auxiliar para procesar cualquier array de personajes
 		const processQueue = (queue) => {
-			return queue.filter(character => {
+			return queue.filter(character => 
+			{
 				if (!character.isAlive()) {
 					hud.updateHealthBars();
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
@@ -91,6 +91,7 @@ class CombatManager{
 						character.play(character.dieAnim);
 						character.once('animationcomplete', () =>
 						{
+							this.updateEnemies(character);
 							character.destroy();
 						});
 					}
@@ -175,18 +176,36 @@ class CombatManager{
 		type.forEach(target => {
 
 			target.removeAllListeners("pointerdown");
-			target.setInteractive({useHandCursor:true});
-
+			target.setInteractive();
 			target.once("pointerdown", () => 
 			{
 				type.forEach(e => 
 				{
-					e.disableInteractive({useHandCursor:false});
+					e.disableInteractive();
 					e.removeAllListeners("pointerdown");
 				});
 				callback(target);
 			});
 		});
+	}
+	updateEnemies(enemy)
+	{
+		if (this.enemiesQueue.length < 3 && this.storedEnemiesQueue.length > 0)
+		{
+			let x = enemy.x;
+			let y = enemy.y;
+
+			this.charactersQueue.push(this.storedEnemiesQueue[0]);
+			this.enemiesQueue.push(this.storedEnemiesQueue[0]);
+
+			this.storedEnemiesQueue[0].setPosition(x, y);
+			this.storedEnemiesQueue[0].setVisible(true);
+			this.storedEnemiesQueue[0].setIndex(enemy.getIndex());
+			
+			hud.updateHealthBars();
+			this.resortCharactersQueue();
+			this.storedEnemiesQueue.shift();
+		}
 	}
 }
 export const combatManager = new CombatManager();

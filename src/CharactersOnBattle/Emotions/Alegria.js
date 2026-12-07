@@ -11,8 +11,6 @@ export default class Alegria extends Character
 {   
     /**
 	 * Constructor de Alegría
-     * @param {nombre} skills // Habilidades del personaje
-     * 
      * === ESTADOS QUE APLICA EL PERSONAJE ===
      * @param {state} felicidad // Estado positivo que aumenta daño
 	 */
@@ -24,10 +22,11 @@ export default class Alegria extends Character
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 0);
-        this.skills = [
-            { nombre: "Ataque básico"}, 
-            { nombre: "Habilidad"},
-            { nombre: "Definitiva"}
+        this.skills = 
+        [
+            "Inflige daño a un enemigo.",
+            "Cura a un aliado y elimina los estados negativos que tenga.",
+            "Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen."
         ]
 
         this.healing = baseHealth * 0.20;
@@ -62,8 +61,8 @@ export default class Alegria extends Character
         scene.emotionsQueue.forEach(emotion => {
             emotion.setAV(0);
             emotion.addPositiveState(this.felicidad);
-            combatManager.nextCharactersTurn();
         });
+        combatManager.nextCharactersTurn();
     }
     preUpdate(time, delta)
     {
@@ -80,8 +79,4 @@ export default class Alegria extends Character
     {
         return this.skills;
     }
-    doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-		enemy.takeDamage(this.BasicAttack());
-	}
 }

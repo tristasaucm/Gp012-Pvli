@@ -11,7 +11,6 @@ export default class Tristeza extends Character
 {   
     /**
 	 * Constructor de Tristeza
-     * @param {nombre} skills // Habilidades del personaje
 	 */
 
     preload(scene) 
@@ -21,10 +20,11 @@ export default class Tristeza extends Character
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 1);
-        this.skills = [
-            { nombre: "Ataque básico"}, 
-            { nombre: "Habilidad"},
-            { nombre: "Definitiva"}
+        this.skills = 
+        [
+            "Inflige daño a un enemigo, si el enemigo tiene “depresión” inflige daño en área.",
+            "Aplica “depresión” a un enemigo durante 3 turnos. Este reduce el daño que inflige el enemigo y aumenta el daño que recibe. Si el enemigo ya tiene “depresión” le aumenta la duración hasta 3 turnos.",
+            "Inflige daño a todos los enemigos aplicando “depresión” durante 2 turnos. (Sube la barra de “locura”) aplica depresión a los enemigos que no la tienen y hace el doble de daño a los que ya la tienen"
         ]
     }
     BasicAttack(scene)
@@ -84,8 +84,4 @@ export default class Tristeza extends Character
     {
         return this.skills;
     }
-    doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-		enemy.takeDamage(this.BasicAttack());
-	}
 }

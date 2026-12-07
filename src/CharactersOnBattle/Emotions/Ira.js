@@ -13,7 +13,7 @@ export default class Ira extends Character
 	 */
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
-        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index);
+        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 3);
         this.skills = [
             { nombre: "Ataque básico"}, 
             { nombre: "Habilidad"},

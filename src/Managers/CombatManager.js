@@ -10,12 +10,16 @@ class CombatManager{
 	constructor()
     {
     	this.charactersQueue = [];
+		this.emotionsQueue = [];
+		this.enemiesQueue = [];
+		this.originalEmotionQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
 	init(characters, emotions, enemies){
 		this.charactersQueue = characters;
 		this.emotionsQueue = emotions;
 		this.enemiesQueue = enemies;
+		this.originalEmotionQueue = emotions;
 	}
 	actualTurn()
 	{
@@ -95,10 +99,10 @@ class CombatManager{
 				return true; // Lo mantiene en el array si sigue vivo
 			});
 		};
-
+		
 		// Aplicamos la limpieza a todas las colas
 		this.enemiesQueue = processQueue(this.enemiesQueue);
-		this.emotionsQueue = processQueue(this.emotionsQueue);
+		this.emotionsQueue = processQueue(this.originalEmotionQueue);
 		this.charactersQueue = processQueue(this.charactersQueue);
 		gameManager.SetEmotionsQueue(this.emotionsQueue);
 		gameManager.SetEnemiesQueue(this.enemiesQueue);

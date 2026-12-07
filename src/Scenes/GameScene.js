@@ -55,13 +55,7 @@ create(){
     this.enemiesQueue[0].play('ansiedad_idle');
     this.enemiesQueue[1].play('trauma_idle');
 
-    let characterIndex = 0;
-    // Creamos personaje para la escena
-    this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
-    characterIndex++;
-    this.emotionsQueue.push(new Tristeza(this, 'alegria', 400, 30, 100, characterIndex))
-    characterIndex++;
-
+    this.emotionsQueue = gameManager.createEmotionsQueue(this);
     this.emotionsQueue[0].play('alegria_idle');
     this.emotionsQueue[1].play('tristeza_idle');
 

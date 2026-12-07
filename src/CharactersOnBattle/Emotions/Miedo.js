@@ -17,7 +17,7 @@ export default class Miedo extends Character
     }
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
-        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index);
+        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 2);
         this.skills = [
             { nombre: "Ataque básico"}, 
             { nombre: "Habilidad"},

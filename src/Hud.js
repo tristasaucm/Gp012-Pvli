@@ -11,7 +11,8 @@ class Hud{
         this.scene = null;
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
-        this.rellenosBarras = ['barraAlegria', 'barraAnsiedad', 'barraTrauma'];
+        this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma'];
+        this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
 
         // Almacenarán las referencias a las barras visuales
         this.emotionBars = [];
@@ -37,14 +38,15 @@ class Hud{
         gameManager.EnemiesQueue().forEach(character => {
             // Es enemigo -> Creamos barra en el lado de la ansiedad
             let posY = 60 + (this.enemyBars.length * 40);
-            let bar = new Bar(this.scene, 550, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
+            let bar = new Bar(this.scene, 550, posY, this.fondosBarras[character.getCodedType()-3], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
             this.enemyBars.push(bar);
         });
         // Creamos barras de las emociones
         gameManager.EmotionsQueue().forEach(character =>{
             // Es emocion -> Creamos barra en el lado de la alegria
             let posY = 60 + (this.emotionBars.length * 40);
-            let bar = new Bar(this.scene, 10, posY, this.fondosBarras[character.getCodedType()], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
+            let cara = this.scene.add.image(10, posY, this.carasEmociones[character.getCodedType()]).setOrigin(0, 0).setScale(0.75).setScrollFactor(0, 0);
+            let bar = new Bar(this.scene, 40, posY, this.fondosBarras[0], this.rellenosBarras[character.getCodedType()], 0, 0.75, 0, 0);
             this.emotionBars.push(bar);
         })
     }

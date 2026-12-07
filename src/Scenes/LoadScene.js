@@ -40,9 +40,16 @@ export default class load extends Phaser.Scene {
         this.load.image('ansiedad','assets/Enemies/Ansiedad/Idle/slime-idle-0.png')
         this.load.image('trauma','assets/Enemies/Trauma/Idle/oculothorax-idle-00.png')
         //---HUD del combate---
+        this.load.image('caraAlegria','assets/hud/Barras/CaraAlegria.png');
+        this.load.image('caraTristeza','assets/hud/Barras/CaraTristeza.png');
+        this.load.image('caraMiedo','assets/hud/Barras/CaraMiedo.png');
+        this.load.image('caraIra','assets/hud/Barras/CaraIra.png');
 
         this.load.image('fondoBarra','assets/hud/Barras/FondoBarras.png');
         this.load.image('barraAlegria','assets/hud/Barras/BarraAlegria.png');
+        this.load.image('barraTristeza','assets/hud/Barras/BarraTristeza.png');
+        this.load.image('barraMiedo','assets/hud/Barras/BarraMiedo.png');
+        this.load.image('barraIra','assets/hud/Barras/BarraIra.png');
         this.load.image('barraAnsiedad','assets/hud/Barras Vida (UI)/BarraAnsiedad.png');
         this.load.image('fondoBarraAnsiedad','assets/hud/Barras Vida (UI)/FondoBarraAnsiedad.png');
         this.load.image('barraTrauma','assets/hud/Barras Vida (UI)/BarraTrauma.png');

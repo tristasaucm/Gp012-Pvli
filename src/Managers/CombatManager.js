@@ -12,7 +12,6 @@ class CombatManager{
     	this.charactersQueue = [];
 		this.emotionsQueue = [];
 		this.enemiesQueue = [];
-		this.originalEmotionQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
 	init(characters, emotions, enemies, storedEnemies, storedEmotions){
@@ -108,7 +107,7 @@ class CombatManager{
 		
 		// Aplicamos la limpieza a todas las colas
 		this.enemiesQueue = processQueue(this.enemiesQueue);
-		this.emotionsQueue = processQueue(this.originalEmotionQueue);
+		this.emotionsQueue = processQueue(this.emotionsQueue);
 		this.charactersQueue = processQueue(this.charactersQueue);
 		gameManager.SetEmotionsQueue(this.emotionsQueue);
 		gameManager.SetEnemiesQueue(this.enemiesQueue);

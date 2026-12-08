@@ -95,6 +95,7 @@ export default class Selection extends Phaser.Scene {
         });
         // Al hacer click
         Combate.on("pointerdown", () => {
+            gameManager.selectFirstEmotion(emocionesDesbloqueadas[0], this);
             this.scene.start("game", {currentSala:"Sala2", posmazX:360, posmazY:780});
         });
     }

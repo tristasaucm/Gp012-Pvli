@@ -131,7 +131,7 @@ class GameManager
                 emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }
-            else if (emocion instanceof Tristeza && !emotionFound[1]){
+            else if (emocion instanceof Tristeza && !emotionFound[1]){ 
                 emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }

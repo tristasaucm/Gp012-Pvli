@@ -91,7 +91,12 @@ class CombatManager{
 						character.play(character.dieAnim);
 						character.once('animationcomplete', () =>
 						{
-							this.updateEnemies(character);
+							if(character.isEnemy())
+							{
+								this.updateEnemies(character);
+							}
+							else this.updateEmotion(character);
+
 							character.destroy();
 						});
 					}
@@ -205,6 +210,25 @@ class CombatManager{
 			hud.updateHealthBars();
 			this.resortCharactersQueue();
 			this.storedEnemiesQueue.shift();
+		}
+	}
+	updateEmotion(emotion)
+	{
+		if (this.emotionsQueue.length < 2 && this.storedEmotionQueue.length > 0)
+		{
+			let x = emotion.x;
+			let y = emotion.y;
+
+			this.charactersQueue.push(this.storedEmotionQueue[0]);
+			this.emotionsQueue.push(this.storedEmotionQueue[0]);
+
+			this.storedEmotionQueue[0].setPosition(x, y);
+			this.storedEmotionQueue[0].setVisible(true);
+			this.storedEmotionQueue[0].setIndex(enemy.getIndex());
+			
+			hud.updateHealthBars();
+			this.resortCharactersQueue();
+			this.storedEmotionQueue.shift();
 		}
 	}
 }

@@ -12,7 +12,6 @@ class CombatManager{
     	this.charactersQueue = [];
 		this.emotionsQueue = [];
 		this.enemiesQueue = [];
-		this.originalEmotionQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
 	init(characters, emotions, enemies, storedEnemies, storedEmotions){
@@ -91,7 +90,12 @@ class CombatManager{
 						character.play(character.dieAnim);
 						character.once('animationcomplete', () =>
 						{
-							this.updateEnemies(character);
+							if(character.isEnemy())
+							{
+								this.updateEnemies(character);
+							}
+							else this.updateEmotion(character);
+
 							character.destroy();
 						});
 					}
@@ -103,7 +107,7 @@ class CombatManager{
 		
 		// Aplicamos la limpieza a todas las colas
 		this.enemiesQueue = processQueue(this.enemiesQueue);
-		this.emotionsQueue = processQueue(this.originalEmotionQueue);
+		this.emotionsQueue = processQueue(this.emotionsQueue);
 		this.charactersQueue = processQueue(this.charactersQueue);
 		gameManager.SetEmotionsQueue(this.emotionsQueue);
 		gameManager.SetEnemiesQueue(this.enemiesQueue);
@@ -205,6 +209,25 @@ class CombatManager{
 			hud.updateHealthBars();
 			this.resortCharactersQueue();
 			this.storedEnemiesQueue.shift();
+		}
+	}
+	updateEmotion(emotion)
+	{
+		if (this.emotionsQueue.length < 2 && this.storedEmotionQueue.length > 0)
+		{
+			let x = emotion.x;
+			let y = emotion.y;
+
+			this.charactersQueue.push(this.storedEmotionQueue[0]);
+			this.emotionsQueue.push(this.storedEmotionQueue[0]);
+
+			this.storedEmotionQueue[0].setPosition(x, y);
+			this.storedEmotionQueue[0].setVisible(true);
+			this.storedEmotionQueue[0].setIndex(enemy.getIndex());
+			
+			hud.updateHealthBars();
+			this.resortCharactersQueue();
+			this.storedEmotionQueue.shift();
 		}
 	}
 }

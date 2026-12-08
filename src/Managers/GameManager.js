@@ -114,10 +114,6 @@ class GameManager
         this.emotionsAliveQueue = emotions;
         let emotionFound = [!this.emotionAvailable[0], !this.emotionAvailable[1], !this.emotionAvailable[2], !this.emotionAvailable[3]];
         let auxEmotionsQueue = [];
-        for (let j = 0; j < emotions.length; j++)
-        {
-
-        }
         emotions.forEach(emocion => {
             auxEmotionsQueue.push(emocion);
 
@@ -132,19 +128,19 @@ class GameManager
         });
         this.emotionsQueue.forEach(emocion => {
             if (emocion instanceof Alegria && !emotionFound[0]){
-                emocion.gainHealthPercentage(-emocion.getCurrentHealthPercentage());
+                emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }
             else if (emocion instanceof Tristeza && !emotionFound[1]){
-                emocion.gainHealthPercentage(-emocion.getCurrentHealthPercentage());
+                emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }
             else if (emocion instanceof Miedo && !emotionFound[2]){
-                emocion.gainHealthPercentage(-emocion.getCurrentHealthPercentage());
+                emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }
             else if (emocion instanceof Ira && !emotionFound[3]){
-                emocion.gainHealthPercentage(-emocion.getCurrentHealthPercentage());
+                emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }
         });

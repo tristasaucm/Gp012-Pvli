@@ -324,14 +324,11 @@ class Hud{
     gainCrazinessPercentage (amount)
     {
         gameManager.AddCraiziness(amount/100);
-        //poner que cuando llegamos a un porcentaje tiramos un dado para ver si nos tenemos que atacar a nostros mismos 
-        //y si llegamos al maximo perdemos
-        if (gameManager.getCraiziness() >= 100){
-            panelManager.addLosePanel();
-        } //Cambiamos o sacamos un panel de derrota
-        console.log(gameManager.getCraiziness())
+
         this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());
-       
+        
+        // Cambiamos o sacamos un panel de derrota
+        if (gameManager.getCraiziness() >= 1) panelManager.addLosePanel();
     }
     // Gana vida en relación a una cantidad fija
     loseCraizinessPercentage (amount)

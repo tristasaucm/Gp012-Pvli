@@ -1,4 +1,7 @@
 import Character from '../Character.js';
+import State from '../../State.js';
+import {combatManager} from '../../Managers/CombatManager.js';
+import {hud} from '../../Hud.js';
 /**
  * Clase que representa un personaje Miedo
  * @extends Character
@@ -18,26 +21,40 @@ export default class Miedo extends Character
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index);
-        this.skills = [
-            { nombre: "Ataque básico"}, 
-            { nombre: "Habilidad"},
-            { nombre: "Definitiva"}
+        this.skills = 
+        [
+            "Tiene un 50% de probabilidades de fallar el ataque y un 50% de probabilidades de ejecutar un ataque en área. Si el personaje tiene cargas de “valentía” se gasta 1 carga cada vez.", 
+            "Gasta un turno para ganar 1 carga de “valentía” hasta un máximo de 2 cargas. Cada carga de “valentía” baja las probabilidades de fallar el ataque básico un 25% y aumenta el daño infligido de esta.",
+            "Si tiene 2 cargas de “valentía” ejecuta un ataque en área que aplica aturdimiento durante 2 turnos a los enemigos. En caso contrario sus cargas de “valentía” aumentan hasta 2 y ejecuta un ataque básico con 100% de probabilidades de acertar."
         ]
+        this.idleAnim = 'miedo_idle';
+        this.attackAnim = 'miedo_attack';
+        this.habilidadAnim = 'miedo_habilidad';
+        this.dieAnim = 'miedo_die';
+
+        this.play(this.idleAnim);
+
         this.cargaValentia = 0;
     }
     BasicAttack(scene)
     {
-        const probGolpe = 0.5 + this.cargaValentia * 0.25;
-        if (this.cargaValentia > 0) this.cargaValentia--;
-        
-        const random = Math.random();
-        if (random < probGolpe)
+        this.once('animationcomplete', () =>
         {
-            scene.enemiesQueue.forEach(enemy => {
-                enemy.takeDamage(this.Attack);
-            })
-        }
-        scene.event.emit("CoordinatedAttack");
+            this.play(this.idleAnim);
+            let probGolpe = 0.5 + this.cargaValentia * 0.25;
+            if (this.cargaValentia > 0) this.cargaValentia--;
+        
+            let random = Math.random();
+            if (random < probGolpe)
+            {
+                scene.enemiesQueue.forEach(enemy => {
+                    enemy.takeDamage(this.Attack);
+                })
+            }
+            combatManager.nextCharactersTurn();
+            hud.gainCrazinessPercentage(20);			
+        });
+        this.play(this.attackAnim);
     }
     Skill(scene)
     {
@@ -75,8 +92,4 @@ export default class Miedo extends Character
     {
         return this.skills;
     }
-    doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-		enemy.takeDamage(this.BasicAttack());
-	}
 }

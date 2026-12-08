@@ -3,6 +3,7 @@ import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import PesadillaBattle from '../CharactersOnBattle/Enemies/Basic/PesadillaBattle.js';
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
+import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
 import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
@@ -52,12 +53,9 @@ create()
 
     // Creamos personaje para la escena
     let characterIndex = 0;
-    this.emotionsQueue.push(new Alegria(this, 'alegria', 400, 30, 100, characterIndex))
+    this.emotionsQueue.push(new Alegria(this, 'alegria', 200, 30, 100, characterIndex))
     characterIndex++;
-    this.emotionsQueue.push(new Tristeza(this, 'tristeza', 400, 30, 100, characterIndex))
-
-    this.emotionsQueue[0].play('alegria_idle');
-    this.emotionsQueue[1].play('tristeza_idle');
+    this.emotionsQueue.push(new Tristeza(this, 'tristeza', 200, 30, 100, characterIndex))
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];

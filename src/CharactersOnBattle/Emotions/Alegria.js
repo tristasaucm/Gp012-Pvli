@@ -28,6 +28,12 @@ export default class Alegria extends Character
             "Cura a un aliado y elimina los estados negativos que tenga.",
             "Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen."
         ]
+        this.idleAnim = 'alegria_idle';
+        this.attackAnim = 'alegria_attack';
+        this.habilidadAnim = 'alegria_habilidad';
+        this.dieAnim = 'alegria_die';
+
+        this.play(this.idleAnim);
 
         this.healing = baseHealth * 0.20;
     }
@@ -36,9 +42,14 @@ export default class Alegria extends Character
     {
         combatManager.chooseTarget(enemy => 
             {
-                enemy.takeDamage(this.Attack);
-                combatManager.nextCharactersTurn();
-                hud.gainCrazinessPercentage(20);
+                this.once('animationcomplete', () =>
+                {
+                    this.play(this.idleAnim);
+                    enemy.takeDamage(this.Attack);
+                    combatManager.nextCharactersTurn();
+                    hud.gainCrazinessPercentage(20);			
+                });
+                this.play(this.attackAnim);
             },
             scene.enemiesQueue);
     }
@@ -47,10 +58,15 @@ export default class Alegria extends Character
     {
         combatManager.chooseTarget(ally => 
             {
-                ally.gainHealthFlat(this.healing);
-                ally.removeAllNegativeState();
-                combatManager.nextCharactersTurn();
-                hud.loseCraizinessPercentage(20);
+                this.once('animationcomplete', () =>
+                {
+                    this.play(this.idleAnim);
+                    ally.gainHealthFlat(this.healing);
+                    ally.removeAllNegativeState();
+                    combatManager.nextCharactersTurn();
+                    hud.loseCraizinessPercentage(20);
+                });
+                this.play(this.habilidadAnim);
             },
             scene.emotionsQueue);
     }

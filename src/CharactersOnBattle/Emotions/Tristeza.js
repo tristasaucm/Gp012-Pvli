@@ -26,22 +26,34 @@ export default class Tristeza extends Character
             "Aplica “depresión” a un enemigo durante 3 turnos. Este reduce el daño que inflige el enemigo y aumenta el daño que recibe. Si el enemigo ya tiene “depresión” le aumenta la duración hasta 3 turnos.",
             "Inflige daño a todos los enemigos aplicando “depresión” durante 2 turnos. (Sube la barra de “locura”) aplica depresión a los enemigos que no la tienen y hace el doble de daño a los que ya la tienen"
         ]
+
+        this.idleAnim = 'tristeza_idle';
+        this.attackAnim = 'tristeza_attack';
+        this.habilidadAnim = 'tristeza_habilidad';
+        this.dieAnim = 'tristeza_die';
+
+        this.play(this.idleAnim);
     }
     BasicAttack(scene)
     {
         combatManager.chooseTarget(enemy => 
             {
-                if (enemy.findNegativeState('Depresion'))
+                this.once('animationcomplete', () =>
                 {
-                    scene.enemiesQueue.forEach(enemy1 => {
-                        enemy1.takeDamage(this.Attack);
-                    })
-                }   
-                else
-                {
-                    enemy.takeDamage(this.Attack);
-                }
-                combatManager.nextCharactersTurn();
+                    this.play(this.idleAnim);
+                    if (enemy.findNegativeState('Depresion'))
+                    {
+                        scene.enemiesQueue.forEach(enemy1 => {
+                            enemy1.takeDamage(this.Attack);
+                        })
+                    }   
+                    else
+                    {
+                        enemy.takeDamage(this.Attack);
+                    }
+                    combatManager.nextCharactersTurn();
+                });
+                this.play(this.attackAnim);
             },
             scene.enemiesQueue);
     }

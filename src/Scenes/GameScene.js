@@ -44,8 +44,9 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.storedEnemiesQueue = [];
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
-create()
-{
+create(){
+    // Reiniciamos el array de salas visitadas
+    gameManager.ResetSalasVisitadas();
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
 
@@ -57,6 +58,11 @@ create()
     characterIndex++;
     this.emotionsQueue.push(new Tristeza(this, 'tristeza', 200, 30, 100, characterIndex))
 
+    //this.emotionsQueue = gameManager.createEmotionsQueue(this);
+
+    this.emotionsQueue[0].setPosition(200, 380);
+    this.emotionsQueue[1].setPosition(100, 300);
+
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
     
@@ -65,10 +71,6 @@ create()
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
-
-    // Posicionamos las emociones
-    this.emotionsQueue[0].setPosition(250, 350);
-    this.emotionsQueue[1].setPosition(100, 350);
 
     // Posicionamos los enemigos
     this.enemiesQueue[0].setPosition(600, 300);

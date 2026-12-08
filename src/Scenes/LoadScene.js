@@ -35,14 +35,23 @@ export default class load extends Phaser.Scene {
        
         //---Personajes---
 
-        this.load.image('personaje','assets/Characters/Alegria/Alegria.png');
         this.load.image('alegria','assets/Characters/Alegria/Alegria.png');
+        this.load.image('tristeza','assets/Characters/Tristeza/Tristeza.png');
+        this.load.image('miedo','assets/Characters/Alegria/Alegria.png');
+        this.load.image('ira','assets/Characters/Alegria/Alegria.png');
         this.load.image('ansiedad','assets/Enemies/Ansiedad/Idle/slime-idle-0.png')
         this.load.image('trauma','assets/Enemies/Trauma/Idle/oculothorax-idle-00.png')
         //---HUD del combate---
+        this.load.image('caraAlegria','assets/hud/Barras/CaraAlegria.png');
+        this.load.image('caraTristeza','assets/hud/Barras/CaraTristeza.png');
+        this.load.image('caraMiedo','assets/hud/Barras/CaraMiedo.png');
+        this.load.image('caraIra','assets/hud/Barras/CaraIra.png');
 
         this.load.image('fondoBarra','assets/hud/Barras/FondoBarras.png');
         this.load.image('barraAlegria','assets/hud/Barras/BarraAlegria.png');
+        this.load.image('barraTristeza','assets/hud/Barras/BarraTristeza.png');
+        this.load.image('barraMiedo','assets/hud/Barras/BarraMiedo.png');
+        this.load.image('barraIra','assets/hud/Barras/BarraIra.png');
         this.load.image('barraAnsiedad','assets/hud/Barras Vida (UI)/BarraAnsiedad.png');
         this.load.image('fondoBarraAnsiedad','assets/hud/Barras Vida (UI)/FondoBarraAnsiedad.png');
         this.load.image('barraTrauma','assets/hud/Barras Vida (UI)/BarraTrauma.png');
@@ -119,6 +128,7 @@ export default class load extends Phaser.Scene {
 
         // Objetos
         this.load.image('objeto','assets/objects/fly_neuron.png');
+        this.load.image('candado','assets/hud/Candado.png');
 
         // JSON
         this.load.json('modsconfig', 'data/mods.json');
@@ -256,7 +266,7 @@ export default class load extends Phaser.Scene {
         	frameRate: 6,
         	repeat: 0,
     	});
-
+        
         /* == MIEDO == */
         this.anims.create({
         	key: 'miedo_idle',
@@ -269,6 +279,26 @@ export default class load extends Phaser.Scene {
         	frames: this.anims.generateFrameNumbers('miedoAttack', { start: 0, end: 6 }),
         	frameRate: 6,
         	repeat: 0,
+        });
+        this.anims.create({
+        	key: 'miedo_walk',
+        	frames: this.anims.generateFrameNumbers('alegriaWalk', { start: 0, end: 5 }),
+        	frameRate: 10,
+        	repeat: -1,
+    	});
+
+        /* == IRA == */
+        this.anims.create({
+        	key: 'ira_idle',
+        	frames: this.anims.generateFrameNumbers('alegriaIdle', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'ira_walk',
+        	frames: this.anims.generateFrameNumbers('alegriaWalk', { start: 0, end: 5 }),
+        	frameRate: 10,
+        	repeat: -1,
     	});
     }
    

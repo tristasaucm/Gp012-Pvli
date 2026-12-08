@@ -65,13 +65,13 @@ class CombatManager{
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
 	{
+		hud.updateHealthBars();
 		this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
 		this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)
 		this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
 		if (this.charactersQueue[0].isEnemy()) hud.setTurnoRival();
 		else hud.setTurnoJugador();
-		hud.updateHealthBars();
-		if (!this.enemiesQueue.length == 0 || !this.emotionsQueue.length == 0) this.actualTurn();
+		if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
 		else{
 			if(this.enemiesQueue.length == 0) panelManager.addVictoryPanel();
 			else panelManager.addLosePanel();
@@ -84,7 +84,6 @@ class CombatManager{
 			return queue.filter(character => 
 			{
 				if (!character.isAlive()) {
-					hud.updateHealthBars();
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
 					if (character.active) {
 						character.play(character.dieAnim);

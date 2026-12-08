@@ -52,21 +52,11 @@ create(){
 
     this.createEnemies(5);
 
-    // Creamos personaje para la escena
-    let characterIndex = 0;
-    this.emotionsQueue.push(new Alegria(this, 'alegria', 200, 30, 100, characterIndex))
-    characterIndex++;
-    this.emotionsQueue.push(new Tristeza(this, 'tristeza', 200, 30, 100, characterIndex))
-
-    //this.emotionsQueue = gameManager.createEmotionsQueue(this);
-
-    this.emotionsQueue[0].setPosition(200, 380);
-    this.emotionsQueue[1].setPosition(100, 300);
+    this.emotionsQueue = gameManager.createEmotionsQueue(this);
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
     
-    gameManager.SetEmotionsQueue(this.emotionsQueue);
     gameManager.SetEnemiesQueue(this.enemiesQueue);
 
     // Reordena segun el action value

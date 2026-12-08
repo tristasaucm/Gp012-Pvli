@@ -114,36 +114,22 @@ class GameManager
         this.emotionsAliveQueue = emotions;
         let emotionFound = [!this.emotionAvailable[0], !this.emotionAvailable[1], !this.emotionAvailable[2], !this.emotionAvailable[3]];
         let auxEmotionsQueue = [];
+        
+        // Comprobamos y guardamos que emociones estan en el array nuevo
         emotions.forEach(emocion => {
             auxEmotionsQueue.push(emocion);
-
-            if (emocion instanceof Alegria) emotionFound[0] = true;
-
-            else if (emocion instanceof Tristeza) emotionFound[1] = true;
-
-            else if (emocion instanceof Miedo) emotionFound[2] = true;
-
-            else if (emocion instanceof Ira) emotionFound[3] = true;
-
+            emotionFound[emocion.codedType] = true;
         });
+
+        // Ponemos la vida de las emociones antiguas que no estan en el nuevo array a 0 
         this.emotionsQueue.forEach(emocion => {
-            if (emocion instanceof Alegria && !emotionFound[0]){
-                emocion.Health = 0;
-                auxEmotionsQueue.push(emocion);
-            }
-            else if (emocion instanceof Tristeza && !emotionFound[1]){
-                emocion.Health = 0;
-                auxEmotionsQueue.push(emocion);
-            }
-            else if (emocion instanceof Miedo && !emotionFound[2]){
-                emocion.Health = 0;
-                auxEmotionsQueue.push(emocion);
-            }
-            else if (emocion instanceof Ira && !emotionFound[3]){
+            if (!emotionFound[emocion.codedType]) {
                 emocion.Health = 0;
                 auxEmotionsQueue.push(emocion);
             }
         });
+
+        // Guardamos tambien las emociones muertas
         this.emotionsQueue = auxEmotionsQueue;
     }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro

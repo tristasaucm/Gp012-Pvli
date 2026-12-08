@@ -79,4 +79,7 @@ export default class Miedo extends Character
 	{
 		enemy.takeDamage(this.BasicAttack());
 	}
+    playIdle(){
+        this.play('miedo_idle');
+    }
 }

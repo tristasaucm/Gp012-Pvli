@@ -63,7 +63,7 @@ class PanelManager{
             botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
         });
         botonReturnDungeon.on("pointerdown",()=>{
-            this.scene.scene.start("Dungeon",{battle:true});
+            this.scene.scene.start("Dungeon",{battle:true, salaAntesCombate:this.currentSala, posXAntesCombate:this.posmazX, posYAntesCombate:this.posmazY});
         });
     }
     addLosePanel()

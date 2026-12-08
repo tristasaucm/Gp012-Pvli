@@ -79,4 +79,7 @@ export default class Alegria extends Character
     {
         return this.skills;
     }
+    playIdle(){
+        this.play('alegria_idle');
+    }
 }

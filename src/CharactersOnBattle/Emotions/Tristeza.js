@@ -84,4 +84,7 @@ export default class Tristeza extends Character
     {
         return this.skills;
     }
+    playIdle(){
+        this.play('tristeza_idle');
+    }
 }

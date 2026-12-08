@@ -100,6 +100,19 @@
                  "width":0,
                  "x":288.5,
                  "y":136
+                }, 
+                {
+                 "height":0,
+                 "id":6,
+                 "name":"Enemy",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":341.333333333333,
+                 "y":245.666666666667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -139,7 +152,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":6,
+ "nextobjectid":7,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

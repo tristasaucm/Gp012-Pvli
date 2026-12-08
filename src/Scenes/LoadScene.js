@@ -120,6 +120,7 @@ export default class load extends Phaser.Scene {
 
         // Objetos
         this.load.image('objeto','assets/objects/fly_neuron.png');
+        this.load.image('candado','assets/hud/Candado.png');
 
         // JSON
         this.load.json('modsconfig', 'data/mods.json');

@@ -52,8 +52,9 @@ create(){
     this.createEnemies(5);
 
     this.emotionsQueue = gameManager.createEmotionsQueue(this);
-    this.emotionsQueue[0].play('alegria_idle');
-    this.emotionsQueue[1].play('tristeza_idle');
+    this.emotionsQueue.forEach(emotion => {
+        emotion.playIdle();
+    });
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
@@ -63,10 +64,6 @@ create(){
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
-
-    // Posicionamos las emociones
-    this.emotionsQueue[0].setPosition(250, 350);
-    this.emotionsQueue[1].setPosition(100, 350);
 
     // Posicionamos los enemigos
     this.enemiesQueue[0].setPosition(600, 300);

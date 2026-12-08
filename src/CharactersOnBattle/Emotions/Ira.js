@@ -68,4 +68,7 @@ export default class Ira extends Character
 	{
 		enemy.takeDamage(this.BasicAttack());
 	}
+    playIdle(){
+        this.play('ira_idle');
+    }
 }

@@ -12,7 +12,6 @@ export default class Menu extends Phaser.Scene {
 	* Creación de los elementos de la escena principal de juego
 	*/
 	create() {
-        gameManager.initEmotions(this);
         gameManager.reset(); // Para que no se guarden las cosas entre partidas
 		//Imagen de fondo
 		this.add.image(0, 0, 'fondomenu').setOrigin(0, 0);

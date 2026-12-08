@@ -1,5 +1,7 @@
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
+import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
+import Ira from '../CharactersOnBattle/Emotions/Ira.js';
 /**
  * Clase que se encarga de manejar datos del juego
  */
@@ -7,29 +9,102 @@ class GameManager
 {
     constructor()
     {
+        this.nextCharacterIndex = 0;
         this.Craiziness = 0;
         this.emotionsQueue = [];
+        this.emotionUnlocked = [true, false, false, false];
+        this.emotionAvailable = [false, false, false, false];
 
-        this.emotionUnlocked = [true, true, false, false];
         this.enemiesQueue = [];
         // Creamos el array de las salas visitadas
         this.salasvisitadas = [];
         // Numero de salas hasta el proximo cmbate
         this.salasParaCombate = Phaser.Math.Between(3, 5);
     }
-    initEmotions(scene){
-        this.emotionsQueue = [];
-        let characterIndex = 0;
-        // Creamos las emociones
-        this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, characterIndex))
-        characterIndex++;
-        this.emotionsQueue.push(new Tristeza(scene, 'alegria', 400, 30, 100, characterIndex))
-        characterIndex++;
+    getUnlockedEmotions(){
+        let unlockedEmotions = [];
+        
+        if (this.emotionUnlocked[0] && !this.emotionAvailable[0]) unlockedEmotions.push("Alegria");
+            
+        if (this.emotionUnlocked[1] && !this.emotionAvailable[1]) unlockedEmotions.push("Tristeza");
+            
+        if (this.emotionUnlocked[2] && !this.emotionAvailable[2]) unlockedEmotions.push("Miedo");
+            
+        if (this.emotionUnlocked[3] && !this.emotionAvailable[3]) unlockedEmotions.push("Ira");
+        
+        return unlockedEmotions;
+    }
+    getEmotionsAvailable(){
+        return this.emotionAvailable;
+    }
+    selectFirstEmotion(emotion, scene){
+        this.emotionAvailable = [false, false, false, false];
+
+        // Creamos la emocion elegida
+        if (emotion === "Alegria"){
+            this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.nextCharacterIndex++;
+            this.emotionAvailable[0] = true;
+        }
+        else if (emotion === "Tristeza"){
+            this.emotionsQueue.push(new Tristeza(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.nextCharacterIndex++;
+            this.emotionAvailable[1] = true;
+        }
+        else if (emotion === "Miedo"){
+            this.emotionsQueue.push(new Miedo(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.nextCharacterIndex++;
+            this.emotionAvailable[2] = true;
+        }
+        else{
+            this.emotionsQueue.push(new Ira(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.nextCharacterIndex++;
+            this.emotionAvailable[3] = true;
+        }
+    }
+    saveEmotion(scene, index){
+        if (index === 0){
+            if (!this.emotionAvailable[index])
+            {
+                this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+                this.nextCharacterIndex++;
+            }
+            this.emotionUnlocked[index] = true;
+            this.emotionAvailable[index] = true;
+        }
+        else if (index === 1){
+            if (!this.emotionAvailable[index])
+            {
+                this.emotionsQueue.push(new Tristeza(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+                this.nextCharacterIndex++;
+            }
+            this.emotionUnlocked[index] = true;
+            this.emotionAvailable[index] = true;
+        }
+        else if (index === 2){
+            if (!this.emotionAvailable[index])
+            {
+                this.emotionsQueue.push(new Miedo(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+                this.nextCharacterIndex++;
+            }
+            this.emotionUnlocked[index] = true;
+            this.emotionAvailable[index] = true;
+        }
+        else{
+            if (!this.emotionAvailable[index])
+            {
+                this.emotionsQueue.push(new Ira(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+                this.nextCharacterIndex++;
+            }
+            this.emotionUnlocked[index] = true;
+            this.emotionAvailable[index] = true;
+        }
     }
     reset(){
         this.Craiziness = 0;
-        this.emotionAlive = [true, true, true, true];
-        this.emotionLifePercentage = [1, 1, 1, 1];
+        this.emotionsQueue = [];
+        this.nextCharacterIndex = 0;
+        this.emotionAvailable = [false, false, false, false];
         this.enemiesQueue = [];
         //Creamos el array de las salas visitadas
         this.salasvisitadas = [];
@@ -48,31 +123,41 @@ class GameManager
     createEmotionsQueue(scene)
     {
         let returnQueue = [];
-
-        this.emotionsQueue.forEach(emotion =>
+        for (let i = 0; i < this.emotionsQueue.length; i++)
         {
-            let newEmotion = new emotion.constructor(
-                scene,
-                emotion.texture.key,
-                emotion.baseHealth,
-                emotion.baseAttack,
-                emotion.baseSpeed,
-                emotion.startQueueIndex,
-                emotion.codedType
-            );
+            if (this.emotionUnlocked[i])
+            {
+                let newEmotion = new this.emotionsQueue[i].constructor(
+                    scene,
+                    this.emotionsQueue[i].texture.key,
+                    this.emotionsQueue[i].baseHealth,
+                    this.emotionsQueue[i].baseAttack,
+                    this.emotionsQueue[i].baseSpeed,
+                    this.emotionsQueue[i].startQueueIndex,
+                    this.emotionsQueue[i].codedType
+                );
 
-            newEmotion.Health = emotion.Health;
-            newEmotion.Attack = emotion.Attack;
-            newEmotion.Speed = emotion.Speed;
-            newEmotion.actionValue = emotion.actionValue;
+                newEmotion.Health = this.emotionsQueue[i].Health;
+                newEmotion.Attack = this.emotionsQueue[i].Attack;
+                newEmotion.Speed = this.emotionsQueue[i].Speed;
+                newEmotion.actionValue = this.emotionsQueue[i].actionValue;
 
-            returnQueue.push(newEmotion);
-        });
-
-    return returnQueue;
+                returnQueue.push(newEmotion);
+            }
+            
+        }
+        return returnQueue;
     }
     EmotionsQueue(){
-        return this.emotionsQueue;
+        let returnQueue = [];
+        for (let i = 0; i < this.emotionsQueue.length; i++)
+        {
+            if (this.emotionUnlocked[i])
+            {
+                returnQueue.push(this.emotionsQueue[i]);
+            }
+        }
+        return returnQueue;
     }
     // Devuelve la lista de enemigos del siguiente combate
     EnemiesQueue()

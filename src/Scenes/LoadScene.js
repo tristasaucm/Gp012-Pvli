@@ -35,8 +35,10 @@ export default class load extends Phaser.Scene {
        
         //---Personajes---
 
-        this.load.image('personaje','assets/Characters/Alegria/Alegria.png');
         this.load.image('alegria','assets/Characters/Alegria/Alegria.png');
+        this.load.image('tristeza','assets/Characters/Tristeza/Tristeza.png');
+        this.load.image('miedo','assets/Characters/Alegria/Alegria.png');
+        this.load.image('ira','assets/Characters/Alegria/Alegria.png');
         this.load.image('ansiedad','assets/Enemies/Ansiedad/Idle/slime-idle-0.png')
         this.load.image('trauma','assets/Enemies/Trauma/Idle/oculothorax-idle-00.png')
         //---HUD del combate---
@@ -228,6 +230,34 @@ export default class load extends Phaser.Scene {
         this.anims.create({
         	key: 'tristeza_walk',
         	frames: this.anims.generateFrameNumbers('tristezaWalk', { start: 0, end: 6 }),
+        	frameRate: 10,
+        	repeat: -1,
+    	});
+
+        /* == MIEDO == */
+        this.anims.create({
+        	key: 'miedo_idle',
+        	frames: this.anims.generateFrameNumbers('alegriaIdle', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'miedo_walk',
+        	frames: this.anims.generateFrameNumbers('alegriaWalk', { start: 0, end: 5 }),
+        	frameRate: 10,
+        	repeat: -1,
+    	});
+
+        /* == IRA == */
+        this.anims.create({
+        	key: 'ira_idle',
+        	frames: this.anims.generateFrameNumbers('alegriaIdle', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'ira_walk',
+        	frames: this.anims.generateFrameNumbers('alegriaWalk', { start: 0, end: 5 }),
         	frameRate: 10,
         	repeat: -1,
     	});

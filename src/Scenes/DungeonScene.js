@@ -65,14 +65,12 @@ export default class Selection extends Phaser.Scene {
         //TODO:mirar como hacer que pases por detras de cosas
         // #endregion --- Tilemap---
 
-        //Puntero del raton activo
-        this.pointer = this.input.activePointer;
         //Miramos donde esta el player Spawn
         const PlayerSpawn = map.findObject('Objetos', (obj) => obj.name === 'Player');
         let posX = PlayerSpawn.x*globalScale;
         let posY = PlayerSpawn.y*globalScale;
         //Creamos el player
-        this.player = new Player(this, posX,posY,200,'personaje',0,this.pointer,'punto');
+        this.player = new Player(this, posX,posY,200,0,'punto');
       
         //Camara de la escena
         var camera = this.cameras.main;

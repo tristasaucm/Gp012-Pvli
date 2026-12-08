@@ -128,7 +128,6 @@ class GameManager
                 auxEmotionsQueue.push(emocion);
             }
         });
-
         // Guardamos tambien las emociones muertas
         this.emotionsQueue = auxEmotionsQueue;
     }

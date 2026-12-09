@@ -64,8 +64,10 @@ export default class load extends Phaser.Scene {
         this.load.image('fondoBotonCombate','assets/hud/FondoBotonCombate.png');
         this.load.image('punto','assets/objects/punto.png');
         this.load.image('marcoAlegria', 'assets/TurnsUI/Alegria.png');
+        this.load.image('marcoTristeza', 'assets/TurnsUI/Tristeza.png');
         this.load.image('marcoTrauma', 'assets/TurnsUI/Trauma.png');
         this.load.image('marcoAnsiedad', 'assets/TurnsUI/Ansiedad.png');
+        this.load.image('marcoPesadilla', 'assets/TurnsUI/Pesadilla.png');
 
         //Carga del tilemap
         this.load.image('Tiles','assets/Tilemap/TilemapSalas.png');

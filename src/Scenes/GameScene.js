@@ -51,8 +51,7 @@ create(){
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
 
     this.createEnemies(5);
-
-    this.emotionsQueue = gameManager.createEmotionsQueue(this);
+    this.createEmotions(2);
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
@@ -126,5 +125,19 @@ createEnemies(amount)
     {
         enemy.setVisible(false);
     });
+}
+createEmotions(amount)
+{
+    let emotionsQueueAux = gameManager.createEmotionsQueue(this);
+    let i;
+
+    for (i = 0; i < amount; i++)
+    {
+        this.emotionsQueue.push(emotionsQueueAux[i]);
+    }
+    for (i; i < emotionsQueueAux.length; i++)
+    {
+        this.storedEmotionQueue.push(emotionsQueueAux[i]);
+    }
 }
 }

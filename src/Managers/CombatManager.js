@@ -42,6 +42,7 @@ class CombatManager{
 			console.log ("[TURNO JUGADOR]");
 			this.changeAndShowButtonSkills();
 		}
+		hud.updateTurnsUI(this.charactersQueue);
 	}
 	
 	changeAndShowButtonSkills()
@@ -97,6 +98,7 @@ class CombatManager{
 							else this.updateEmotion(character);
 
 							character.destroy();
+							hud.updateTurnsUI();
 						});
 					}
 					return false; // Lo elimina del array
@@ -172,7 +174,6 @@ class CombatManager{
 
 			if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
 		}
-
 		Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
 	}
 	chooseTarget(callback, type)
@@ -188,6 +189,7 @@ class CombatManager{
 					e.disableInteractive();
 					e.removeAllListeners("pointerdown");
 				});
+				hud.disableSkillButtons();
 				callback(target);
 			});
 		});

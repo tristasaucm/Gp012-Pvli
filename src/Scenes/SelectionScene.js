@@ -97,6 +97,7 @@ export default class Selection extends Phaser.Scene {
         Combate.on("pointerdown", () => {
             gameManager.selectFirstEmotion(emocionesDesbloqueadas[0], this);
             gameManager.saveEmotion("Tristeza", this);
+            gameManager.saveEmotion("Miedo", this);
             this.scene.start("game", {currentSala:"Sala2", posmazX:360, posmazY:780});
         });
     }

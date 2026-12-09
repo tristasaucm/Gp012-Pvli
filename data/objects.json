@@ -1,75 +1,66 @@
 {
-    "jar": {
+    "jar":
+    {
         "name": "objeto",
         "def": "Almacena y libera emociones concentradas en momentos críticos"
     },
-
-    "instant": [
+    "instant":
+    [
         {
-            "name": "objeto",
-            "def": "Recupera 40 puntos de vida de forma inmediata"
+            "methodName": "healPercentage",
+            "name": "Dopamina",
+            "def": "Se aplica a una emoción. Restaura un 20% de su vida máxima.",
+            "flat": false,
+            "amount": 20
         },
         {
-            "name": "objeto",
-            "def": "Otorga un turno extra inmediato y sube el ataque en este golpe"
+            "methodName": "removeAllNegativeState",
+            "name": "Oxitocina",
+            "def": "Se aplica a una emoción. Elimina cualquier condición negativa que se le haya aplicado.",
+            "flat": true,
+            "amount": 0
         },
         {
-            "name": "objeto",
-            "def": "Elimina todos los estados alterados negativos al instante"
+            "methodName": "boostNextDamage",
+            "name": "Adrenalina",
+            "def": "Se aplica a una emoción. Si en su próxima acción realiza daño directo, este se ve incrementado un 20%.",
+            "flat": false,
+            "amount": 20
         },
         {
-            "name": "objeto",
-            "def": "Restaura el 50% de tu energía mental al momento"
+            "methodName": "blockNextDamage",
+            "name": "GABA",
+            "def": "Se aplica a una emoción. Bloquea la próxima fuente de daño directo que reciba (incluido trampas fuera de combate).",
+            "flat": true,
+            "amount": 1
         },
         {
-            "name": "objeto",
-            "def": "Inflige daño directo al enemigo basado en tu estrés acumulado"
-        }
-    ],
-
-    "temporal": [
-        {
-            "name": "objeto",
-            "def": "Aumenta el ataque y la velocidad un 30% durante 3 turnos"
+            "methodName": "doubleNextAccuracy",
+            "name": "Noradrenalina",
+            "def": "Se aplica a una emoción. Duplica sus posibilidades de acertar la próxima acción que realice.",
+            "flat": false,
+            "amount": 100
         },
         {
-            "name": "objeto",
-            "def": "Reduce todo el daño recibido a la mitad durante 2 turnos"
+            "methodName": "increaseNextAoe",
+            "name": "Cortisol",
+            "def": "El próximo ataque de daño directo realizado por una emoción, ve su área de efecto incrementada en 1.",
+            "flat": true,
+            "amount": 1
         },
         {
-            "name": "objeto",
-            "def": "Aumenta la probabilidad de crítico un 50% durante 3 turnos"
+            "methodName": "reduceEnemyPriority",
+            "name": "Melatonina",
+            "def": "Se aplica a un TIPO de enemigo, y dura hasta el final del combate. Reduce en 1 su prioridad. (Solo se puede usar 1 por combate)",
+            "flat": true,
+            "amount": 1
         },
         {
-            "name": "objeto",
-            "def": "Ralentiza a todos los enemigos en combate durante 2 turnos"
-        },
-        {
-            "name": "objeto",
-            "def": "Duplica el daño mágico pero reduce tu defensa durante 3 turnos"
-        }
-    ],
-
-    "permanent": [
-        {
-            "name": "objeto",
-            "def": "Aumenta permanentemente tu velocidad base en 15 puntos"
-        },
-        {
-            "name": "objeto",
-            "def": "Aumenta permanentemente tu defensa máxima en 25 puntos"
-        },
-        {
-            "name": "objeto",
-            "def": "Aumenta permanentemente tu vida máxima en 50 puntos"
-        },
-        {
-            "name": "objeto",
-            "def": "Aumenta permanentemente tu ataque base en 12 puntos"
-        },
-        {
-            "name": "objeto",
-            "def": "Aumenta permanentemente tu suerte y probabilidad de crítico un 10%"
+            "methodName": "reduceMadness",
+            "name": "Cordura",
+            "def": "Baja un 5% la barra de locura.",
+            "flat": false,
+            "amount": 5
         }
     ]
 }

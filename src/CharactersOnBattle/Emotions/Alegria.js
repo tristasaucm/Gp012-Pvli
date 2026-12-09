@@ -31,6 +31,12 @@ export default class Alegria extends Character
         ]
 
         this.healing = baseHealth * 0.20;
+
+        this.alternateHealBuff = false;
+        this.allyHealingBuff = 1;
+        this.selfHealingBuff = 1;
+
+        this.doubleHealBuff = false;
     }
     // Inflige daño a un enemigo. (Baja la barra de “locura”)
     BasicAttack(scene)
@@ -46,12 +52,15 @@ export default class Alegria extends Character
     // Cura a un aliado y elimina los estados negativos que tenga. (Sube la barra de “locura”)
     Skill(scene)
     {
-        combatManager.chooseTarget(ally => 
+        if (!this.doubleHealBuff) combatManager.chooseTarget(ally => 
             {
-                ally.gainHealthFlat(this.healing);
-                ally.removeAllNegativeState();
-                combatManager.nextCharactersTurn();
-                hud.loseCraizinessPercentage(20);
+                this.healAlly(ally);
+            },
+            scene.emotionsQueue);
+
+        else scene.emotionssQueue.forEach(ally =>
+            {
+                this.healAlly(ally);
             },
             scene.emotionsQueue);
     }
@@ -84,4 +93,28 @@ export default class Alegria extends Character
 	{
 		enemy.takeDamage(this.BasicAttack());
 	}
+    healAlterningBuffOn()
+    {
+        this.alternateHealBuff = true;
+        this.alternateHeal = 0;
+        this.allyHealingBuff = 1.15;
+        this.selfHealingBuff = 1.1;
+    }
+    doubleHealBuffOn()
+    {
+        this.doubleHealBuff = true;
+    }
+
+    healAlly(ally)
+    {
+        if (ally !== this && this.alternateHeal === 0) ally.gainHealthFlat(this.healing * this.allyHealingBuff);
+        else if (this.alternateHeal === 1) ally.gainHealthFlat(this.healing * this.selfHealingBuff);
+        else ally.gainHealthFlat(this.healing);
+
+        if (this.alternateHealBuff) this.alternateHeal = -(this.alternateHeal - 1);
+
+        ally.removeAllNegativeState();
+        combatManager.nextCharactersTurn();
+        hud.loseCraizinessPercentage(20);
+    }
 }

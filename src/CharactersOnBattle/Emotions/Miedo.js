@@ -24,19 +24,41 @@ export default class Miedo extends Character
             { nombre: "Definitiva"}
         ]
         this.cargaValentia = 0;
+        this.cargaValentiaProbMult = 0.25;
+
+        this.valentiaDmgBuff = false;
+        this.valentiaDmgMult = 1.1;
+
+        this.valentiaMissBuff = false;
+        this.attackBuff = 1;
+
+        this.ultBuff = false;
     }
     BasicAttack(scene)
     {
-        const probGolpe = 0.5 + this.cargaValentia * 0.25;
+        let cargasValentiaIni = this.cargaValentia;
+        
+        const probGolpe = 0.5 + this.cargaValentia * this.cargaValentiaProbMult;
         if (this.cargaValentia > 0) this.cargaValentia--;
         
         const random = Math.random();
         if (random < probGolpe)
         {
-            scene.enemiesQueue.forEach(enemy => {
-                enemy.takeDamage(this.Attack);
+            if (this.valentiaDmgBuff && random > 0.5)
+            {
+                scene.enemiesQueue.forEach(enemy => {
+                enemy.takeDamage(this.Attack * this.valentiaDmgMult * this.attackBuff);
             })
+            }
+            else
+            {
+                scene.enemiesQueue.forEach(enemy => {
+                enemy.takeDamage(this.Attack * this.attackBuff);
+            })
+            }
         }
+        else if (this.valentiaMissBuff && cargasValentiaIni === 1) this.attackBuff = 1.5;
+        else this.attackBuff = 1;
     }
     Skill(scene)
     {
@@ -51,11 +73,18 @@ export default class Miedo extends Character
                 enemy.addNegativeState();
             })
         }
+        else if (this.ultBuff && this.ultBuffTurn === 0)
+        {
+            this.cargaValentia += 3;
+            this.BasicAttack(scene);
+            this.cargaValentia++;
+
+            this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
+        }
         else
         {
-            this.cargaValentia = 2; 
+            this.cargaValentia = 3;
             this.BasicAttack(scene);
-            this.cargaValentia = 2; 
         }
     }
     preUpdate(time, delta)
@@ -77,4 +106,24 @@ export default class Miedo extends Character
 	{
 		enemy.takeDamage(this.BasicAttack());
 	}
+
+
+    modifyCargaValentiaProbMult()
+    {
+        this.cargaValentiaProbMult += 0.08;
+    }
+    valentiaDmgBuffOn()
+    {
+        this.valentiaDmgBuff = true;
+    }
+    valentiaMissBuffOn()
+    {
+        this.valentiaMissBuff = true;
+    }
+    ultBuffOn()
+    {
+        this.ultBuff = true;
+        this.ultBuffTurn = 0;
+    }
+
 }

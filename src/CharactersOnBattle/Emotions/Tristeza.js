@@ -1,3 +1,5 @@
+import State from '../../State.js'
+
 import Character from '../Character.js';
 /**
  * Clase que representa un personaje Tristeza
@@ -23,12 +25,14 @@ export default class Tristeza extends Character
             { nombre: "Habilidad"},
             { nombre: "Definitiva"}
         ]
+
+        this.depressionEffectBuff = this.depressionMaxTurnsBuff = this.depressionCurrentTurnsBuff = 0;
     }
     BasicAttack(scene)
     {
         scene.chooseTarget(enemy => 
             {
-                if (enemy.findNegativeState('Depresion'))
+                if (enemy.findNegativeState('Depression'))
                 {
                     scene.enemiesQueue.forEach(enemy1 => {
                         enemy1.takeDamage(this.Attack);
@@ -45,21 +49,43 @@ export default class Tristeza extends Character
     {
         scene.chooseTarget(enemy => 
             {
-                this.depresion = new State('Depresion', 'Attack', 20, 3);
-                enemy.addNegativeState(this.depresion);
+                let enemyDepression = enemy.findNegativeState('Depression');
+                if (enemyDepression) enemyDepression.modifyDuration(2);
+                else
+                {
+                    const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                                                    2 + this.depressionCurrentTurnsBuff, false);
+
+                    enemy.addNegativeState(depression);
+                }
             },   
             scene.enemiesQueue);
     }
     Ultimate(scene)
     {
         scene.enemiesQueue.forEach(enemy => {
-            if (enemy.findNegativeState('Depresion'))
+            let enemyDepression = enemy.findNegativeState('Depression');
+            if (enemyDepression)
             {
+                enemyDepression.modifyDuration(2);
                 enemy.takeDamage(this.Attack * 2);
+
+                if (this.ultBuff)
+                {
+                    if (this.ultBuffTurn === 0)
+                    {
+                        scene.enemiesQueue.forEach(enemy1 => {
+                        enemy1.takeDamage(this.Attack);
+                        })
+                    }
+                    else this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
+                }
             }
             else
             {
-                enemy.addNegativeState(this.depresion);
+                const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                                                2, false);
+                enemy.addNegativeState(this.depression);
             }
         })
     }
@@ -82,4 +108,22 @@ export default class Tristeza extends Character
 	{
 		enemy.takeDamage(this.BasicAttack());
 	}
+
+    modifyDepressionEffectBuff()
+    {
+        this.depressionBuff += 0.05;
+    }
+    modifyDepressionMaxTurnsBuff()
+    {
+        this.depressionMaxTurnsBuff++;
+    }
+    modifyDepressionCurrentTurnsBuff()
+    {
+        this.depressionCurrentTurnsBuff++;
+    }
+    ultBuffOn()
+    {
+        this.ultBuff = true;
+        this.ultBuffTurn = 0;
+    }
 }

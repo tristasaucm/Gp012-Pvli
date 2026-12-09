@@ -117,26 +117,7 @@ export default class Selection extends Phaser.Scene {
         
         this.physics.add.existing(FisicasSalida, true);
 
-        // Le ponemos el trigger de avanzar a la siguiente sala
-        this.physics.add.overlap(this.player, FisicasSalida, () =>
-        {
-            this.player.pointx = this.player.body.center.x;
-            this.player.pointy = this.player.body.center.y;
-            this.player.cursor.x = this.pointx;
-            this.player.cursor.y = this.pointy;
-            this.player.cursor.setVisible(true);
-
-            if (this.changingRoom) return;
         
-            this.changingRoom = true;
-
-            this.cameras.main.once('camerafadeoutcomplete', () =>
-            {
-                this.scene.start("Dungeon", {battle:false});
-            });
-        
-            this.cameras.main.fadeOut(500, 0, 0, 0);
-        });
         // Cuando ha salido una eleccion, toca un combate o toca salvar una emocion
         if (this.election || this.battle || this.salvarEmocion)
         {
@@ -181,6 +162,26 @@ export default class Selection extends Phaser.Scene {
 
             this.CandadoSalida.on("pointerout", () => { this.textoCandado.setVisible(false); });
         }
+        // Le ponemos el trigger de avanzar a la siguiente sala
+        this.physics.add.overlap(this.player, FisicasSalida, () =>
+        {
+            this.player.pointx = this.player.body.center.x;
+            this.player.pointy = this.player.body.center.y;
+            this.player.cursor.x = this.pointx;
+            this.player.cursor.y = this.pointy;
+            this.player.cursor.setVisible(true);
+
+            if (this.changingRoom) return;
+        
+            this.changingRoom = true;
+
+            this.cameras.main.once('camerafadeoutcomplete', () =>
+            {
+                this.scene.start("Dungeon", {battle:false});
+            });
+        
+            this.cameras.main.fadeOut(500, 0, 0, 0);
+        });
         
         // Creamos la entrada y la bloqueamos
         const Entrada = map.findObject('Objetos',(obj) => obj.name === 'Atras');

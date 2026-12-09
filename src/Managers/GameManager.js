@@ -9,13 +9,15 @@ class GameManager
 {
     constructor()
     {
+        // Numero de combates realizados
+        this.emocionSalvada = false;
+        this.combatesRealizados = 0; 
         this.nextCharacterIndex = 0;
         this.Craiziness = 0;
         this.emotionsQueue = [];
         this.emotionsAliveQueue = [];
         this.emotionUnlocked = [true, false, false, false];
         this.emotionAvailable = [false, false, false, false];
-
         this.enemiesQueue = [];
         // Creamos el array de las salas visitadas
         this.salasvisitadas = [];
@@ -37,6 +39,19 @@ class GameManager
     }
     getEmotionsAvailable(){
         return this.emotionAvailable;
+    }
+    getUnsavedEmotions(){
+        let lockedEmotions = [];
+        
+        if (!this.emotionAvailable[0]) lockedEmotions.push('alegria');
+            
+        if (!this.emotionAvailable[1]) lockedEmotions.push('tristeza');
+            
+        if (!this.emotionAvailable[2]) lockedEmotions.push('miedo');
+            
+        if (!this.emotionAvailable[3]) lockedEmotions.push('ira');
+        
+        return lockedEmotions;
     }
     selectFirstEmotion(emotion, scene){
         this.emotionAvailable = [false, false, false, false];
@@ -69,36 +84,42 @@ class GameManager
     }
     saveEmotion(emotion, scene){
         // Creamos la emocion elegida
-        if (emotion === "Alegria" && !this.emotionAvailable[0]){
+        if (emotion === 'alegria' && !this.emotionAvailable[0]){
             this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
             this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[0] = true;
             this.emotionUnlocked[0] = true;
+            this.emocionSalvada = true;
         }
-        else if (emotion === "Tristeza" && !this.emotionAvailable[1]){
+        else if (emotion === 'tristeza' && !this.emotionAvailable[1]){
             this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 100, this.nextCharacterIndex));
             this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[1] = true;
             this.emotionUnlocked[1] = true;
+            this.emocionSalvada = true;
         }
-        else if (emotion === "Miedo" && !this.emotionAvailable[2]){
+        else if (emotion === 'miedo' && !this.emotionAvailable[2]){
             this.emotionsQueue.push(new Miedo(scene, 'miedo', 400, 30, 100, this.nextCharacterIndex));
             this.emotionsAliveQueue.push(new Miedo(scene, 'miedo', 400, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[2] = true;
             this.emotionUnlocked[2] = true;
+            this.emocionSalvada = true;
         }
-        else if (!this.emotionAvailable[3]) {
+        else if (emotion === 'ira' && !this.emotionAvailable[3]) {
             this.emotionsQueue.push(new Ira(scene, 'ira', 400, 30, 100, this.nextCharacterIndex));
             this.emotionsAliveQueue.push(new Ira(scene, 'ira', 400, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[3] = true;
             this.emotionUnlocked[3] = true;
+            this.emocionSalvada = true;
         }
     }
     reset(){
+        this.emocionSalvada = false;
+        this.combatesRealizados = 0;
         this.Craiziness = 0;
         this.emotionsQueue = [];
         this.emotionsAliveQueue = [];
@@ -194,6 +215,16 @@ class GameManager
         // Numero de salas hasta el proximo cmbate
         this.salasParaCombate = Phaser.Math.Between(3, 5);
         this.salasvisitadas.length = 0;
+    }
+    aumentaCombatesRealizados(){
+        this.combatesRealizados += 1;
+        this.emocionSalvada = false;
+    }
+    tocaSalvarEmocion(){
+        let combatesSuficientes = (this.combatesRealizados == 3 || this.combatesRealizados == 5 || this.combatesRealizados == 7);
+        let emocionYaSalvada = this.emocionSalvada;
+
+        return (combatesSuficientes && !emocionYaSalvada);
     }
 }
     export const gameManager = new GameManager();

@@ -83,6 +83,7 @@ export default class load extends Phaser.Scene {
         this.load.tilemapTiledJSON('SalaBifurcacion4','assets/Tilemap/SalaBif4.json');
         this.load.tilemapTiledJSON('SalaBifurcacion5','assets/Tilemap/SalaBif5.json');
         this.load.tilemapTiledJSON('SalaBifurcacion6','assets/Tilemap/SalaBif6.json');
+        this.load.tilemapTiledJSON('SalaEmocion','assets/Tilemap/SalaEmocion.json');
 
         //----Carga de spriteshets----
 
@@ -129,6 +130,7 @@ export default class load extends Phaser.Scene {
         // Objetos
         this.load.image('objeto','assets/objects/fly_neuron.png');
         this.load.image('candado','assets/hud/Candado.png');
+        this.load.image('jaula','assets/hud/Jaula.png');
 
         // JSON
         this.load.json('modsconfig', 'data/mods.json');

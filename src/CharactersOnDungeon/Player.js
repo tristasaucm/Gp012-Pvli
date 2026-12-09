@@ -178,7 +178,54 @@ export default class Player extends Phaser.GameObjects.Container {
             sprite.setFlipX(this.xDir < 0);
         });
     }
+    actualizarEmociones()
+    {
+        // Eliminamos los sprites anteriores del Container
+        this.emociones.forEach(emocion => {
+            emocion.destroy();
+        });
 
+        this.emociones = [];
+        this.idleAnims = [];
+        this.walkAnims = [];
+
+        this.emocionesDisponibles = gameManager.getEmotionsAvailable();
+
+        let pos = 0;
+
+        if (this.emocionesDisponibles[0]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'alegria').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('alegria_idle');
+            this.walkAnims.push('alegria_walk');
+        }
+        if (this.emocionesDisponibles[1]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'tristeza').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('tristeza_idle');
+            this.walkAnims.push('tristeza_walk');
+        }
+        if (this.emocionesDisponibles[2]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'miedo').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('miedo_idle');
+            this.walkAnims.push('miedo_walk');
+        }
+        if (this.emocionesDisponibles[3]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'ira').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('ira_idle');
+            this.walkAnims.push('ira_walk');
+        }
+
+        this.add(this.emociones);
+
+        this.emociones.forEach((emocion, index) => {
+            emocion.play(this.idleAnims[index]);
+        });
+
+        this.body.setSize(25 * this.emociones.length, 20);
+    }
     addItem(item)
     {
         this.inventory.push(item);

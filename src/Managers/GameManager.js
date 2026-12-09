@@ -1,17 +1,14 @@
+import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
+import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
+import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
+import Ira from '../CharactersOnBattle/Emotions/Ira.js';
 /**
  * Clase que se encarga de manejar datos del juego
  */
-export default class GameManager
+class GameManager
 {
-    static Instance = null;
-
-    constructor(game)
+    constructor()
     {
-        if (GameManager.Instance) return GameManager.Instance;
-
-        this.game = game;
-
-        GameManager.Instance = this;
         // Numero de combates realizados
         this.emocionSalvada = false;
         this.combatesRealizados = 0; 
@@ -61,8 +58,8 @@ export default class GameManager
 
         // Creamos la emocion elegida
         if (emotion === "Alegria"){
-            this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Alegria(scene, 'alegria', 1, 30, 100, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 1, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[0] = true;
         }
@@ -124,14 +121,36 @@ export default class GameManager
         this.emocionSalvada = false;
         this.combatesRealizados = 0;
         this.Craiziness = 0;
->>>>>>> dd3609d155b2bf76f90cd07b3863e7ba9c5ad96a
         this.emotionsQueue = [];
+        this.emotionsAliveQueue = [];
+        this.nextCharacterIndex = 0;
+        this.emotionAvailable = [false, false, false, false];
         this.enemiesQueue = [];
+        //Creamos el array de las salas visitadas
+        this.salasvisitadas = [];
     }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
     SetEmotionsQueue(emotions)
     {
-        this.emotionsQueue = emotions;
+        this.emotionsAliveQueue = emotions;
+        let emotionFound = [!this.emotionAvailable[0], !this.emotionAvailable[1], !this.emotionAvailable[2], !this.emotionAvailable[3]];
+        let auxEmotionsQueue = [];
+        
+        // Comprobamos y guardamos que emociones estan en el array nuevo
+        emotions.forEach(emocion => {
+            auxEmotionsQueue.push(emocion);
+            emotionFound[emocion.codedType] = true;
+        });
+
+        // Ponemos la vida de las emociones antiguas que no estan en el nuevo array a 0 
+        this.emotionsQueue.forEach(emocion => {
+            if (!emotionFound[emocion.codedType]) {
+                emocion.Health = 0;
+                auxEmotionsQueue.push(emocion);
+            }
+        });
+        // Guardamos tambien las emociones muertas
+        this.emotionsQueue = auxEmotionsQueue;
     }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
     SetEnemiesQueue(enemies)
@@ -139,8 +158,30 @@ export default class GameManager
         this.enemiesQueue = enemies;
     }
     // Devuelve la lista de emociones 
-    EmotionsQueue()
+    createEmotionsQueue(scene)
     {
+        let returnQueue = [];
+        for (let i = 0; i < this.emotionsAliveQueue.length; i++)
+        {
+            let newEmotion = new this.emotionsAliveQueue[i].constructor(
+                scene,
+                this.emotionsAliveQueue[i].texture.key,
+                this.emotionsAliveQueue[i].baseHealth,
+                this.emotionsAliveQueue[i].baseAttack,
+                this.emotionsAliveQueue[i].baseSpeed,
+                this.emotionsAliveQueue[i].startQueueIndex,
+                this.emotionsAliveQueue[i].codedType
+            );
+            newEmotion.Health = this.emotionsAliveQueue[i].Health;
+            newEmotion.Attack = this.emotionsAliveQueue[i].Attack;
+            newEmotion.Speed = this.emotionsAliveQueue[i].Speed;
+            newEmotion.actionValue = this.emotionsAliveQueue[i].actionValue;
+  
+            returnQueue.push(newEmotion)
+        }
+        return returnQueue;
+    }
+    EmotionsQueue(){
         return this.emotionsQueue;
     }
     // Devuelve la lista de enemigos del siguiente combate

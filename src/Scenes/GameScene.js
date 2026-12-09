@@ -134,10 +134,15 @@ createEmotions(amount)
     for (i = 0; i < amount; i++)
     {
         this.emotionsQueue.push(emotionsQueueAux[i]);
+        this.emotionsQueue[i].setPosition(100 + 150 * i, 350);
     }
     for (i; i < emotionsQueueAux.length; i++)
     {
         this.storedEmotionQueue.push(emotionsQueueAux[i]);
     }
+    this.storedEmotionQueue.forEach(emotion => 
+    {
+        emotion.setVisible(false);
+    });
 }
 }

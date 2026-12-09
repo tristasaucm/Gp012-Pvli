@@ -63,7 +63,7 @@ class PanelManager{
             botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
         });
         botonReturnDungeon.on("pointerdown",()=>{
-            this.scene.scene.start("Dungeon",{battle:true});
+            this.scene.scene.start("Dungeon",{battle:true, salaAntesCombate:this.scene.sala, posXAntesCombate:this.scene.posmazX, posYAntesCombate:this.scene.posmazY});
         });
     }
     addLosePanel()
@@ -180,6 +180,51 @@ class PanelManager{
             panel.destroy();
             texto.destroy();
         });
+    }
+    setPauseButton()
+    {
+        /* == BOTÓN MENU == */
+        this.scene.pointer = this.scene.input.activePointer;
+    
+        const botonPausa = this.scene.add.text(760, 25, "[]", {
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 5, y: 5 }
+        });
+
+        botonPausa.setOrigin(0.5);
+        botonPausa.setInteractive({ useHandCursor: true });
+
+        // Al pasar el ratón por encima
+        botonPausa.on("pointerover", () => {
+            botonPausa.setStyle({ backgroundColor: "#4488dd" });
+            this.scene.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+
+        // Al retirar el ratón
+        botonPausa.on("pointerout", () => {
+            botonPausa.setStyle({ backgroundColor: "#2266aa" });
+            this.scene.tweens.add
+            ({
+                targets: botonPausa,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+
+        // Al pulsar el botón
+        botonPausa.on("pointerdown", () => {
+            panelManager.addPausePanel(true);
+        });
+        
     }
 }
 export const panelManager = new PanelManager();

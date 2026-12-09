@@ -34,6 +34,7 @@ export default class Character extends Phaser.GameObjects.Sprite
         super(scene, 0, 0, imgKey);
         this.scene.add.existing(this);
         this.setDisplaySize(100,100);
+        this.setScale(4);
 
         /* === STATS BASE === */
         this.baseHealth = baseHealth;
@@ -58,10 +59,10 @@ export default class Character extends Phaser.GameObjects.Sprite
         /* === CONDICIONES EXTRA === */
         this.actionsThisBattle = 0;
 
-        /* === Indice de enemigo === */
+        /* === Indice de personaje === */
         this.startQueueIndex = index;
 
-        /* === Tipo de enemigo codificado === */
+        /* === Tipo de personaje codificado === */
         this.codedType = CodedType;
     }
 
@@ -369,7 +370,11 @@ preUpdate(time, delta)
     }
     getCurrentHealthPercentage()
     {
-        return this.Health/this.baseHealth
+        return this.Health/this.baseHealth;
+    }
+    getIsFullHealth()
+    {
+        return this.Health == this.baseHealth;
     }
     getBaseAV()  //  AV = Action Value
     {
@@ -395,6 +400,10 @@ preUpdate(time, delta)
     getIndex()
     {
         return this.startQueueIndex;
+    }
+    setIndex(amount)
+    {
+        this.startQueueIndex = amount;
     }
     getCodedType()
     {

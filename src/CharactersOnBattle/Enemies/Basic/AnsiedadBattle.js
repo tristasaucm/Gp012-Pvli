@@ -6,39 +6,45 @@ import Character from '../../Character.js';
 
 export default class AnsiedadBattle extends Character
 {   
-    /**
-	 * Constructor de Alegría
-     * @param {nombre} skills // Habilidades del personaje
-	 */
-    preload(scene) 
-    {
-        scene.load.image('ansiedad','assets/Enemies/Ansiedad/Idle/slime-idle-0.png')
-    }
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
-        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 1);
+        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 4);
         this.idleAnim = 'ansiedad_idle';
         this.hurtAnim = 'ansiedad_hurt';
         this.attackAnim = 'ansiedad_attack';
         this.dieAnim = 'ansiedad_die';
+
+        this.healing = baseHealth * 10/100;
+
+        this.play(this.idleAnim);
     }
-    BasicAttack()
+    action(emotionsQueue, enemiesQueue) // Acción del enemigo
+	{
+        let healed = false;
+        let i = 0;
+
+        while (i < enemiesQueue.length && !healed)
+        {
+            if (!enemiesQueue[i].getIsFullHealth())
+            {
+                enemiesQueue[i].gainHealthFlat(this.healing)
+                healed = true;
+            }
+            else i++;
+        }
+	}
+    RandomNumber(min, max)
     {
-        return this.Attack;
+        return Math.floor(Math.random() * (max - min + 1) + min);
     }
     preUpdate(time, delta)
     {
-        // Preupdate de la clase original
         super.preUpdate(time, delta);
     }
     isEnemy()
     {
         return true;
     }
-    doSomethingAI(emotionsQueue)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-        emotionsQueue[0].takeDamage(this.BasicAttack());
-	}
     getHurtAnim()
     {
         this.play('ansiedad_hurt');

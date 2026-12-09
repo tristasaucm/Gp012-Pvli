@@ -48,7 +48,7 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":192,
+                 "x":144,
                  "y":280
                 }, 
                 {
@@ -136,8 +136,8 @@
          "columns":8,
          "firstgid":1,
          "image":"Tilemap.png",
-         "imageheight":256,
-         "imagewidth":288,
+         "imageheight":242,
+         "imagewidth":277,
          "margin":0,
          "name":"Tilemap",
          "spacing":3,

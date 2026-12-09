@@ -39,16 +39,16 @@
          "name":"Objetos",
          "objects":[
                 {
-                 "height":40.3333333333333,
+                 "height":32,
                  "id":2,
                  "name":"Salida",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":12.6666666666667,
-                 "x":448.333333333333,
-                 "y":250.666666666667
+                 "width":10,
+                 "x":448,
+                 "y":256
                 }, 
                 {
                  "height":0,
@@ -60,11 +60,11 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":176.666666666667,
-                 "y":308.333333333334
+                 "x":144,
+                 "y":312
                 }, 
                 {
-                 "height":36.6666666666667,
+                 "height":32,
                  "id":5,
                  "name":"Atras",
                  "opacity":1,
@@ -72,8 +72,8 @@
                  "type":"",
                  "visible":true,
                  "width":10,
-                 "x":117.333333333333,
-                 "y":286.333333333333
+                 "x":118,
+                 "y":288
                 }, 
                 {
                  "height":0,
@@ -100,6 +100,19 @@
                  "width":0,
                  "x":362.5,
                  "y":204
+                }, 
+                {
+                 "height":0,
+                 "id":8,
+                 "name":"Enemy",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":212.333333333333,
+                 "y":267.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -139,7 +152,7 @@
          "y":0
         }],
  "nextlayerid":4,
- "nextobjectid":8,
+ "nextobjectid":9,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -149,8 +162,8 @@
          "columns":8,
          "firstgid":1,
          "image":"Tilemap.png",
-         "imageheight":256,
-         "imagewidth":288,
+         "imageheight":242,
+         "imagewidth":277,
          "margin":0,
          "name":"Tilemap",
          "spacing":3,

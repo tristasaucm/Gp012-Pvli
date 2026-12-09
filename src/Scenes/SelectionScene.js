@@ -1,4 +1,4 @@
-import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
+import { gameManager } from '../Managers/GameManager.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -19,82 +19,84 @@ export default class Selection extends Phaser.Scene {
 
 		//Imagen de fondo
 		this.add.image(0, 0, 'fondomenu').setOrigin(0, 0);
-        const botonJugar = this.add.text(350, 300, "Mazmorra", {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 }
-        });
 
-        botonJugar.setOrigin(0.5);
-        botonJugar.setInteractive({ useHandCursor: true });
+        this.add.text(400 , 200, "Elige tu emocion inicial", {
+            fontSize: "48px",
+            color: "#000000",
+            fontStyle: "Bold"
+        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
-        // Al pasar el ratón por encima
-        botonJugar.on("pointerover", () => {
-            botonJugar.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
-            ({
-                targets: botonJugar,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
 
-        // Al retirar el ratón
-        botonJugar.on("pointerout", () => {
-            botonJugar.setStyle({ backgroundColor: "#2266aa" });
-            this.tweens.add
-            ({
-                targets: botonJugar,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
+        let emocionesDesbloqueadas = gameManager.getUnlockedEmotions();
 
-        // Al pulsar el botón
-        botonJugar.on("pointerdown", () => {
-            this.scene.start("Dungeon");
-        });
-        const botonJugar2 = this.add.text(350, 400, "Juego", {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 }
-        });
-
-        botonJugar2.setOrigin(0.5);
-        botonJugar2.setInteractive({ useHandCursor: true });
-
-        // Al pasar el ratón por encima
-        botonJugar2.on("pointerover", () => {
-            botonJugar2.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
-            ({
-                targets: botonJugar2,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al retirar el ratón
-        botonJugar2.on("pointerout", () => {
-            botonJugar2.setStyle({ backgroundColor: "#2266aa" });
-            this.tweens.add
-            ({
-                targets: botonJugar2,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al pulsar el botón
-        botonJugar2.on("pointerdown", () => 
+        for (let i = 0; i < emocionesDesbloqueadas.length; i++)
         {
-            this.scene.start("game")
+            let boton = this.add.text(150 + 170*i, 300, emocionesDesbloqueadas[i], {
+                fontSize: "24px",
+                color: "#ffffff",
+                backgroundColor: "#2266aa",
+                padding: { x: 10, y: 7 }
+            }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+            // Al pasar el mouse por encima
+            boton.on("pointerover", () => {
+                boton.setStyle({ backgroundColor: "#4488dd" });
+                this.tweens.add
+                ({
+                    targets: boton,
+                    scale: 1.2,
+                    alpha: 255,
+                    duration: 100,
+                });
+            });
+            // Al retirar el mouse
+            boton.on("pointerout", () => {
+                boton.setStyle({ backgroundColor: "#2266aa" });
+                this.tweens.add
+                ({
+                    targets: boton,
+                    scale: 1,
+                    alpha: 255,
+                    duration: 100,
+                });
+            });
+            // Al hacer click
+            boton.on("pointerdown", () => {
+                gameManager.selectFirstEmotion(emocionesDesbloqueadas[i], this);
+                this.scene.start("Dungeon");
+            });
+        }
+        let Combate = this.add.text(400, 500, "Combate", { 
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 10, y: 7 }
+        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+        // Al pasar el mouse por encima
+        Combate.on("pointerover", () => {
+            Combate.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add
+            ({
+                targets: Combate,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        // Al retirar el mouse
+        Combate.on("pointerout", () => {
+            Combate.setStyle({ backgroundColor: "#2266aa" });
+            this.tweens.add
+            ({
+                targets: Combate,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        // Al hacer click
+        Combate.on("pointerdown", () => {
+            gameManager.selectFirstEmotion(emocionesDesbloqueadas[0], this);
+            this.scene.start("game", {currentSala:"Sala2", posmazX:360, posmazY:780});
         });
     }
 }

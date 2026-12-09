@@ -1,15 +1,15 @@
+import { gameManager } from '../Managers/GameManager.js'
 /**
  * Clase que representa un enemigo
- * @extends Phaser.GameObjects.Sprite
+ * @extends Phaser.GameObjects.Container
  */
-export default class Player extends Phaser.GameObjects.Sprite {
+export default class Player extends Phaser.GameObjects.Container {
 /**
 	 * Constructor de Player
 	 * @param {Scene} scene Escena en la que aparecerá el player
 	 * @param {number} x - coordenada X
 	 * @param {number} y - coordenada Y
 	 * @param {number} speed - velocidad de movimiento
-	 * @param {string} imgKey - nombre de la imagen que representa al player
 	 * @param {string} imgPunt - nombre de la imagen que representa al punto al que viaja
 	 * @param {number} pointx - punto al que se dirije el player en x
 	 * @param {number} pointy - punto al que se dirije el player en y
@@ -18,49 +18,88 @@ export default class Player extends Phaser.GameObjects.Sprite {
 	 * @param {number} margenError - margen de error de la llegada al punto del jugador
      * @param {Item[]} inventory - Inventario de objetos del jugador
 	 */
-	constructor(scene, x, y, speed, imgKey,dt,pointer,imgPunt)
+	constructor(scene, x, y, speed,dt,imgPunt)
     {
-		super(scene, x, y, imgKey);
+		super(scene, x, y);
         
 		this.scene.add.existing(this);//Añadimos el player a la escena
-        this.setDisplaySize(100,100);//Establecemos el tamaño de la imagen
-        this.prePosX = 0;
-        this.prePosY = 0;
-        this.scene.physics.add.existing(this);//Añadimos las fisicas
-        this.speed = speed; //Guardamos la velocidad
-        this.body.key = imgKey; //Ponemos la imagen de como se ve el player
-        this.body.setVelocity(0, 0); //Se estavlece la velocidad Inicial
-       // this.keys = scene.input.keyboard.addKeys('W,A,S,D');//Se guarda el input para luego usarlo
-        //Guardamos el punto iniciales del player
+
+        
+        this.emocionesDisponibles = gameManager.getEmotionsAvailable();
+        this.emociones = [];
+        this.idleAnims = [];
+        this.walkAnims = [];
+        let pos = 0;
+        if (this.emocionesDisponibles[0]){ 
+            this.emociones.push(scene.add.sprite(pos, 0, 'alegria').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('alegria_idle');
+            this.walkAnims.push('alegria_walk');
+        }
+        if (this.emocionesDisponibles[1]){ 
+            this.emociones.push(scene.add.sprite(pos, 0, 'tristeza').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('tristeza_idle');
+            this.walkAnims.push('tristeza_walk');
+        }
+        if (this.emocionesDisponibles[2]){ 
+            this.emociones.push(scene.add.sprite(pos, 0, 'miedo').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('miedo_idle');
+            this.walkAnims.push('miedo_walk');
+        }
+        if (this.emocionesDisponibles[3]){ 
+            this.emociones.push(scene.add.sprite(pos, 0, 'ira').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('ira_idle');
+            this.walkAnims.push('ira_walk');
+        }
+
+        this.add(this.emociones);
+
+        // Animaciones iniciales
+        this.emociones.forEach((emocion, index) => {
+            emocion.play(this.idleAnims[index]);
+        });
+        
+        // Direcciones anteriores
+        this.xDir = 0;
+        this.yDir = 0;
+        
+
+        // Fisicas
+        this.scene.physics.add.existing(this);
+        this.body.setVelocity(0, 0);
+        this.body.setSize(25*this.emociones.length, 20);
+        this.body.setOffset(-5,25);
+
+        // Velocidad
+        this.speed = speed; 
+
+        // Punto inicial del player
         this.pointx = this.x;
         this.pointy = this.y;
-        //Añadimos la imagen del cursor y la hacemos invisible
-        this.cursor =  this.scene.add.image(this.pointx,this.pointy,imgPunt);
-        this.cursor.setVisible(false);
-        this.body.setSize(10, 10);
-        this.body.setOffset(20,35);
-        //this.body.setPosition()
-        //Establecemos el margen de error
+
+        // Establecemos el margen de error
         this.margenError = 2;
-        //Detecion del click del raton
+
+        // Añadimos la imagen del cursor y la hacemos invisible
+        this.cursor =  this.scene.add.image(this.pointx,this.pointy,imgPunt).setVisible(false);
+        
+        // Detecion del click del raton
         this.scene.input.on("pointerdown",(event)=>{
 
             //debug.log("Velocity");
             if(event.leftButtonDown()){
-                this.pointx = pointer.worldX;
-                this.pointy =  pointer.worldY;
+                this.pointx = event.worldX;
+                this.pointy =  event.worldY;
                 this.cursor.x = this.pointx;
                 this.cursor.y = this.pointy;
                 this.cursor.setVisible(true);
             }  
-               // debug.log("Velocity");
-              
-
         });
-
-        // Animaciones
-        this.play('alegria_idle');
-
+        
+        // Inventario
         this.inventory = [];
     }
     Create()
@@ -70,65 +109,123 @@ export default class Player extends Phaser.GameObjects.Sprite {
     //En el preupdate se actualiza el motor de fisicas solo no hay que llamarlo en la escena
     preUpdate(time, delta)
     {
-        super.preUpdate(time, delta);
-        //Actualiza el punto hacia el que se dirige y establece la velocidad
+        // Calculamos la direccion y distancia al punto
         let xdir = this.pointx -this.body.center.x;
         let ydir = this.pointy -this.body.center.y;
+
         let mag = Math.sqrt(ydir*ydir +xdir*xdir);
-        this.body.setVelocity((xdir/mag) * this.speed ,(ydir/mag)*this.speed);
         
-        //Comprobacion que hemos llegado al punto exacto
+        // Comprobacion de llegada
         if (mag <= this.margenError ) 
         {
-            // Si está en el rango cercano, detenemos por completo el cuerpo
+            // Detenemos movimiento
             this.body.setVelocity(0, 0);
-            xdir = 0;
-            ydir = 0;
-            mag = 0;
 
-            // Animacion de idle
-            if (this.anims.currentAnim?.key !== 'alegria_idle') 
-            {
-                this.play('alegria_idle');
-            }
+            // Animaciones idle
+            this.emociones.forEach((sprite, index) => {
+                if (!this.emocionesDisponibles[index]) return;
 
-            //para saber la posicion para los muros
-            //console.log(this.x);
-            //console.log(this.y);
-            //Desactivamos el punto hacia el que viajamos para que no se vea
+                if (sprite.anims.currentAnim?.key !== this.idleAnims[index]) {
+                    sprite.play(this.idleAnims[index]);
+                }
+            });
+
+            // Ocultamos el cursor
             this.cursor.setVisible(false);
-            //Miramos si estamos intentando movernos pero no podemos
-            
         }
         else
         {
-            // Animacion de caminar
-            if (this.anims.currentAnim?.key !== 'alegria_walk') 
+            // Actualiza la direccion de movimiento
+            this.xDir = xdir;
+            this.yDir = ydir;
+            let velocityX = (xdir/mag) * this.speed;
+            let velocityY = (ydir/mag) * this.speed;
+            const blocked = this.body.blocked;
+            let mostSpeedX = (Math.abs(velocityY) < this.speed / 15) || (velocityY < 0 && blocked.up) || (velocityY > 0 && blocked.down);
+            let mostSpeedY = (Math.abs(velocityX) < this.speed / 15) || (velocityX < 0 && blocked.left) || (velocityX > 0 && blocked.right);
+            if (((velocityX < 0 && blocked.left) || (velocityX > 0 && blocked.right)) && mostSpeedX)
             {
-                this.play('alegria_walk');
+                velocityX = 0;
+                velocityY = 0;
+                this.pointx = this.body.center.x;
+                this.cursor.x = this.body.center.x;
+                this.pointy = this.body.center.y;
+                this.cursor.y = this.body.center.y;
             }
-            if(this.prePosX == this.body.center.x && this.prePosY == this.body.center.y)
+            else if (((velocityY < 0 && blocked.up) || (velocityY > 0 && blocked.down)) && mostSpeedY)
             {
-                this.body.setVelocity(0, 0);
-                xdir = 0;
-                ydir = 0;
-                mag = 0;
+                velocityX = 0;
+                velocityY = 0;
+                this.pointx = this.body.center.x;
+                this.cursor.x = this.body.center.x;
+                this.pointy = this.body.center.y;
+                this.cursor.y = this.body.center.y;
             }
-            if(this.body.Velocity >=0){
-            this.prePosX =this.body.center.x;
-            this.prePosY = this.body.center.y;
-            }
-           
-        }
-        //Rotacion del sprite del personaje
-        if(xdir>0){
-            this.flipX = false;
-        }else if (xdir<0){
-             this.flipX = true;
-        }
+            
+            this.body.setVelocity(velocityX, velocityY);
+            // Animaciones walk
+            this.emociones.forEach((sprite, index) => {
+                if (!this.emocionesDisponibles[index]) return;
 
+                if (sprite.anims.currentAnim?.key !== this.walkAnims[index]) {
+                    sprite.play(this.walkAnims[index]);
+                }
+            });
+        }
+        
+        // FlipX de todos los sprites
+        this.emociones.forEach(sprite => {
+            sprite.setFlipX(this.xDir < 0);
+        });
     }
+    actualizarEmociones()
+    {
+        // Eliminamos los sprites anteriores del Container
+        this.emociones.forEach(emocion => {
+            emocion.destroy();
+        });
 
+        this.emociones = [];
+        this.idleAnims = [];
+        this.walkAnims = [];
+
+        this.emocionesDisponibles = gameManager.getEmotionsAvailable();
+
+        let pos = 0;
+
+        if (this.emocionesDisponibles[0]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'alegria').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('alegria_idle');
+            this.walkAnims.push('alegria_walk');
+        }
+        if (this.emocionesDisponibles[1]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'tristeza').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('tristeza_idle');
+            this.walkAnims.push('tristeza_walk');
+        }
+        if (this.emocionesDisponibles[2]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'miedo').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('miedo_idle');
+            this.walkAnims.push('miedo_walk');
+        }
+        if (this.emocionesDisponibles[3]){
+            this.emociones.push(this.scene.add.sprite(pos, 0, 'ira').setDisplaySize(100,100));
+            pos += 30;
+            this.idleAnims.push('ira_idle');
+            this.walkAnims.push('ira_walk');
+        }
+
+        this.add(this.emociones);
+
+        this.emociones.forEach((emocion, index) => {
+            emocion.play(this.idleAnims[index]);
+        });
+
+        this.body.setSize(25 * this.emociones.length, 20);
+    }
     addItem(item)
     {
         this.inventory.push(item);

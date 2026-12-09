@@ -6,22 +6,20 @@ import Character from '../../Character.js';
 
 export default class TraumaBattle extends Character
 {   
-    /**
-	 * Constructor de Alegría
-     * @param {nombre} skills // Habilidades del personaje
-	 */
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
-        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 2);
+        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 5);
         this.idleAnim = 'trauma_idle';
         this.hurtAnim = 'trauma_hurt';
         this.attackAnim = 'trauma_attack';
         this.dieAnim = 'trauma_die';
+
+        this.play(this.idleAnim);
     }
-    BasicAttack()
-    {
-        return this.Attack;
-    }
+    action(emotionsQueue, enemiesQueue)  // Método auxiliar para comprobar que la lógica de aVs funciona
+	{
+        emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].takeDamage(this.Attack);
+	}
     preUpdate(time, delta)
     {
         // Preupdate de la clase original
@@ -31,10 +29,10 @@ export default class TraumaBattle extends Character
     {
         return true;
     }
-    doSomethingAI(emotionsQueue)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-        emotionsQueue[0].takeDamage(this.BasicAttack());
-	}
+    RandomNumber(min, max)
+    {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+    }
     getHurtAnim()
     {
         this.play('trauma_hurt');

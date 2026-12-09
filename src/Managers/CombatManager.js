@@ -10,12 +10,16 @@ class CombatManager{
 	constructor()
     {
     	this.charactersQueue = [];
+		this.emotionsQueue = [];
+		this.enemiesQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
-	init(characters, emotions, enemies){
+	init(characters, emotions, enemies, storedEnemies, storedEmotions){
 		this.charactersQueue = characters;
 		this.emotionsQueue = emotions;
 		this.enemiesQueue = enemies;
+		this.storedEnemiesQueue = storedEnemies;
+		this.storedEmotionsQueue = storedEmotions;
 	}
 	actualTurn()
 	{
@@ -27,24 +31,24 @@ class CombatManager{
 			hud.disableSkillButtons();
 			this.charactersQueue[0].once('animationcomplete', () =>
 			{
-				// Volver a idle según el enemigo
-				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);
-				this.charactersQueue[0].doSomethingAI(this.emotionsQueue);
-				// Avanzar el turno después
-				this.nextCharactersTurn();
+				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);	// Volver a idle según el enemigo
+				this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+				this.nextCharactersTurn();	// Avanzar el turno después
 			});
 			this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
 		}
 		else
 		{
 			console.log ("[TURNO JUGADOR]");
-
 			this.changeAndShowButtonSkills();
 		}
 	}
 	
 	changeAndShowButtonSkills()
 	{
+		// Mostrar los botones
+		hud.enableSkillButtons(this.charactersQueue[0]);
+
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
@@ -57,18 +61,16 @@ class CombatManager{
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
 	    });
-		// Mostrar los botones
-		hud.enableSkillButtons();
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
 	{
+		hud.updateHealthBars();
 		this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
 		this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)
 		this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
 		if (this.charactersQueue[0].isEnemy()) hud.setTurnoRival();
 		else hud.setTurnoJugador();
-		hud.updateHealthBars();
 		if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
 		else{
 			if(this.enemiesQueue.length == 0) panelManager.addVictoryPanel();
@@ -79,14 +81,20 @@ class CombatManager{
 	{
 		// Funcion auxiliar para procesar cualquier array de personajes
 		const processQueue = (queue) => {
-			return queue.filter(character => {
+			return queue.filter(character => 
+			{
 				if (!character.isAlive()) {
-					hud.updateHealthBars();
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
 					if (character.active) {
 						character.play(character.dieAnim);
 						character.once('animationcomplete', () =>
 						{
+							if(character.isEnemy())
+							{
+								this.updateEnemies(character);
+							}
+							else this.updateEmotion(character);
+
 							character.destroy();
 						});
 					}
@@ -95,7 +103,7 @@ class CombatManager{
 				return true; // Lo mantiene en el array si sigue vivo
 			});
 		};
-
+		
 		// Aplicamos la limpieza a todas las colas
 		this.enemiesQueue = processQueue(this.enemiesQueue);
 		this.emotionsQueue = processQueue(this.emotionsQueue);
@@ -171,18 +179,55 @@ class CombatManager{
 		type.forEach(target => {
 
 			target.removeAllListeners("pointerdown");
-			target.setInteractive({useHandCursor:true});
-
+			target.setInteractive();
 			target.once("pointerdown", () => 
 			{
 				type.forEach(e => 
 				{
-					e.disableInteractive({useHandCursor:false});
+					e.disableInteractive();
 					e.removeAllListeners("pointerdown");
 				});
 				callback(target);
 			});
 		});
+	}
+	updateEnemies(enemy)
+	{
+		if (this.enemiesQueue.length < 3 && this.storedEnemiesQueue.length > 0)
+		{
+			let x = enemy.x;
+			let y = enemy.y;
+
+			this.charactersQueue.push(this.storedEnemiesQueue[0]);
+			this.enemiesQueue.push(this.storedEnemiesQueue[0]);
+
+			this.storedEnemiesQueue[0].setPosition(x, y);
+			this.storedEnemiesQueue[0].setVisible(true);
+			this.storedEnemiesQueue[0].setIndex(enemy.getIndex());
+			
+			hud.updateHealthBars();
+			this.resortCharactersQueue();
+			this.storedEnemiesQueue.shift();
+		}
+	}
+	updateEmotion(emotion)
+	{
+		if (this.emotionsQueue.length < 2 && this.storedEmotionQueue.length > 0)
+		{
+			let x = emotion.x;
+			let y = emotion.y;
+
+			this.charactersQueue.push(this.storedEmotionQueue[0]);
+			this.emotionsQueue.push(this.storedEmotionQueue[0]);
+
+			this.storedEmotionQueue[0].setPosition(x, y);
+			this.storedEmotionQueue[0].setVisible(true);
+			this.storedEmotionQueue[0].setIndex(enemy.getIndex());
+			
+			hud.updateHealthBars();
+			this.resortCharactersQueue();
+			this.storedEmotionQueue.shift();
+		}
 	}
 }
 export const combatManager = new CombatManager();

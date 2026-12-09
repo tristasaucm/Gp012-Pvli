@@ -11,8 +11,6 @@ export default class Alegria extends Character
 {   
     /**
 	 * Constructor de Alegría
-     * @param {nombre} skills // Habilidades del personaje
-     * 
      * === ESTADOS QUE APLICA EL PERSONAJE ===
      * @param {state} felicidad // Estado positivo que aumenta daño
 	 */
@@ -24,11 +22,18 @@ export default class Alegria extends Character
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 0);
-        this.skills = [
-            { nombre: "Ataque básico"}, 
-            { nombre: "Habilidad"},
-            { nombre: "Definitiva"}
+        this.skills = 
+        [
+            "Inflige daño a un enemigo.",
+            "Cura a un aliado y elimina los estados negativos que tenga.",
+            "Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen."
         ]
+        this.idleAnim = 'alegria_idle';
+        this.attackAnim = 'alegria_attack';
+        this.habilidadAnim = 'alegria_habilidad';
+        this.dieAnim = 'alegria_die';
+
+        this.play(this.idleAnim);
 
         this.healing = baseHealth * 0.20;
 
@@ -43,9 +48,14 @@ export default class Alegria extends Character
     {
         combatManager.chooseTarget(enemy => 
             {
-                enemy.takeDamage(this.Attack);
-                combatManager.nextCharactersTurn();
-                hud.gainCrazinessPercentage(20);
+                this.once('animationcomplete', () =>
+                {
+                    this.play(this.idleAnim);
+                    enemy.takeDamage(this.Attack);
+                    combatManager.nextCharactersTurn();
+                    hud.gainCrazinessPercentage(20);			
+                });
+                this.play(this.attackAnim);
             },
             scene.enemiesQueue);
     }
@@ -55,6 +65,11 @@ export default class Alegria extends Character
         if (!this.doubleHealBuff) combatManager.chooseTarget(ally => 
             {
                 this.healAlly(ally);
+                this.once('animationcomplete', () =>
+                {
+                    this.play(this.idleAnim);
+                });
+                this.play(this.habilidadAnim);
             },
             scene.emotionsQueue);
 
@@ -71,8 +86,8 @@ export default class Alegria extends Character
         scene.emotionsQueue.forEach(emotion => {
             emotion.setAV(0);
             emotion.addPositiveState(this.felicidad);
-            combatManager.nextCharactersTurn();
         });
+        combatManager.nextCharactersTurn();
     }
     preUpdate(time, delta)
     {

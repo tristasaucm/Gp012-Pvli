@@ -18,65 +18,92 @@ export default class Selection extends Phaser.Scene {
         this.posY = 0;
     
 	}
-    init({battle = false}){
-        
-        // Si venimos de batalla
-        if (battle){
-            // Reiniciamos el array de salas visitadas
-            gameManager.ResetSalasVisitadas();
-        }
-        // Carga de la sala
-        let opciones = ['Sala', 'SalaBifurcacion'];
-        let tipoSalaElegida = Phaser.Utils.Array.GetRandom(opciones);
-        this.sala = tipoSalaElegida + Phaser.Math.Between(1, 6);
-        if (tipoSalaElegida === 'Sala'){
-            // Aleatoriamente puede haber eleccion o no
-            this.election = Phaser.Utils.Array.GetRandom([true, false]);
-        }
-        else{
+    init({battle = false, salaAntesCombate = 'Sala1', posXAntesCombate = 0, posYAntesCombate = 0}){
+        if (battle)
+        {
+            this.comesFromBattle = battle;
+            this.battle = false;
             this.election = false;
+            this.salvarEmocion = false;
+            
+            this.sala = salaAntesCombate;
+            this.posAntesCombateX = posXAntesCombate;
+            this.posAntesCombateY = posYAntesCombate;
         }
-        gameManager.AddSala(this.sala);
-        
+        else if (gameManager.tocaSalvarEmocion())
+        {
+            this.comesFromBattle = false;
+            this.battle = false;
+            this.election = false;
+            this.sala = 'SalaEmocion';
+            this.salvarEmocion = true;
+            gameManager.AddSala(this.sala);
+        }
+        else
+        {
+            this.salvarEmocion = false;
+            this.comesFromBattle = false;
+            this.battle = gameManager.TocaSalaCombate();// Carga de la sala
+            let opciones = ['Sala', 'SalaBifurcacion'];
+            let tipoSalaElegida = Phaser.Utils.Array.GetRandom(opciones);
+            if (this.battle) tipoSalaElegida = 'Sala';
+            this.sala = tipoSalaElegida + Phaser.Math.Between(1, 6);
+            if (!this.battle && tipoSalaElegida === 'Sala'){
+                // Aleatoriamente puede haber eleccion o no
+                this.election = Phaser.Utils.Array.GetRandom([true, false]);
+            }
+            else{
+                this.election = false;
+            }
+            gameManager.AddSala(this.sala);
+        }
         // Comprobacion de salas
-        console.log(this.sala + " agregada en pos: " + (gameManager.NumSalasVisitadas() - 1));
-        console.log("Eleccion: " + this.election);
+        console.log(this.sala + ":");
+        console.log("Eleccion: " + this.election + " | Combate: " + this.battle + " | Salvar: " + this.salvarEmocion);
     }
     preload()
     {
        
     }
     create(){
+        this.cameras.main.setBackgroundColor('#482e3f');
+        this.cameras.main.fadeIn(500, 0, 0, 0);
+        this.changingRoom = false;
         panelManager.init(this);
         //--- Constantes---
         const globalScale = 2.5;
         // #region --- Tilemap---
-        //creamos el mapa 
+        // Creamos el mapa 
         const map = this.make.tilemap({
             key: this.sala,
             tileheight: 32,
             tilewidth: 32
+            
         });
-        const tileset = map.addTilesetImage('Tilemap', 'Tiled');//Añadimos la imagen al tilemap
+        // Agregamos la imagen al tilemap
+        const tileset = map.addTilesetImage('Tilemap', 'Tiled', 32, 32, 0, 3);
         //Creamos las diferentes Capas
         const suelo = map.createLayer('Suelo', tileset, 0, 0);
         const paredes = map.createLayer('Paredes',tileset,0,0);
-        //Establecemos las escalas
-        paredes.setScale(globalScale);
+        // Establecemos las escalas y colisiones
+        paredes.setScale(globalScale).setCollisionByExclusion([-1]);
         suelo.setScale(globalScale);
-        //Definimos las collisiones para todos los bloques de la capa
-        paredes.setCollisionByExclusion([-1]);
-        //TODO:mirar como hacer que pases por detras de cosas
         // #endregion --- Tilemap---
 
-        //Puntero del raton activo
-        this.pointer = this.input.activePointer;
-        //Miramos donde esta el player Spawn
-        const PlayerSpawn = map.findObject('Objetos', (obj) => obj.name === 'Player');
-        let posX = PlayerSpawn.x*globalScale;
-        let posY = PlayerSpawn.y*globalScale;
+        let posX = 0;
+        let posY = 0;
+        if (this.comesFromBattle){
+            posX = this.posAntesCombateX;
+            posY = this.posAntesCombateY;
+        }
+        else{
+            // Miramos donde esta el player Spawn
+            const PlayerSpawn = map.findObject('Objetos', (obj) => obj.name === 'Player');
+            posX = PlayerSpawn.x*globalScale;
+            posY = PlayerSpawn.y*globalScale;
+        }
         //Creamos el player
-        this.player = new Player(this, posX,posY,200,'personaje',0,this.pointer,'punto');
+        this.player = new Player(this, posX, posY, 200, 0, 'punto');
       
         //Camara de la escena
         var camera = this.cameras.main;
@@ -84,34 +111,86 @@ export default class Selection extends Phaser.Scene {
         //camera.setBounds(300,400, 900,900);//Limites de la camara
         this.physics.add.collider(this.player,paredes); //Fisicas de collisiones con las paredes
 
-        //Creamos la salida 
+        // Creamos la salida 
         const Salida = map.findObject('Objetos', (obj) => obj.name === 'Salida');
-        const CambioSala = this.add.zone(Salida.x * globalScale,Salida.y * globalScale, Salida.width * globalScale, Salida.height * globalScale);
-        CambioSala.setOrigin(0);
-        this.physics.add.existing(CambioSala,true);
-
-        // Cuando ha salido una eleccion ponemos un collider en la salida
-        if (this.election) this.colliderSalida = this.physics.add.collider(this.player, CambioSala);
+        const FisicasSalida = this.add.zone(Salida.x * globalScale, Salida.y * globalScale, Salida.width * globalScale, Salida.height * globalScale).setOrigin(0);
         
-        // Trigger de la salida para cambiar de sala
-        this.physics.add.overlap(this.player, CambioSala,()=>{
-            //Si ya hemos visitado 7 salas cargamos el combate
-            if(gameManager.NumSalasVisitadas() > 7){
-                this.scene.start("game");
+        this.physics.add.existing(FisicasSalida, true);
+
+        
+        // Cuando ha salido una eleccion, toca un combate o toca salvar una emocion
+        if (this.election || this.battle || this.salvarEmocion)
+        {
+            // Bloqueamos la salida con un collider y le ponemos un candado
+            this.colliderSalida = this.physics.add.collider(this.player, FisicasSalida);
+            this.CandadoSalida = this.add.image(Salida.x * globalScale - 40, Salida.y * globalScale + 40, 'candado').setScale(2).setInteractive({useHandCursor:true});
+
+            if (this.election){
+                this.textoCandado = this.add.text(this.CandadoSalida.x, this.CandadoSalida.y - 40, "Elige una opcion", {
+                    fontSize: "16px",
+                    fontStyle: "Bold",
+                    color: "#000000",
+                    backgroundColor: "#8c8c8c",
+                    padding: { x: 5, y: 5 }
+                })
             }
-            //Cargamos la siguiente dungeon
-            else{
-                this.scene.start("Dungeon");
+            else if (this.battle){
+                this.textoCandado = this.add.text(this.CandadoSalida.x, this.CandadoSalida.y - 40, "Derrota a los enemigos", {
+                    fontSize: "16px",
+                    fontStyle: "Bold",
+                    color: "#000000",
+                    backgroundColor: "#8c8c8c",
+                    padding: { x: 5, y: 5 }
+                })
+                this.agregaEnemigoCombate(map, globalScale);
             }
-           
+            else
+            {
+                const emocion = Phaser.Utils.Array.GetRandom(gameManager.getUnsavedEmotions());
+                this.textoCandado = this.add.text(this.CandadoSalida.x, this.CandadoSalida.y - 40, "Salva a " + emocion, {
+                    fontSize: "16px",
+                    fontStyle: "Bold",
+                    color: "#000000",
+                    backgroundColor: "#8c8c8c",
+                    padding: { x: 5, y: 5 }
+                });
+                this.agregaEmocionSalvar(emocion, map, globalScale);
+            }
+            this.textoCandado.setOrigin(0.5, 0.5).setVisible(false);
+
+            this.CandadoSalida.on("pointerover", () => { this.textoCandado.setVisible(true); });
+
+            this.CandadoSalida.on("pointerout", () => { this.textoCandado.setVisible(false); });
+        }
+        // Le ponemos el trigger de avanzar a la siguiente sala
+        this.physics.add.overlap(this.player, FisicasSalida, () =>
+        {
+            this.player.pointx = this.player.body.center.x;
+            this.player.pointy = this.player.body.center.y;
+            this.player.cursor.x = this.pointx;
+            this.player.cursor.y = this.pointy;
+            this.player.cursor.setVisible(true);
+
+            if (this.changingRoom) return;
+        
+            this.changingRoom = true;
+
+            this.cameras.main.once('camerafadeoutcomplete', () =>
+            {
+                this.scene.start("Dungeon", {battle:false});
+            });
+        
+            this.cameras.main.fadeOut(500, 0, 0, 0);
         });
-        //Creamos la entrada para ir atras 
+        
+        // Creamos la entrada y la bloqueamos
         const Entrada = map.findObject('Objetos',(obj) => obj.name === 'Atras');
-        const ColliderEntrada = this.add.zone(Entrada.x * globalScale,Entrada.y * globalScale,Entrada.width* globalScale,Entrada.height* globalScale);
-        ColliderEntrada.setOrigin(0);
-        this.physics.add.existing(ColliderEntrada,true);
-        this.physics.add.collider(this.player,ColliderEntrada);
+        const FisicasEntrada = this.add.zone(Entrada.x * globalScale,Entrada.y * globalScale,Entrada.width* globalScale,Entrada.height* globalScale).setOrigin(0);
+        
+        this.physics.add.existing(FisicasEntrada,true);
+        this.physics.add.collider(this.player,FisicasEntrada);
        
+        // Boton de pausa
         const botonPausa = this.add.text(760, 25, "[]", {
             fontSize: "32px",
             color: "#ffffff",
@@ -286,6 +365,8 @@ export default class Selection extends Phaser.Scene {
                         this.containers[1].visible = false;
                         // Quitamos el collider de la salida para dejar solo el trigger de cambio de sala
                         this.physics.world.removeCollider(this.colliderSalida);
+                        this.CandadoSalida.setVisible(false);
+                        this.textoCandado.setVisible(false);
                         }
                     });
                 }
@@ -304,6 +385,8 @@ export default class Selection extends Phaser.Scene {
                         this.containers[0].visible = false;
                         // Quitamos el collider de la salida para dejar solo el trigger de cambio de sala
                         this.physics.world.removeCollider(this.colliderSalida);
+                        this.CandadoSalida.setVisible(false);
+                        this.textoCandado.setVisible(false);
                         }
                     });
                 }
@@ -353,5 +436,74 @@ export default class Selection extends Phaser.Scene {
         this.itemSpawnPerc /= 2;
         this.items.push(item);
     }
+    agregaEnemigoCombate(map, globalScale){
+        // Miramos donde esta el enemy Spawn
+        const enemySpawn = map.findObject('Objetos', (obj) => obj.name === 'Enemy');
+        let posEnemyX = enemySpawn.x*globalScale;
+        let posEnemyY = enemySpawn.y*globalScale;
+        const enemigo = Phaser.Utils.Array.GetRandom(['ansiedad', 'trauma', 'pesadilla']); // Agregar el nombre del resto de las imagenes de enemigos
+        // Creamos el enemigo
+        const enemy = this.add.sprite(posEnemyX, posEnemyY, enemigo).setScale(2).play(enemigo + '_idle');
+        const triggerEnemy = this.add.zone(posEnemyX, posEnemyY, enemy.width, enemy.height);
+        this.physics.add.existing(triggerEnemy,true);
+        this.physics.add.overlap(this.player, triggerEnemy, () =>
+        {
+            this.player.pointx = this.player.body.center.x;
+            this.player.pointy = this.player.body.center.y;
+            this.player.cursor.x = this.pointx;
+            this.player.cursor.y = this.pointy;
+            this.player.cursor.setVisible(true);
+            if (this.changingRoom) return;
 
+            this.changingRoom = true;
+            this.cameras.main.once('camerafadeoutcomplete', () =>
+            {
+                gameManager.aumentaCombatesRealizados();
+                this.scene.start("game", {currentSala:this.sala, posmazX:this.player.body.center.x, posmazY:this.player.body.center.y});
+            });
+            this.cameras.main.fadeOut(500, 0, 0, 0);
+        });
+    }
+    agregaEmocionSalvar(emocion, map, globalScale){
+        // Miramos donde debemos colocar la emocion
+        const emotionPos = map.findObject('Objetos', (obj) => obj.name === 'Emocion');
+        let posEmotionX = emotionPos.x*globalScale;
+        let posEmotionY = emotionPos.y*globalScale;
+        // Creamos la emocion, la jaula y el boton
+        const spriteEmocion = this.add.sprite(posEmotionX, posEmotionY, emocion).setScale(2).play(emocion + '_idle');
+        const jaulaEmocion = this.add.sprite(posEmotionX, posEmotionY, 'jaula').setScale(2);
+        const BotonSalvarEmocion = this.add.text(posEmotionX, posEmotionY + spriteEmocion.height + 20, "Salvar", { 
+            fontSize: "16px",
+            fontStyle: "Bold",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 10, y: 7 }
+        }).setOrigin(0.5).setInteractive({ useHandCursor: true })
+        // Al pasar el mouse por encima
+        BotonSalvarEmocion.on("pointerover", () => {
+            BotonSalvarEmocion.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add ({ targets: BotonSalvarEmocion, scale: 1.2, alpha: 255, duration: 100 });
+        });
+        
+        // Al retirar el mouse
+        BotonSalvarEmocion.on("pointerout", () => {
+            BotonSalvarEmocion.setStyle({ backgroundColor: "#2266aa" });
+            this.tweens.add ({ targets: BotonSalvarEmocion, scale: 1, alpha: 255, duration: 100 });
+        });
+        
+        // Al hacer click
+        BotonSalvarEmocion.on("pointerdown", () => {
+            // Salvamos la emocion
+            gameManager.saveEmotion(emocion, this)
+            // Actualizamos las emociones del contenedor de player
+            this.player.actualizarEmociones()
+            // Destruimos la jaula, la emocion, el boton, el colider de la salida, y el candado con su texto
+            BotonSalvarEmocion.destroy();
+            spriteEmocion.destroy();
+            jaulaEmocion.destroy();
+            this.physics.world.removeCollider(this.colliderSalida);
+            this.CandadoSalida.setVisible(false);
+            this.textoCandado.setVisible(false);
+        });
+    }
 }

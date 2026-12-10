@@ -51,28 +51,37 @@ export default class Miedo extends Character
         
         const probGolpe = 0.5 + this.cargaValentia * this.cargaValentiaProbMult;
         if (this.cargaValentia > 0) this.cargaValentia--;
+
         this.once('animationcomplete', () =>
         {
             this.play(this.idleAnim);
         
-        const random = Math.random();
-        if (random < probGolpe)
-        {
-            if (this.valentiaDmgBuff && random > 0.5)
+            const random = Math.random();
+            if (random < probGolpe)
             {
-                scene.enemiesQueue.forEach(enemy => {
-                enemy.takeDamage(this.Attack * this.valentiaDmgMult * this.attackBuff);
-            })
+                if (this.valentiaDmgBuff && random > 0.5)
+                {
+                    scene.enemiesQueue.forEach(enemy => {
+                        enemy.takeDamage(this.Attack * this.valentiaDmgMult * this.attackBuff);
+                    })
+                }
+                else
+                {
+                    scene.enemiesQueue.forEach(enemy => {
+                        enemy.takeDamage(this.Attack * this.attackBuff);
+                    })
+                }
             }
-            else
+            else if (this.valentiaMissBuff && cargasValentiaIni === 1)
             {
-                scene.enemiesQueue.forEach(enemy => {
-                enemy.takeDamage(this.Attack * this.attackBuff);
-            })
+                this.attackBuff = 1.5;
+                this.showMiss();
             }
-        }
-        else if (this.valentiaMissBuff && cargasValentiaIni === 1) this.attackBuff = 1.5;
-        else this.attackBuff = 1;
+            else 
+            {
+                this.attackBuff = 1;
+                this.showMiss();
+            }
             combatManager.nextCharactersTurn();
             hud.gainCrazinessPercentage(20);	
         this.scene.sound.play('granada');		

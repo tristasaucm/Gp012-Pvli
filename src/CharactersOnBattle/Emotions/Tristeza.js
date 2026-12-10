@@ -54,6 +54,7 @@ export default class Tristeza extends Character
                     }
                     combatManager.nextCharactersTurn();
                     this.scene.sound.play('escopeta');
+
                 });
                 this.play(this.attackAnim);
             },
@@ -68,13 +69,12 @@ export default class Tristeza extends Character
             else
             {
                 const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
-                                                2 + this.depressionCurrentTurnsBuff, false);
+                2 + this.depressionCurrentTurnsBuff, false);
 
                 enemy.addNegativeState(depression);
             }
+            combatManager.nextCharactersTurn();
         }, scene.enemiesQueue);
-        
-        combatManager.nextCharactersTurn(); 
     }
     Ultimate(scene)
     {

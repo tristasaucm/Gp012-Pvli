@@ -156,7 +156,6 @@ createEmotions(amount)
 
     while (i < emotionsQueueAux.length)
     {
-        console.log("Aux", this.emotionsQueueAux)
         if (i < amount)
         {
             this.emotionsQueue.push(emotionsQueueAux[i]);

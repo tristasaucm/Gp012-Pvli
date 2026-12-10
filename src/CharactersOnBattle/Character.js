@@ -131,6 +131,33 @@ preUpdate(time, delta)
 
         onComplete: () => {damageText.destroy();}
     };
+    showMiss() 
+    {
+        let damageText = this.scene.add.text
+        (
+            this.x,
+            this.y - 50,
+            `Fallo`,
+            {
+                fontSize: '24px',
+                color: '#9b9b9b',
+                stroke: '#000000',
+                strokeThickness: 4
+            }
+        );
+
+        damageText.setOrigin(0.5);
+
+        this.scene.tweens.add
+        ({
+            targets: damageText,
+            y: damageText.y - 60,
+            alpha: 0,
+            duration: 800,
+        });
+
+        onComplete: () => {damageText.destroy();}
+    };
 
     /* === AUMENTO DE VIDA === */
 

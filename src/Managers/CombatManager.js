@@ -3,30 +3,30 @@ import {hud} from '../Hud.js';
 import {panelManager} from '../Managers/PanelManager.js';
 class CombatManager{
 /**
-     *
-     * @param {Scene} scene // Tener un puntero a todos los atributos de la escena de combate
-     *
-     */
-    constructor()
+	 * 
+	 * @param {Scene} scene // Tener un puntero a todos los atributos de la escena de combate
+     * 
+	 */
+	constructor()
     {
-        this.charactersQueue = [];
-        this.emotionsQueue = [];
-        this.enemiesQueue = [];
-        this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
+    	this.charactersQueue = [];
+		this.emotionsQueue = [];
+		this.enemiesQueue = [];
+		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
-    init(characters, emotions, enemies, storedEnemies, storedEmotions){
-        this.charactersQueue = characters;
-        this.emotionsQueue = emotions;
-        this.enemiesQueue = enemies;
-        this.storedEnemiesQueue = storedEnemies;
-        this.storedEmotionsQueue = storedEmotions;
-    }
-    actualTurn()
-    {
-        console.log (this.charactersQueue);
-        if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
-        {
-            console.log ("[TURNO ENEMIGO]");
+	init(characters, emotions, enemies, storedEnemies, storedEmotions){
+		this.charactersQueue = characters;
+		this.emotionsQueue = emotions;
+		this.enemiesQueue = enemies;
+		this.storedEnemiesQueue = storedEnemies;
+		this.storedEmotionsQueue = storedEmotions;
+	}
+	actualTurn()
+	{
+		console.log (this.charactersQueue);
+		if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
+		{
+			console.log ("[TURNO ENEMIGO]");
 
 			hud.disableSkillButtons();
 			this.charactersQueue[0].once('animationcomplete', () =>
@@ -61,6 +61,9 @@ class CombatManager{
 	    /* == BOTÓN DEFINITIVA == */
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
+	    });
+		hud.changeChangeButtonFunction(() => { 
+	        
 	    });
 	}
 	// Serie de funciones para calcular el siguiente turno
@@ -124,66 +127,39 @@ class CombatManager{
 			character.setAV(-sus); // Se le resta el 'sus' de antes al aV de cada personaje
 		});
 
-        //                    character.destroy();
-        //                });
-        //            }
-        //            return false; // Lo elimina del array
-        //        }
-        //        return true; // Lo mantiene en el array si sigue vivo
-        //    });
-        //};
-       
-        // Aplicamos la limpieza a todas las colas
-        this.enemiesQueue = processQueue(this.enemiesQueue);
-        this.emotionsQueue = processQueue(this.emotionsQueue);
-        this.charactersQueue = processQueue(this.charactersQueue);
-        gameManager.SetEmotionsQueue(this.emotionsQueue);
-        gameManager.SetEnemiesQueue(this.enemiesQueue);
-    }
-    // Actualiza el action value de todos los personajes
-    updateaVs()
-    {
-        let sus = this.charactersQueue[0].getCurrentAV();  // aV actual del personaje que acaba de actuar
-       
-        this.charactersQueue.forEach((character) =>  // forEach: por cada 'character' en 'charactersQueue'...
-        {
-            character.setAV(-sus); // Se le resta el 'sus' de antes al aV de cada personaje
-        });
+		this.charactersQueue[0].setAV(this.charactersQueue[0].getBaseAV());  // Se reinicia el aV del personaje que acaba de actuar, devolviendo su valor al suyo base
+	}
+	// Orden de prioridades: aV actual, velocidad actual, enemigo > emoción, y menor nº de acciones en este combate. Si todo esto coincide, se lanza una moneda
+	resortCharactersQueue()
+	{
+		let i = 0;
+		let found = false;
 
-        this.charactersQueue[0].setAV(this.charactersQueue[0].getBaseAV());  // Se reinicia el aV del personaje que acaba de actuar
-    }
-    // Orden de prioridades: aV actual, velocidad actual, enemigo > emoción, y menor nº de acciones en este combate. Si todo esto coincide, se lanza una moneda
-    resortCharactersQueue()
-    {
-        let i = 0;
-        let found = false;
+		let first = this.charactersQueue[0];
+		
+		while ((i + 1) < this.charactersQueue.length && !found)  // La condición está a (i + 1) para que no compare al elemento [0] consigo mismo
+		{
+			let act = this.charactersQueue[i + 1];
 
-        let first = this.charactersQueue[0];
-       
-        while ((i + 1) < this.charactersQueue.length && !found)  // La condición está a (i + 1) para que no compare al elemento [0] consigo mismo
-        {
-            let act = this.charactersQueue[i + 1];
-
-            if (first.getCurrentAV() < act.getCurrentAV()) found = true;  // Compara aVs...
-           
-            else if (first.getCurrentAV() == act.getCurrentAV())
-            {
-                if (first.getCurrentSpeed() > act.getCurrentSpeed()) found = true;  // Compara velocidades...
-                else if (first.getCurrentSpeed() == act.getCurrentSpeed())
-                {
-                    if (first.isEnemy())  // Mira si 'first' es 'Enemy' y después compara
-                    {
-                        if (act.isEnemy())
-                        {
-                            if (first.getactionsThisBattle() < act.getactionsThisBattle()) found = true;
-                            else if (first.getactionsThisBattle() == act.getactionsThisBattle())
-                            {
-                                let coinflip = this.rndPerc.frac();
-                                if (coinflip < 0.5) found = true;
-                            }
-                        }
-
-                        else found = true;
+			if (first.getCurrentAV() < act.getCurrentAV()) found = true;  // Compara aVs...
+			
+			else if (first.getCurrentAV() == act.getCurrentAV())
+			{
+				if (first.getCurrentSpeed() > act.getCurrentSpeed()) found = true;  // Compara velocidades...
+				else if (first.getCurrentSpeed() == act.getCurrentSpeed())
+				{
+					if (first.isEnemy())  // Mira si 'first' es 'Enemy' y después compara
+					{
+						if (act.isEnemy())
+						{
+							if (first.getactionsThisBattle() < act.getactionsThisBattle()) found = true;
+							else if (first.getactionsThisBattle() == act.getactionsThisBattle())
+							{
+								let coinflip = this.rndPerc.frac();
+								if (coinflip < 0.5) found = true; 
+							}
+						}
+						else found = true;
                     }
 				}
 			}if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
@@ -215,6 +191,8 @@ class CombatManager{
 			let x = enemy.x;
 			let y = enemy.y;
 
+			this.charactersQueue.push(this.storedEnemiesQueue[0]);
+			this.enemiesQueue.push(this.storedEnemiesQueue[0]);
 
 			this.storedEnemiesQueue[0].setPosition(x, y);
 			this.storedEnemiesQueue[0].setVisible(true);

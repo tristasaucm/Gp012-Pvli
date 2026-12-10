@@ -80,16 +80,15 @@ export default class Alegria extends Character
     Skill(scene)
     {
         if (!this.doubleHealBuff) combatManager.chooseTarget(ally => 
+        {
+            this.once('animationcomplete', () =>
             {
                 this.healAlly(ally);
-                this.once('animationcomplete', () =>
-                {
-                    this.play(this.idleAnim);
-                });
-                this.play(this.habilidadAnim);
-            },
-            scene.emotionsQueue);
-
+                this.play(this.idleAnim);
+            });
+            this.play(this.habilidadAnim);
+        },
+        scene.emotionsQueue);
         else scene.emotionsQueue.forEach(ally =>
             {
                 this.healAlly(ally);

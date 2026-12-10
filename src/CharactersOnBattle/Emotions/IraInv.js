@@ -7,25 +7,27 @@ import Character from '../Character.js';
 export default class IraInv extends Character
 {
     /**
-	 * Constructor de Ira
+     * Constructor de Ira
      * @param {nombre} skills // Habilidades del personaje
-	 */
+     */
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index, turns)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index);
         this.skills = [
-            { nombre: "Attack"}, 
+            { nombre: "Attack"},
             { nombre: "AreaAttack"}
         ]
         this.turns = turns;
         this.improvedAttack = false;
         scene.event.addListener("CoordinatedAttack", this.Attack());
-    } 
+    }
     Attack(target, enemiesQueue)
     {
+        if (this.dmgIncrBuffOn) this.Attack *= this.dmgIncrBuff;
+       
         if (this.improvedAttack)
         {
-            scene.enemiesQueue.forEach(enemy => 
+            scene.enemiesQueue.forEach(enemy =>
             {
                 enemy.takeDamage(this.Attack);
             })
@@ -49,5 +51,10 @@ export default class IraInv extends Character
     SetImprovedAttack()
     {
         this.improvedAttack = true;
+    }
+    dmgIncrBuffOn(amount)
+    {
+        this.dmgIncrBuffOn = true;
+        this.dmgIncrBuff = amount;
     }
 }

@@ -3,12 +3,11 @@
  */
 export default class State{
     
-    constructor(character, ID, amount, isStackable, maxDuration, duration, onTurnEnd)
+    constructor(ID, amount, stackable, maxDuration, duration, onTurnEnd)
     {  
-        this.character = character;
         this.ID = ID;
         this.amount = amount;
-        this.isStackable = isStackable;
+        this.stackable = stackable;
         this.maxDuration = maxDuration;
         this.duration = duration;
         this.onTurnEnd = onTurnEnd;
@@ -26,7 +25,7 @@ export default class State{
     }
     isStackable()
     {
-        return this.isStackable;
+        return this.stackable;
     }
     getMaxDuration()
     {

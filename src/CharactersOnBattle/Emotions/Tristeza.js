@@ -1,5 +1,3 @@
-import State from '../../State.js'
-
 import Character from '../Character.js';
 import {combatManager} from '../../Managers/CombatManager.js';
 import {hud} from '../../Hud.js';
@@ -64,19 +62,20 @@ export default class Tristeza extends Character
     Skill(scene)
     {
         combatManager.chooseTarget(enemy => 
+        {
+            let enemyDepression = enemy.findNegativeState('Depression');
+            if (enemyDepression) enemyDepression.modifyDuration(2);
+            else
             {
-                let enemyDepression = enemy.findNegativeState('Depression');
-                if (enemyDepression) enemyDepression.modifyDuration(2);
-                else
-                {
-                    const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
-                                                    2 + this.depressionCurrentTurnsBuff, false);
+                const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                                                2 + this.depressionCurrentTurnsBuff, false);
 
-                    enemy.addNegativeState(depression);
-                }
-            },   
-                combatManager.nextCharactersTurn(),
-            scene.enemiesQueue);
+                enemy.addNegativeState(depression);
+            }
+        }, scene.enemiesQueue);
+        
+        combatManager.nextCharactersTurn();
+            
     }
     Ultimate(scene)
     {
@@ -102,7 +101,7 @@ export default class Tristeza extends Character
             {
                 const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
                                                 2, false);
-                enemy.addNegativeState(this.depression);
+                enemy.addNegativeState(depression);
             }
             combatManager.nextCharactersTurn();
         })

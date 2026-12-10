@@ -283,7 +283,7 @@ export default class Selection extends Phaser.Scene {
                     this.mod2 = new Mod(data.hybrids.normal[rnd1].effects[1], this[data.hybrids.normal[rnd1].effects[1].character]);
                     modsHUD.push(data.hybrids.normal[rnd1]);
 
-                    this.mod3 = new Mod(data.buffs[rnd2], data.buffs[rnd2].character);
+                    this.mod3 = new Mod(data.buffs[rnd2], this[data.buffs[rnd2].character]);
                 }
 
                 else
@@ -423,15 +423,11 @@ export default class Selection extends Phaser.Scene {
         let item;
         let auxName;
 
-        let jarSpawnPerc = 35;
-        let instSpawnPerc = jarSpawnPerc + 33;
-        let tempSpawnPerc = instSpawnPerc + 22;
-        let rnd = Phaser.Math.Between(0, 4);
+        let jarSpawnPerc = 50;
+        let rnd = Phaser.Math.Between(0, 7);
 
         if (coinflip < jarSpawnPerc) auxName = this.objsData.jar.name;
-        else if (coinflip < instSpawnPerc) auxName = this.objsData.instant[rnd].name;
-        else if (coinflip < tempSpawnPerc) auxName = this.objsData.temporal[rnd].name;
-        else auxName = this.objsData.permanent[rnd].name;
+        else auxName = this.objsData.instant[rnd].name;
         
         item = new Item(this, this.player, auxName, posObjetosX + coinflip, posObjetosY + coinflip);
         this.itemSpawnPerc /= 2;

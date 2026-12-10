@@ -42,11 +42,15 @@ export default class Alegria extends Character
         this.selfHealingBuff = 1;
 
         this.doubleHealBuff = false;
+
+        this.healDmgBuff = false;
+
+        this.aOEDmg = false;
     }
     // Inflige daño a un enemigo. (Baja la barra de “locura”)
     BasicAttack(scene)
     {
-        combatManager.chooseTarget(enemy => 
+        if (!this.aOEDmg) combatManager.chooseTarget(enemy => 
             {
                 this.once('animationcomplete', () =>
                 {
@@ -58,6 +62,18 @@ export default class Alegria extends Character
                 this.play(this.attackAnim);
             },
             scene.enemiesQueue);
+        
+        else
+        {
+            scene.enemiesQueue.forEach(enemy =>
+            {
+                enemy.takeDamage(this.Attack);
+            },
+            scene.emotionsQueue);
+
+            combatManager.nextCharactersTurn();
+            hud.gainCrazinessPercentage(20);
+        }
     }
     // Cura a un aliado y elimina los estados negativos que tenga. (Sube la barra de “locura”)
     Skill(scene)
@@ -73,11 +89,13 @@ export default class Alegria extends Character
             },
             scene.emotionsQueue);
 
-        else scene.emotionssQueue.forEach(ally =>
+        else scene.emotionsQueue.forEach(ally =>
             {
                 this.healAlly(ally);
             },
             scene.emotionsQueue);
+
+        if (this.healDmgBuff) scene.enemiesQueue[this.RandomNumber(0, enemiesQueue.length - 1)].takeDamage(this.healing / 2);
     }
     // Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen.  (Sube la barra de “locura”)
     Ultimate(scene)
@@ -87,7 +105,9 @@ export default class Alegria extends Character
             emotion.setAV(0);
             emotion.addPositiveState(this.felicidad);
         });
-        combatManager.nextCharactersTurn();
+
+        if (!this.ultBuff || !this.ultBuffTurn === 0) combatManager.nextCharactersTurn();
+        else if (this.ultBuff) this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
     }
     preUpdate(time, delta)
     {
@@ -108,6 +128,7 @@ export default class Alegria extends Character
 	{
 		enemy.takeDamage(this.BasicAttack());
 	}
+
     healAlterningBuffOn()
     {
         this.alternateHealBuff = true;
@@ -118,6 +139,20 @@ export default class Alegria extends Character
     doubleHealBuffOn()
     {
         this.doubleHealBuff = true;
+    }
+    healDmgBuffOn()
+    {
+        this.healDmgBuff = true;
+    }
+    aOEDmgBuffOn()
+    {
+        this.aOEDmg = true;
+        this.skills[0] = "Inflige daño a todos los enemigos."
+    }
+    ultBuffOn()
+    {
+        this.ultBuff = true;
+        this.ultBuffTurn = 0;
     }
 
     healAlly(ally)

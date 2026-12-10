@@ -101,7 +101,7 @@ export default class Tristeza extends Character
             {
                 const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
                                                 2, false);
-                enemy.addNegativeState(this.depression);
+                enemy.addNegativeState(depression);
             }
             combatManager.nextCharactersTurn();
         })

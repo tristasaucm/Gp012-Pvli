@@ -1,4 +1,6 @@
 import {hud} from '../Hud.js';
+import {gameManager }from './GameManager.js';
+import {combatManager }from './CombatManager.js';
 /*
     Clase que crea paneles
 */
@@ -101,8 +103,10 @@ class PanelManager{
         hud.disableSkillButtons();
         }
         
-      let panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
-      let texto=  this.scene.add.text(400, 225 ,"Pausa", 
+        //Añadimos los huecos del inventario 
+        let imagenes = panelManager.addInventory(battle);
+        let panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
+        let texto=  this.scene.add.text(400, 225 ,"Pausa", 
         {
             fontSize: "64px",
             color: "#5f0000",
@@ -173,12 +177,15 @@ class PanelManager{
         });
         botonReturnPartida.on("pointerdown",()=>{
             if(battle){
-            hud.enableSkillButtons();
+            hud.enableSkillButtons(combatManager.charactersQueue[0]);
             }
             botonReturnMenu.destroy();
             botonReturnPartida.destroy();
             panel.destroy();
             texto.destroy();
+            imagenes.forEach(objeto=>{
+                objeto.destroy();
+            });
         });
     }
     setPauseButton()
@@ -225,6 +232,87 @@ class PanelManager{
             panelManager.addPausePanel(true);
         });
         
+    }
+    addInventory(battle){
+        //console.log(gameManager.getInventory());
+       let inventory = gameManager.getInventory();
+       let imagenes = [];
+        for(let i = 0; i< inventory.length ;i++){
+            //Ponemos la imagen del objeto
+            let objeto = this.scene.add.image(200+i*120,500,inventory[i].texture.key).setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
+            //Creamos el panel que nos da la informacion del objeto
+            let infoPanel = this.scene.add.rectangle(0, 0, 128, 64, 0xffffff, 0.4);
+            let objectNameText = this.scene.add.text(0, 0, inventory[i].texture.key, 
+            {
+            fontSize: '20px',
+            color: '#000000',
+            fontStyle: 'bold'
+            }).setOrigin(0.5);
+           //Aqui se puede añadir texto para saber que hace el objeto
+            let container = this.scene.add.container(objeto.x + 20, objeto.y - 50, [infoPanel, objectNameText]);
+            container.setScrollFactor(0,0);
+            container.setVisible(false);
+            objeto.setInteractive();
+            objeto.on('pointerover', () => {
+            container.setVisible(true);
+            });
+            objeto.on('pointerout', () => {
+            container.setVisible(false);
+            });
+            //Añadimos al array para que al cerrar no se quede nada por pantalla
+            imagenes.push(infoPanel);
+            imagenes.push(objectNameText);
+            imagenes.push(container);
+            //Añadimos el boton de soltar que destruye el objeto
+            let botondeleteobjeto = this.scene.add.text(200+i*120, 550 ,"soltar", 
+            {
+                fontSize: "32px",
+                color: "#ffffff",
+                backgroundColor: "#2266aa",
+                padding: { x: 20, y: 10 },
+                fontStyle: 'bold'
+            });
+            botondeleteobjeto.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
+            botondeleteobjeto.setInteractive({ useHandCursor: true })
+            botondeleteobjeto.on("pointerover",()=>{ 
+                botondeleteobjeto.setStyle({ backgroundColor: "#4488dd" });
+                
+                this.scene.tweens.add
+                ({
+                    targets: botondeleteobjeto,
+                    scale: 1,
+                    alpha: 255,
+                    duration: 100,
+                });
+            });
+            botondeleteobjeto.on("pointerout",()=>{ 
+                botondeleteobjeto.setStyle({ backgroundColor: "#2266aa" });
+                this.scene.tweens.add
+                ({
+                    targets: botondeleteobjeto,
+                    scale: 0.8,
+                    alpha: 255,
+                    duration: 100,
+                });
+            });
+            botondeleteobjeto.on("pointerdown",()=>{
+                gameManager.deleteInventoryPos(i);
+                //Destruimos las cosas 
+                if(battle){
+                hud.enableSkillButtons(combatManager.charactersQueue[0]);
+                }
+                botonReturnMenu.destroy();
+                botonReturnPartida.destroy();
+                panel.destroy();
+                texto.destroy();
+                imagenes.forEach(objeto=>{
+                    objeto.destroy();
+                });
+            });
+            imagenes.push(objeto);
+            imagenes.push(botondeleteobjeto);
+       }
+       return imagenes;
     }
 }
 export const panelManager = new PanelManager();

@@ -101,6 +101,7 @@ export default class Player extends Phaser.GameObjects.Container {
         
         // Inventario
         this.inventory = [];
+       this.inventory= gameManager.getInventory();
     }
     Create()
     {
@@ -228,6 +229,10 @@ export default class Player extends Phaser.GameObjects.Container {
     }
     addItem(item)
     {
-        this.inventory.push(item);
+       // this.inventory.push(item);
+       return( gameManager.saveInventory(item));
+    }
+    getInventory(){
+        return this.inventory;
     }
 }

@@ -21,8 +21,26 @@ class GameManager
         this.enemiesQueue = [];
         // Creamos el array de las salas visitadas
         this.salasvisitadas = [];
+        this.inventory = []; 
+        this.maxInventory = 0;
+        this.curentpos = 0;
         // Numero de salas hasta el proximo cmbate
         this.salasParaCombate = Phaser.Math.Between(3, 5);
+    }
+    saveInventory(inventory){
+        if(this.inventory.length < 5){
+            this.inventory.push(inventory);
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    getInventory(){
+        return this.inventory;
+    }
+    deleteInventoryPos(pos){
+        this.inventory.splice(pos,1);
     }
     getUnlockedEmotions(){
         let unlockedEmotions = [];

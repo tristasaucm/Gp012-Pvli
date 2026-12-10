@@ -178,6 +178,7 @@ export default class Selection extends Phaser.Scene {
             this.cameras.main.once('camerafadeoutcomplete', () =>
             {
                 this.scene.start("Dungeon", {battle:false});
+
             });
         
             this.cameras.main.fadeOut(500, 0, 0, 0);

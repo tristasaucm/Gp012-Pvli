@@ -124,14 +124,14 @@ class CombatManager{
 			character.setAV(-sus); // Se le resta el 'sus' de antes al aV de cada personaje
 		});
 
-                            character.destroy();
-                        });
-                    }
-                    return false; // Lo elimina del array
-                }
-                return true; // Lo mantiene en el array si sigue vivo
-            });
-        };
+        //                    character.destroy();
+        //                });
+        //            }
+        //            return false; // Lo elimina del array
+        //        }
+        //        return true; // Lo mantiene en el array si sigue vivo
+        //    });
+        //};
        
         // Aplicamos la limpieza a todas las colas
         this.enemiesQueue = processQueue(this.enemiesQueue);
@@ -185,8 +185,8 @@ class CombatManager{
 
                         else found = true;
                     }
-
-			if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
+				}
+			}if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
 		}
 		Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
 	}

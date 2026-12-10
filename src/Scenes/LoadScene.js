@@ -133,7 +133,7 @@ export default class load extends Phaser.Scene {
                
         /* === AURA VISUAL === */
         this.load.spritesheet('auravisualIdle', 'assets/Enemies/AuraVisual/Idle/IdleSheet.png', { frameWidth: 90, frameHeight: 64 });
-        this.load.spritesheet('auravisualAttack', 'assets/Enemies/AuraVisual/Attack/AttackSheet1.png', { frameWidth: 90, frameHeight: 64 });
+        this.load.spritesheet('auravisualAttack', 'assets/Enemies/AuraVisual/Attack/AttackSheet.png', { frameWidth: 90, frameHeight: 64 });
         this.load.spritesheet('auravisualDie', 'assets/Enemies/AuraVisual/Die/DieSheet.png', { frameWidth: 90, frameHeight: 64 });
         this.load.spritesheet('auravisualHurt', 'assets/Enemies/AuraVisual/Hurt/HurtSheet.png', { frameWidth: 90, frameHeight: 64 });
         

@@ -12,7 +12,7 @@ class Hud{
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
         this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma'];
-        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoAlegria', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
+        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
 
@@ -30,7 +30,6 @@ class Hud{
         }
         this.createHealthBars();
         this.updateHealthBars();
-        this.createTurnsUI(scene.charactersQueue);
         this.BarraLocura = new Bar(scene, 750,400,'fondoBarraLocura','barraLocura',270,2,0,-18);
         this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());
     }

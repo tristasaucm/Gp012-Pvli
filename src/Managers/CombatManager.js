@@ -87,7 +87,7 @@ class CombatManager{
 				if (!character.isAlive()) {
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
 					if (character.active) {
-						character.play(character.dieAnim);
+						
 						character.once('animationcomplete', () =>
 						{
 							if(character.isEnemy())
@@ -97,8 +97,9 @@ class CombatManager{
 							else this.updateEmotion(character);
 
 							character.destroy();
-							hud.updateTurnsUI();
+							hud.updateTurnsUI(this.charactersQueue);
 						});
+						character.play(character.dieAnim);
 					}
 					return false; // Lo elimina del array
 				}
@@ -214,21 +215,21 @@ class CombatManager{
 	}
 	updateEmotion(emotion)
 	{
-		if (this.emotionsQueue.length < 2 && this.storedEmotionQueue.length > 0)
+		if (this.emotionsQueue.length < 2 && this.storedEmotionsQueue.length > 0)
 		{
 			let x = emotion.x;
 			let y = emotion.y;
 
-			this.charactersQueue.push(this.storedEmotionQueue[0]);
-			this.emotionsQueue.push(this.storedEmotionQueue[0]);
+			this.charactersQueue.push(this.storedEmotionsQueue[0]);
+			this.emotionsQueue.push(this.storedEmotionsQueue[0]);
 
-			this.storedEmotionQueue[0].setPosition(x, y);
-			this.storedEmotionQueue[0].setVisible(true);
-			this.storedEmotionQueue[0].setIndex(enemy.getIndex());
+			this.storedEmotionsQueue[0].setPosition(x, y);
+			this.storedEmotionsQueue[0].setVisible(true);
+			this.storedEmotionsQueue[0].setIndex(emotion.getIndex());
 			
 			hud.updateHealthBars();
 			this.resortCharactersQueue();
-			this.storedEmotionQueue.shift();
+			this.storedEmotionsQueue.shift();
 		}
 	}
 }

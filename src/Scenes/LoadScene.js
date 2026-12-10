@@ -65,6 +65,7 @@ export default class load extends Phaser.Scene {
         this.load.image('punto','assets/objects/punto.png');
         this.load.image('marcoAlegria', 'assets/TurnsUI/Alegria.png');
         this.load.image('marcoTristeza', 'assets/TurnsUI/Tristeza.png');
+        this.load.image('marcoMiedo', 'assets/TurnsUI/Miedo.png');
         this.load.image('marcoTrauma', 'assets/TurnsUI/Trauma.png');
         this.load.image('marcoAnsiedad', 'assets/TurnsUI/Ansiedad.png');
         this.load.image('marcoPesadilla', 'assets/TurnsUI/Pesadilla.png');
@@ -88,6 +89,22 @@ export default class load extends Phaser.Scene {
         this.load.tilemapTiledJSON('SalaEmocion','assets/Tilemap/SalaEmocion.json');
 
         //----Carga de spriteshets----
+        
+        /* === ALEGRIA === */
+        this.load.spritesheet('alegriaIdle', 'assets/Characters/Alegria/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('alegriaWalk', 'assets/Characters/Alegria/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('alegriaAttack', 'assets/Characters/Alegria/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('alegriaHabilidad', 'assets/Characters/Alegria/Habilidad/HabilidadSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('alegriaDie', 'assets/Characters/Alegria/Die/DieSheet.png', { frameWidth: 48, frameHeight: 48});
+        
+        /* === TRISTEZA === */
+        this.load.spritesheet('tristezaIdle', 'assets/Characters/Tristeza/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('tristezaWalk', 'assets/Characters/Tristeza/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('tristezaAttack', 'assets/Characters/Tristeza/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
+
+        /* === MIEDO === */
+        this.load.spritesheet('miedoIdle', 'assets/Characters/Miedo/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('miedoAttack', 'assets/Characters/Miedo/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
 
         /* === ANSIEDAD === */
         this.load.spritesheet('ansiedadIdle', 'assets/Enemies/Ansiedad/Idle/IdleSheet.png', { frameWidth: 32, frameHeight: 16 });
@@ -106,28 +123,18 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('pesadillaAttack', 'assets/Enemies/Pesadilla/Attack/AttackSheet1.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('pesadillaDie', 'assets/Enemies/Pesadilla/Die/DieSheet.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('pesadillaHurt', 'assets/Enemies/Pesadilla/Hurt/HurtSheet.png', { frameWidth: 64, frameHeight: 64 });
-
-        /* === ALEGRIA === */
-        this.load.spritesheet('alegriaIdle', 'assets/Characters/Alegria/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('alegriaWalk', 'assets/Characters/Alegria/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('alegriaAttack', 'assets/Characters/Alegria/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('alegriaHabilidad', 'assets/Characters/Alegria/Habilidad/HabilidadSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('alegriaDie', 'assets/Characters/Alegria/Die/DieSheet.png', { frameWidth: 48, frameHeight: 48});
-        
-        /* === TRISTEZA === */
-        this.load.spritesheet('tristezaIdle', 'assets/Characters/Tristeza/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('tristezaWalk', 'assets/Characters/Tristeza/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('tristezaAttack', 'assets/Characters/Tristeza/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
-
-        /* === MIEDO === */
-        this.load.spritesheet('miedoIdle', 'assets/Characters/Miedo/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
-        this.load.spritesheet('miedoAttack', 'assets/Characters/Miedo/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
+               
+        /* === AURA VISUAL === */
+        this.load.spritesheet('auravisualIdle', 'assets/Enemies/AuraVisual/Idle/IdleSheet.png', { frameWidth: 90, frameHeight: 64 });
+        this.load.spritesheet('auravisualAttack', 'assets/Enemies/AuraVisual/Attack/AttackSheet1.png', { frameWidth: 90, frameHeight: 64 });
+        this.load.spritesheet('auravisualDie', 'assets/Enemies/AuraVisual/Die/DieSheet.png', { frameWidth: 90, frameHeight: 64 });
+        this.load.spritesheet('auravisualHurt', 'assets/Enemies/AuraVisual/Hurt/HurtSheet.png', { frameWidth: 90, frameHeight: 64 });
         
         //Mira cuando la carga a terminado y se carga el menu
          this.load.on('complete', () => {
             loadText.destroy();
             this.scene.start('menu');
-         });
+        });
 
         // Objetos
         this.load.image('objeto','assets/objects/fly_neuron.png');
@@ -140,85 +147,8 @@ export default class load extends Phaser.Scene {
         
     }
     create()
-    { //Aqui se crean las animaciones
-        /* == ANSIEDAD == */
-        this.anims.create({
-        	key: 'ansiedad_idle',
-        	frames: this.anims.generateFrameNumbers('ansiedadIdle', { start: 0, end: 3 }),
-        	frameRate: 8,
-        	repeat: -1,
-    	});
-        this.anims.create({
-        	key: 'ansiedad_attack',
-        	frames: this.anims.generateFrameNumbers('ansiedadAttack', { start: 0, end: 4 }),
-        	frameRate: 6,
-        	repeat: 0,
-    	});
-        this.anims.create({
-        	key: 'ansiedad_die',
-        	frames: this.anims.generateFrameNumbers('ansiedadDie', { start: 0, end: 3 }),
-        	frameRate: 4,
-        	repeat: 0,
-    	});
-        this.anims.create({
-        	key: 'ansiedad_hurt',
-        	frames: this.anims.generateFrameNumbers('ansiedadHurt', { start: 0, end: 3 }),
-        	frameRate: 6,
-        	repeat: 0,
-    	});
-
-        /* == TRAUMA == */
-        this.anims.create({
-        	key: 'trauma_idle',
-        	frames: this.anims.generateFrameNumbers('traumaIdle', { start: 0, end: 3 }),
-        	frameRate: 8,
-        	repeat: -1,
-    	});
-        this.anims.create({
-        	key: 'trauma_attack',
-        	frames: this.anims.generateFrameNumbers('traumaAttack', { start: 0, end: 8 }),
-        	frameRate: 8,
-        	repeat: 0,
-    	});
-        this.anims.create({
-        	key: 'trauma_die',
-        	frames: this.anims.generateFrameNumbers('traumaDie', { start: 0, end: 7 }),
-        	frameRate: 5,
-        	repeat: 0,
-    	});
-        this.anims.create({
-        	key: 'trauma_hurt',
-        	frames: this.anims.generateFrameNumbers('traumaHurt', { start: 0, end: 3 }),
-        	frameRate: 6,
-        	repeat: 0,
-    	});
-
-        /* == PESADILLA == */
-        this.anims.create({
-        	key: 'pesadilla_idle',
-        	frames: this.anims.generateFrameNumbers('pesadillaIdle', { start: 0, end: 8 }),
-        	frameRate: 8,
-        	repeat: -1,
-    	});
-        this.anims.create({
-        	key: 'pesadilla_attack',
-        	frames: this.anims.generateFrameNumbers('pesadillaAttack', { start: 0, end: 7 }),
-        	frameRate: 8,
-        	repeat: 0,
-    	});
-        this.anims.create({
-        	key: 'pesadilla_die',
-        	frames: this.anims.generateFrameNumbers('pesadillaDie', { start: 0, end: 10 }),
-        	frameRate: 5,
-        	repeat: 0,
-    	});
-        this.anims.create({
-        	key: 'pesadilla_hurt',
-        	frames: this.anims.generateFrameNumbers('pesadillaHurt', { start: 0, end: 4 }),
-        	frameRate: 6,
-        	repeat: 0,
-    	});
-
+    { 
+        //Aqui se crean las animaciones
         /* == ALEGRIA == */
         this.anims.create({
         	key: 'alegria_idle',
@@ -304,6 +234,109 @@ export default class load extends Phaser.Scene {
         	frameRate: 10,
         	repeat: -1,
     	});
+
+        /* == ANSIEDAD == */
+        this.anims.create({
+        	key: 'ansiedad_idle',
+        	frames: this.anims.generateFrameNumbers('ansiedadIdle', { start: 0, end: 3 }),
+        	frameRate: 8,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'ansiedad_attack',
+        	frames: this.anims.generateFrameNumbers('ansiedadAttack', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'ansiedad_die',
+        	frames: this.anims.generateFrameNumbers('ansiedadDie', { start: 0, end: 3 }),
+        	frameRate: 4,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'ansiedad_hurt',
+        	frames: this.anims.generateFrameNumbers('ansiedadHurt', { start: 0, end: 3 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+
+        /* == TRAUMA == */
+        this.anims.create({
+        	key: 'trauma_idle',
+        	frames: this.anims.generateFrameNumbers('traumaIdle', { start: 0, end: 3 }),
+        	frameRate: 8,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'trauma_attack',
+        	frames: this.anims.generateFrameNumbers('traumaAttack', { start: 0, end: 8 }),
+        	frameRate: 8,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'trauma_die',
+        	frames: this.anims.generateFrameNumbers('traumaDie', { start: 0, end: 7 }),
+        	frameRate: 5,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'trauma_hurt',
+        	frames: this.anims.generateFrameNumbers('traumaHurt', { start: 0, end: 3 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+
+        /* == PESADILLA == */
+        this.anims.create({
+        	key: 'pesadilla_idle',
+        	frames: this.anims.generateFrameNumbers('pesadillaIdle', { start: 0, end: 8 }),
+        	frameRate: 8,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'pesadilla_attack',
+        	frames: this.anims.generateFrameNumbers('pesadillaAttack', { start: 0, end: 7 }),
+        	frameRate: 8,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'pesadilla_die',
+        	frames: this.anims.generateFrameNumbers('pesadillaDie', { start: 0, end: 10 }),
+        	frameRate: 5,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'pesadilla_hurt',
+        	frames: this.anims.generateFrameNumbers('pesadillaHurt', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+
+        /* == AURA VISUAL == */
+        this.anims.create({
+        	key: 'auravisual_idle',
+        	frames: this.anims.generateFrameNumbers('auravisualIdle', { start: 0, end: 7 }),
+        	frameRate: 8,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'auravisual_attack',
+        	frames: this.anims.generateFrameNumbers('auravisualAttack', { start: 0, end: 10 }),
+        	frameRate: 8,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'auravisual_die',
+        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 0, end: 12 }),
+        	frameRate: 5,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'auravisual_hurt',
+        	frames: this.anims.generateFrameNumbers('auravisualHurt', { start: 0, end: 3 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
     }
-   
 }

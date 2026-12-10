@@ -25,9 +25,12 @@ export default class Item extends Phaser.GameObjects.Sprite
 
         this.scene.physics.add.overlap(this, this.player, () =>
         {
-            this.player.addItem(this);
-            this.container.destroy();
-            this.destroy();
+            if(this.player.addItem(this))
+            {
+                this.container.destroy();
+                this.destroy();
+            }
+            
         });
 
         this.infoPanel = this.scene.add.rectangle(0, 0, 128, 64, 0xffffff, 0.4);

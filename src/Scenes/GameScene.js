@@ -1,6 +1,8 @@
 import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.js';
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import PesadillaBattle from '../CharactersOnBattle/Enemies/Basic/PesadillaBattle.js';
+import AuraVisualBattle from '../CharactersOnBattle/Enemies/Basic/AuraVisualBattle.js';
+import Anorexia from '../CharactersOnBattle/Enemies/Bosses/Anorexia.js'
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
@@ -40,7 +42,7 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.emotionsQueue = [];
     this.enemiesQueue = [];
     this.charactersQueue = [];
-    this.storedEmotionQueue = [];
+    this.storedEmotionsQueue = [];
     this.storedEnemiesQueue = [];
     this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
@@ -50,9 +52,13 @@ create(){
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
 
-    this.createEnemies(5);
+    this.createEmotions(2);
 
-    this.emotionsQueue = gameManager.createEmotionsQueue(this);
+    if(this.emotionsQueue.length < 2)
+    {
+        this.createEnemies(2);
+    }
+    else this.createEnemies(5);
 
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
@@ -62,13 +68,9 @@ create(){
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
 
-    // Posicionamos los enemigos
-    this.enemiesQueue[0].setPosition(600, 300);
-    this.enemiesQueue[1].setPosition(550, 380);
-    this.enemiesQueue[2].setPosition(700, 340);
-
     /* == HUD Y FONDOS == */
     hud.init(this, true);
+    hud.createTurnsUI(this.charactersQueue)
     panelManager.init(this);
     panelManager.setPauseButton();
 
@@ -78,7 +80,7 @@ create(){
 createEnemies(amount)
 {
     let enemyIndex = 0;
-    let rnd = Math.floor(Math.random() * 3);
+    let rnd = Math.floor(Math.random() * 4);
 
     for (let i = 0; i < amount; i++)
     {
@@ -100,6 +102,10 @@ createEnemies(amount)
                     this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
                     enemyIndex++;
                     break;
+                case (3):
+                    this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex))
+                    enemyIndex++;
+                    break;
             }
         }
         else
@@ -118,13 +124,49 @@ createEnemies(amount)
                     this.storedEnemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
                     enemyIndex++;
                     break;
+                case (3):
+                    this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex))
+                    enemyIndex++;
+                    break;
             }
         }
         rnd = Math.floor(Math.random() * 3);
     }
+     if(this.emotionsQueue.length < 2){
+        this.enemiesQueue[0].setPosition(600, 300);
+        this.enemiesQueue[1].setPosition(700, 340);
+     }
+     else{
+        this.enemiesQueue[0].setPosition(600, 300);
+        this.enemiesQueue[1].setPosition(700, 340);
+        this.enemiesQueue[2].setPosition(550, 380);
+     }
+    
+    
+
     this.storedEnemiesQueue.forEach(enemy => 
     {
         enemy.setVisible(false);
+    });
+}
+createEmotions(amount)
+{
+    let emotionsQueueAux = gameManager.createEmotionsQueue(this);
+    let i = 0;
+
+    while (i < emotionsQueueAux.length)
+    {
+        if (i < amount)
+        {
+            this.emotionsQueue.push(emotionsQueueAux[i]);
+            this.emotionsQueue[i].setPosition(100 + 150 * i, 350);
+        }
+        else this.storedEmotionsQueue.push(emotionsQueueAux[i]);
+        i++;
+    }
+    this.storedEmotionsQueue.forEach(emotion => 
+    {
+        emotion.setVisible(false);
     });
 }
 }

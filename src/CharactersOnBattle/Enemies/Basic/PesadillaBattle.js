@@ -8,7 +8,7 @@ export default class PesadillaBattle extends Character
 {   
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
-        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 1);
+        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 6);
         this.idleAnim = 'pesadilla_idle';
         this.hurtAnim = 'pesadilla_hurt';
         this.attackAnim = 'pesadilla_attack';

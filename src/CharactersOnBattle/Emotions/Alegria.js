@@ -56,8 +56,9 @@ export default class Alegria extends Character
                 {
                     this.play(this.idleAnim);
                     enemy.takeDamage(this.Attack);
+                    this.scene.sound.play('pistola');
                     combatManager.nextCharactersTurn();
-                    hud.gainCrazinessPercentage(20);			
+                    hud.gainCrazinessPercentage(10);			
                 });
                 this.play(this.attackAnim);
             },
@@ -79,16 +80,15 @@ export default class Alegria extends Character
     Skill(scene)
     {
         if (!this.doubleHealBuff) combatManager.chooseTarget(ally => 
+        {
+            this.once('animationcomplete', () =>
             {
                 this.healAlly(ally);
-                this.once('animationcomplete', () =>
-                {
-                    this.play(this.idleAnim);
-                });
-                this.play(this.habilidadAnim);
-            },
-            scene.emotionsQueue);
-
+                this.play(this.idleAnim);
+            });
+            this.play(this.habilidadAnim);
+        },
+        scene.emotionsQueue);
         else scene.emotionsQueue.forEach(ally =>
             {
                 this.healAlly(ally);

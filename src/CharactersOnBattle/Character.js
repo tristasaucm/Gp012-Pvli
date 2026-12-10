@@ -76,24 +76,30 @@ preUpdate(time, delta)
     // Pierde vida en relación a un porcentaje
     takeDamagePercentage (damage)
     {
-        this.Health -= this.Health * damage/100;
-        
-        if (this.Health < 0) this.Health = 0;
+        if (!this.protected)
+        {
+            this.Health -= this.Health * damage/100;
+
+            if (this.Health < 0) this.Health = 0;
+        }
     }
     // Pierde vida en relación a una cantidad fija
     takeDamage (damage)
     {
-        this.scene.tweens.add
-        ({
-            targets: this.Health,
-            Value:this.Health -=damage ,
-            alpha: 255,
-            duration: 300,
-        });
-        //this.Health -= damage;
-        this.showDamage(damage);
+        if (!this.protected)
+        {
+            this.scene.tweens.add
+            ({
+                targets: this.Health,
+                Value:this.Health -=damage ,
+                alpha: 255,
+                duration: 300,
+            });
+            //this.Health -= damage;
+            this.showDamage(damage);
 
-        if (this.Health < 0) this.Health = 0;
+            if (this.Health < 0) this.Health = 0;
+        }
     }
     // El personaje se pone de un color por un instante al recibir daño
     flashColor(colorV) 
@@ -114,6 +120,33 @@ preUpdate(time, delta)
             {
                 fontSize: '24px',
                 color: '#ff3333',
+                stroke: '#000000',
+                strokeThickness: 4
+            }
+        );
+
+        damageText.setOrigin(0.5);
+
+        this.scene.tweens.add
+        ({
+            targets: damageText,
+            y: damageText.y - 60,
+            alpha: 0,
+            duration: 800,
+        });
+
+        onComplete: () => {damageText.destroy();}
+    };
+    showMiss() 
+    {
+        let damageText = this.scene.add.text
+        (
+            this.x,
+            this.y - 50,
+            `Fallo`,
+            {
+                fontSize: '24px',
+                color: '#9b9b9b',
                 stroke: '#000000',
                 strokeThickness: 4
             }
@@ -415,31 +448,35 @@ preUpdate(time, delta)
 
     modifyBaseHealthFlat(amount)
     {
+       
         this.baseHealth += amount;
     }
     modifyBaseHealthPerc(amount)
     {
+       
         this.baseHealth *= amount;
     }
 
     modifyBaseAttackFlat(amount)
     {
+       
         this.baseAttack += amount;
     }
     modifyBaseAttackPerc(amount)
     {
+       
         this.baseAttack *= amount;
     }
 
     modifyBaseSpeedFlat(amount)
     {
+      
         this.baseSpeed += amount;
     }
     modifyBaseSpeedPerc(amount)
     {
         this.baseSpeed *= amount;
     }
-
     modifyBaseActionValue(amount)
     {
         this.baseactionValue += amount;
@@ -540,7 +577,7 @@ preUpdate(time, delta)
     {
         this.positiveQueue.forEach(positiveState =>
         {
-            if(!positiveState.isApplied() && positiveState.isOnTurnEnd())
+            if (!positiveState.isApplied() && positiveState.isOnTurnEnd())
             {
                 this['apply${positiveState.ID}'](positiveState);
                 positiveState.modifyDuration(-1);
@@ -554,7 +591,7 @@ preUpdate(time, delta)
         });
         this.negativeQueue.forEach(negativeState =>
         {
-            if(!negativeState.isOnTurnEnd() && !negativeState.isApplied())
+            if (!negativeState.isOnTurnEnd() && !negativeState.isApplied())
             {
                 this['apply${negativeState.ID}'](negativeState);
                 negativeState.modifyDuration(-1);

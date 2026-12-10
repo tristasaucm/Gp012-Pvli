@@ -78,10 +78,41 @@ export default class Mod
 
     triggerMod()
     {
+        //console.log("Entrando en triggerMod:");
+        //Miramos si contiene el modificador o si la duraccion es -1
         if (!gameManager.containsMod(this) && this.duration !== -1) gameManager.addMod(this);
-        
-        if (this.character === null) { gameManager[this.methodName](this.amount) }
-        else { this.character[this.methodName](this.amount) }
+        //Si no tiene character quiere decir que lo lleva el game manager
+        if (this.character === null)
+        {
+            //Miramos que es una funcion 
+            if (typeof gameManager[this.methodName] === "function") 
+            {
+                //Llamamos al metodo
+            gameManager[this.methodName](this.amount);
+            } 
+        }
+         //Sino es de las emociones 
+        else {
+            //obtenemos la lista de emociones 
+            let queue =gameManager.EmotionsQueue();
+            let i = 0
+            let finish = false;
+            //Buscamos si esta en la lista de emociones 
+            while( i< queue.length && ! finish ){
+                finish =queue[i].texture.key === this.character;
+                if(!finish)i++;
+            }
+            //Si hemos encontrado la emocion
+            if(finish){
+                //Miramos que es una funcion
+                if (typeof queue[i][this.methodName] === "function"){
+                    //Se llama al metodo de la emocion
+                queue[i][this.methodName](this.amount);
+             }
+            }
+             
+           
+        }
 
         if (this.duration <= 0 && gameManager.containsMod(this)) gameManager.popMod(this);
     }

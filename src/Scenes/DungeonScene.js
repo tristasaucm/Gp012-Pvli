@@ -68,6 +68,7 @@ export default class Selection extends Phaser.Scene {
     create(){
         this.cameras.main.setBackgroundColor('#482e3f');
         this.cameras.main.fadeIn(500, 0, 0, 0);
+        this.tiempoInicial = this.time.now;
         this.changingRoom = false;
         panelManager.init(this);
         //--- Constantes---
@@ -465,6 +466,15 @@ export default class Selection extends Phaser.Scene {
                 this.timers[1] = null;
             }
         }
+        let tiempoPasado = (this.time.now - this.tiempoInicial)/1000;
+        if(tiempoPasado > 10){
+            this.tiempoInicial = this.time.now;
+            this.cameras.main.fadeOut(800, 255, 255, 255);
+        this.cameras.main.once('camerafadeoutcomplete', () => {
+            this.cameras.main.fadeIn(800, 255, 255, 255);
+        });
+        }
+        
     }
 
     spawnObject(posObjetosX, posObjetosY, coinflip)

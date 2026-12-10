@@ -12,6 +12,7 @@ class Hud{
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
         this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma'];
+        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
 
@@ -64,6 +65,30 @@ class Hud{
             let characterIndex = character.getIndex();
             this.emotionBars[characterIndex].updateFillPercentage(percentage);
         });
+    }
+    createTurnsUI(charQueue)
+    {
+        this.actualTurns = [];
+
+        this.turnsAux = charQueue;
+
+        let posY = 200;
+        const posX = 25;
+        let marcoAux;
+        this.turnsAux.forEach(element => {
+            marcoAux = this.scene.add.image(posX, posY, this.turnosUI[element.getCodedType()]).setScale(0.15).setScrollFactor(0, 0);
+            this.actualTurns.push(marcoAux);
+            posY += 75;
+        });
+    }
+    updateTurnsUI(charQueue)
+    {
+        this.actualTurns.forEach(turn => 
+        {
+            turn.destroy();
+        });
+
+        this.createTurnsUI(charQueue);
     }
     setTurnoRival()
     {
@@ -120,6 +145,13 @@ class Hud{
             callback();
         });
     }
+    changeChangeButtonFunction(callback) 
+    {
+        this.botonCambio.once("pointerdown", () => {
+            this.botonCambio.setTint(0x42F73B);
+            callback();
+        });
+    }
     enableSkillButtons(character)
     {
         this.updateButtonColors(this.rellenosBotones[character.getCodedType()]);
@@ -130,6 +162,8 @@ class Hud{
         this.TextoDefinitiva.setVisible(true);
         this.TextoBasico.setVisible(true);
         this.TextoHabilidad.setVisible(true);
+
+        this.botonCambio.setVisible(true);
     }
     disableSkillButtons()
     {
@@ -139,6 +173,8 @@ class Hud{
         this.TextoDefinitiva.setVisible(false)
         this.TextoBasico.setVisible(false);
         this.TextoHabilidad.setVisible(false);
+
+        this.botonCambio.setVisible(false);
     }
     AgregarHudCombate(){
         this.hudCombateAgregado = true;
@@ -347,14 +383,6 @@ class Hud{
         this.TextoBasicoDesc = skills[0];
         this.TextoHabilidadDesc = skills[1];
         this.TextoDefinitivaDesc = skills[2];
-    }
-    updateTurnsUI()
-    {
-        this.turns = this.scene.charactersQueue;
-
-        this.turns.forEach(element => {
-
-        });
     }
 }
 export const hud = new Hud();

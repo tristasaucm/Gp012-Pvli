@@ -10,12 +10,12 @@ export default class Boss extends Character
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, codedType);
         this.action = 0;
     }
-
-    act()
+    act(emotionsQueue, enemiesQueue)
     {
-        if (this.action === 0) this.baseAttack();
-        else if (this.action === 1) this.ability();
-        else this.ultimate();
+        if (this.action === 0) this.baseAttack(emotionsQueue, enemiesQueue);
+        else if (this.action === 1) this.ability(emotionsQueue, enemiesQueue);
+        else if (this.action === 2) this.ultimate(emotionsQueue, enemiesQueue);
+        else this.ultimateemotionsQueue, enemiesQueue();
 
         this.action = (this.action + 1) % 3;
     }

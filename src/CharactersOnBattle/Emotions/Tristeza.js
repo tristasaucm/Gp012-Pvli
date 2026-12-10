@@ -1,4 +1,5 @@
 import Character from '../Character.js';
+import State from '../../State.js';
 import {combatManager} from '../../Managers/CombatManager.js';
 import {hud} from '../../Hud.js';
 /**
@@ -39,7 +40,6 @@ export default class Tristeza extends Character
     {
         combatManager.chooseTarget(enemy => 
             {
-                if (enemy.findNegativeState('Depression'))
                 this.once('animationcomplete', () =>
                 {
                     this.play(this.idleAnim);
@@ -54,6 +54,8 @@ export default class Tristeza extends Character
                         enemy.takeDamage(this.Attack);
                     }
                     combatManager.nextCharactersTurn();
+                    this.scene.sound.play('escopeta');
+
                 });
                 this.play(this.attackAnim);
             },
@@ -68,13 +70,12 @@ export default class Tristeza extends Character
             else
             {
                 const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
-                                                2 + this.depressionCurrentTurnsBuff, false);
+                2 + this.depressionCurrentTurnsBuff, false);
 
                 enemy.addNegativeState(depression);
             }
+            combatManager.nextCharactersTurn();
         }, scene.enemiesQueue);
-        
-        combatManager.nextCharactersTurn(); 
     }
     Ultimate(scene)
     {

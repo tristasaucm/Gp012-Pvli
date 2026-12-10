@@ -31,6 +31,7 @@ export default class Ira extends Character
         scene.enemiesQueue.forEach(enemy =>
         {
             enemy.takeDamage(this.Attack);
+            this.scene.sound.play('misil');	
         })
     }
     Skill(scene)

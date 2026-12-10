@@ -30,6 +30,7 @@ class GameManager
 
         this.mods = [];
     }
+    //Metodo para añadir objetos al inventario
     saveInventory(inventory){
         if(this.inventory.length < 5){
             this.inventory.push(inventory);
@@ -39,9 +40,11 @@ class GameManager
             return false;
         }
     }
+    //Metodo para obtener el array del inventario
     getInventory(){
         return this.inventory;
     }
+    //Metodo que borra y recoloca el array 
     deleteInventoryPos(pos){
         this.inventory.splice(pos,1);
     }
@@ -254,6 +257,10 @@ class GameManager
         const index = this.mods.indexOf(mod);
         this.mods[index] = this.mods[this.mods.length - 1];
         this.mods.pop();
+    }
+    containsMod(Mod){
+        
+        return this.mods.includes(Mod);
     }
     updateMods()
     {

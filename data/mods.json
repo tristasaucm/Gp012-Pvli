@@ -19,12 +19,12 @@
       "duration": 3
     },
     {
-      "methodName": "loseCraizinessPercentage",
+      "methodName": "AddCraiziness",
       "character": null,
       "name": "serenidad limbica",
       "def": "reduce la barra de locura un 20%",
       "flat": false,
-      "amount": 20,
+      "amount": -20,
       "duration": -1
     },
     {
@@ -57,7 +57,7 @@
       "duration": 2
     },
     {
-      "methodName": "gainCrazinessPercentage",
+      "methodName": "AddCraiziness",
       "character": null,
       "name": "susurros internos",
       "def": "aumenta la barra de locura un 15%",
@@ -89,7 +89,7 @@
             "duration": 2
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 20,
@@ -164,7 +164,7 @@
         "def": "Tristeza recupera un 40% de vida maxima pero aumenta la locura un 25%",
         "effects": [
           {
-            "methodName": "gainHealthPercentage",
+            "methodName": "AddCraiziness",
             "character": "tristeza",
             "flat": false,
             "amount": 40,
@@ -191,7 +191,7 @@
             "duration": -1
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 20,
@@ -211,7 +211,7 @@
             "duration": -1
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 15,
@@ -231,7 +231,7 @@
             "duration": -1
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 10,

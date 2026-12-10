@@ -13,7 +13,7 @@ export default class Anorexia extends Boss
         this.hurtAnim = 'ansiedad_hurt';
         this.attackAnim = 'ansiedad_attack';
         this.dieAnim = 'ansiedad_die';
-        this.healing = baseHealth * 10/100;
+        this.healing = baseHealth * 5/100;
         this.act = 0;
     }
     action(emotionsQueue, enemiesQueue)

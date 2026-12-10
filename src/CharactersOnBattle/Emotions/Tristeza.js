@@ -39,7 +39,6 @@ export default class Tristeza extends Character
     {
         combatManager.chooseTarget(enemy => 
             {
-                if (enemy.findNegativeState('Depression'))
                 this.once('animationcomplete', () =>
                 {
                     this.play(this.idleAnim);

@@ -415,31 +415,35 @@ preUpdate(time, delta)
 
     modifyBaseHealthFlat(amount)
     {
+       
         this.baseHealth += amount;
     }
     modifyBaseHealthPerc(amount)
     {
+       
         this.baseHealth *= amount;
     }
 
     modifyBaseAttackFlat(amount)
     {
+       
         this.baseAttack += amount;
     }
     modifyBaseAttackPerc(amount)
     {
+       
         this.baseAttack *= amount;
     }
 
     modifyBaseSpeedFlat(amount)
     {
+      
         this.baseSpeed += amount;
     }
     modifyBaseSpeedPerc(amount)
     {
         this.baseSpeed *= amount;
     }
-
     modifyBaseActionValue(amount)
     {
         this.baseactionValue += amount;

@@ -68,15 +68,14 @@ export default class Tristeza extends Character
             if (enemyDepression) enemyDepression.modifyDuration(2);
             else
             {
-                const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
                                                 2 + this.depressionCurrentTurnsBuff, false);
 
                 enemy.addNegativeState(depression);
             }
         }, scene.enemiesQueue);
         
-        combatManager.nextCharactersTurn();
-            
+        combatManager.nextCharactersTurn(); 
     }
     Ultimate(scene)
     {
@@ -100,8 +99,7 @@ export default class Tristeza extends Character
             }
             else
             {
-                const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
-                                                2, false);
+                const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff, 2, false);
                 enemy.addNegativeState(depression);
             }
             combatManager.nextCharactersTurn();

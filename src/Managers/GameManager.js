@@ -2,6 +2,7 @@ import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
 import Ira from '../CharactersOnBattle/Emotions/Ira.js';
+import Mod from '../Mod.js'
 /**
  * Clase que se encarga de manejar datos del juego
  */
@@ -26,6 +27,8 @@ class GameManager
         this.curentpos = 0;
         // Numero de salas hasta el proximo cmbate
         this.salasParaCombate = Phaser.Math.Between(3, 5);
+
+        this.mods = [];
     }
     saveInventory(inventory){
         if(this.inventory.length < 5){
@@ -242,6 +245,23 @@ class GameManager
         let emocionYaSalvada = this.emocionSalvada;
 
         return (combatesSuficientes && !emocionYaSalvada);
+    }
+
+    addMod(mod)
+    {
+        this.mods.push(mod);
+    }
+    popMod(mod)
+    {
+        const index = this.mods.indexOf(mod);
+        this.mods[index] = this.mods[this.mods.length - 1];
+        this.mods.pop();
+    }
+    updateMods()
+    {
+        this.mods.forEach(mod => {
+            mod.onCombatEnd();
+        });
     }
 }
     export const gameManager = new GameManager();

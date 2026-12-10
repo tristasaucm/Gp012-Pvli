@@ -76,6 +76,7 @@ class CombatManager{
         else{
             if(this.enemiesQueue.length == 0) panelManager.addVictoryPanel();
             else panelManager.addLosePanel();
+            combatManager.updateMods();
         }
     }
     cleanDeadCharacters()

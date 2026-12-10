@@ -1,6 +1,6 @@
 import Character from '../../Character.js';
 /**
- * Clase que representa un enemigo jefe Bipolaridad
+ * Clase que representa un enemigo jefe
  * @extends Character
  */
 export default class Boss extends Character

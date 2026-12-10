@@ -500,11 +500,11 @@ preUpdate(time, delta)
         this.damageReceived *= amount;
     }
 
-    modifyStat(statName, amount, isFlat = true)
+    /*modifyStat(statName, amount, isFlat = true)
     {   
         if (isFlat) this[statName] += amount;
         else this[statName] *= amount;
-    }
+    }*/
 
     onTurnStart()
     {

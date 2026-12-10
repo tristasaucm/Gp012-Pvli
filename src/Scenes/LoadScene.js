@@ -47,6 +47,13 @@ export default class load extends Phaser.Scene {
         this.load.image('caraMiedo','assets/hud/Barras/CaraMiedo.png');
         this.load.image('caraIra','assets/hud/Barras/CaraIra.png');
 
+        // Barras Boses: new Bar: PosX = 500 | PosY = 40 | Angle = 0 | Scale = 1.4 | OffsetX = 37 | OffsetY = 0 
+        this.load.image('fondoBarraBoss1','assets/hud/Barras Vida (UI)/FondoBarraBoss1.png');
+        this.load.image('barraBoss1','assets/hud/Barras Vida (UI)/BarraBoss1.png');
+        this.load.image('fondoBarraBoss2','assets/hud/Barras Vida (UI)/FondoBarraBoss2.png');
+        this.load.image('barraBoss2','assets/hud/Barras Vida (UI)/BarraBoss2.png');
+        this.load.image('fondoBarraBoss3','assets/hud/Barras Vida (UI)/FondoBarraBoss3.png');
+        this.load.image('barraBoss3','assets/hud/Barras Vida (UI)/BarraBoss3.png');
         this.load.image('fondoBarra','assets/hud/Barras/FondoBarras.png');
         this.load.image('barraAlegria','assets/hud/Barras/BarraAlegria.png');
         this.load.image('barraTristeza','assets/hud/Barras/BarraTristeza.png');

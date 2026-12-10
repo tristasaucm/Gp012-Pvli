@@ -6,25 +6,29 @@ import IraInv from './IraInv.js';
  */
 
 export default class Ira extends Character
-{   
+{  
     /**
-	 * Constructor de Ira
+     * Constructor de Ira
      * @param {nombre} skills // Habilidades del personaje
-	 */
+     */
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 3);
         this.skills = [
-            { nombre: "Ataque básico"}, 
+            { nombre: "Ataque básico"},
             { nombre: "Habilidad"},
             { nombre: "Definitiva"}
         ]
         this.invocationAlive = false;
         this.invocationTurns = 0;
+
+
+        this.invocationDmgBuff = false;
+        this.invocationDmgBuffIncr = 1.00;
     }
     BasicAttack(scene)
     {
-        scene.enemiesQueue.forEach(enemy => 
+        scene.enemiesQueue.forEach(enemy =>
         {
             enemy.takeDamage(this.Attack);
         })
@@ -35,6 +39,7 @@ export default class Ira extends Character
         {
             let invocationTurns = 3;
             this.invocation = new IraInv(scene, 'iraInvocacion', this.baseHealth, this.baseAttack, 0, 0, invocationTurns);
+            if (this.invocationDmgBuff) this.invocation.dmgIncrBuffOn(this.invocationDmgBuffIncr);
             scene.invocationQueue.push(this.invocation);
             this.invocationAlive = true;
         }
@@ -48,7 +53,7 @@ export default class Ira extends Character
             this.invocation.SetTurns(invocationTurns);
         }
     }
-    
+   
     preUpdate(time, delta)
     {
         // Actualizar la barra de vida de alegria para que este constantemente con la vida actual del personaje
@@ -65,10 +70,22 @@ export default class Ira extends Character
         return this.skills;
     }
     doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
-	{
-		enemy.takeDamage(this.BasicAttack());
-	}
+    {
+        enemy.takeDamage(this.BasicAttack());
+    }
     playIdle(){
         this.play('ira_idle');
+    }
+
+    invocationDmgBuffOn()
+    {
+        this.invocationDmgBuff = true;
+        this.invocationDmgBuffIncr = 1.07;
+    }
+
+    speedIncrBuffOn()
+    {
+        this.speedBuff = false;
+        this.speedBuffIncr = 1.03;
     }
 }

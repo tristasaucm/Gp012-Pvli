@@ -264,7 +264,11 @@ class PanelManager{
             imagenes.push(objectNameText);
             imagenes.push(container);
             //Añadimos el boton de soltar que destruye el objeto
-            let botondeleteobjeto = this.scene.add.text(200+i*120, 550 ,"soltar", 
+            let texto = "Soltar";
+            if(battle){
+                texto = "Usar"
+            }
+            let botondeleteobjeto = this.scene.add.text(200+i*120, 550 ,texto, 
             {
                 fontSize: "32px",
                 color: "#ffffff",
@@ -300,6 +304,7 @@ class PanelManager{
                 //Destruimos las cosas 
                 if(battle){
                 hud.enableSkillButtons(combatManager.charactersQueue[0]);
+                //Usamos el objeto
                 }
                 this.botonReturnMenu.destroy();
                 this.botonReturnPartida.destroy();
@@ -308,6 +313,7 @@ class PanelManager{
                 imagenes.forEach(objeto=>{
                     objeto.destroy();
                 });
+                
             });
             imagenes.push(objeto);
             imagenes.push(botondeleteobjeto);

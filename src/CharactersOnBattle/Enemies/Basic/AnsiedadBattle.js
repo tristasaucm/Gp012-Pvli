@@ -1,4 +1,5 @@
 import Character from '../../Character.js';
+import {combatManager} from '../../../Managers/CombatManager.js';
 /**
  * Clase que representa un enemigo goblin
  * @extends Character
@@ -23,15 +24,22 @@ export default class AnsiedadBattle extends Character
         let healed = false;
         let i = 0;
 
-        while (i < enemiesQueue.length && !healed)
-        {
-            if (!enemiesQueue[i].getIsFullHealth())
+        this.once('animationcomplete', () =>
+		{
+            this.play(this.idleAnim);
+			this.idleAnim;
+            while (i < enemiesQueue.length && !healed)
             {
-                enemiesQueue[i].gainHealthFlat(this.healing)
-                healed = true;
+                if (!enemiesQueue[i].getIsFullHealth())
+                {
+                    enemiesQueue[i].gainHealthFlat(this.healing)
+                    healed = true;
+                }
+                else i++;
             }
-            else i++;
-        }
+            combatManager.nextCharactersTurn();
+		});
+		this.play(this.attackAnim);
 	}
     RandomNumber(min, max)
     {

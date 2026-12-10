@@ -57,8 +57,8 @@ export default class Alegria extends Character
                     this.play(this.idleAnim);
                     enemy.takeDamage(this.Attack);
                     this.scene.sound.play('pistola');
-                    combatManager.nextCharactersTurn();
-                    hud.gainCrazinessPercentage(10);			
+                    hud.gainCrazinessPercentage(10);	
+                    combatManager.nextCharactersTurn();		
                 });
                 this.play(this.attackAnim);
             },
@@ -66,14 +66,20 @@ export default class Alegria extends Character
         
         else
         {
-            scene.enemiesQueue.forEach(enemy =>
+            this.once('animationcomplete', () =>
             {
-                enemy.takeDamage(this.Attack);
-            },
-            scene.emotionsQueue);
-
-            combatManager.nextCharactersTurn();
-            hud.gainCrazinessPercentage(20);
+                this.play(this.idleAnim);
+                scene.enemiesQueue.forEach(enemy =>
+                {
+                    enemy.takeDamage(this.Attack);
+                },
+                scene.emotionsQueue);
+                hud.gainCrazinessPercentage(20);
+                this.scene.sound.play('pistola');
+                hud.gainCrazinessPercentage(10);
+                combatManager.nextCharactersTurn();					
+            });
+            this.play(this.attackAnim);
         }
     }
     // Cura a un aliado y elimina los estados negativos que tenga. (Sube la barra de “locura”)
@@ -85,29 +91,46 @@ export default class Alegria extends Character
             {
                 this.healAlly(ally);
                 this.play(this.idleAnim);
+                combatManager.nextCharactersTurn();	
             });
             this.play(this.habilidadAnim);
         },
         scene.emotionsQueue);
-        else scene.emotionsQueue.forEach(ally =>
+        else 
+        {
+            this.once('animationcomplete', () =>
             {
-                this.healAlly(ally);
-            },
-            scene.emotionsQueue);
-
+                scene.emotionsQueue.forEach(ally =>
+                {
+                    this.healAlly(ally);
+                },
+                scene.emotionsQueue);
+                this.play(this.idleAnim);
+                combatManager.nextCharactersTurn();		
+            });
+            this.play(this.habilidadAnim);
+        }
         if (this.healDmgBuff) scene.enemiesQueue[this.RandomNumber(0, enemiesQueue.length - 1)].takeDamage(this.healing / 2);
     }
     // Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen.  (Sube la barra de “locura”)
     Ultimate(scene)
     {
-        this.felicidad = new State('Felicidad', 'Attack', 50, 3);
-        scene.emotionsQueue.forEach(emotion => {
-            emotion.setAV(0);
-            emotion.addPositiveState(this.felicidad);
-        });
+        this.once('animationcomplete', () =>
+        {
+            this.play(this.idleAnim);
+            this.felicidad = new State('Felicidad', 'Attack', 50, 3);
+            scene.emotionsQueue.forEach(emotion => {
+                emotion.setAVto0();
+                emotion.addPositiveState(this.felicidad);
+            });
+            combatManager.resortCharactersQueue();
 
-        if (!this.ultBuff || !this.ultBuffTurn === 0) combatManager.nextCharactersTurn();
-        else if (this.ultBuff) this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
+            if (!this.ultBuff || !this.ultBuffTurn === 0);
+            else if (this.ultBuff) this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;	
+
+            combatManager.nextCharactersTurn();		
+        });
+        this.play(this.habilidadAnim);
     }
     preUpdate(time, delta)
     {
@@ -164,7 +187,6 @@ export default class Alegria extends Character
         if (this.alternateHealBuff) this.alternateHeal = -(this.alternateHeal - 1);
 
         ally.removeAllNegativeState();
-        combatManager.nextCharactersTurn();
         hud.loseCraizinessPercentage(20);
     }
 }

@@ -416,6 +416,10 @@ preUpdate(time, delta)
         this.actionValue += amount;
         if(this.actionValue < 0) this.actionValue = 0;
     }
+    setAVto0()
+    {
+        this.actionValue = 0;
+    }
     getactionsThisBattle()
     {
         return this.actionsThisBattle;

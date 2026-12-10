@@ -53,9 +53,8 @@ export default class Tristeza extends Character
                     {
                         enemy.takeDamage(this.Attack);
                     }
-                    combatManager.nextCharactersTurn();
                     this.scene.sound.play('escopeta');
-
+                    combatManager.nextCharactersTurn();		
                 });
                 this.play(this.attackAnim);
             },
@@ -65,44 +64,56 @@ export default class Tristeza extends Character
     {
         combatManager.chooseTarget(enemy => 
         {
-            let enemyDepression = enemy.findNegativeState('Depression');
-            if (enemyDepression) enemyDepression.modifyDuration(2);
-            else
+            this.once('animationcomplete', () =>
             {
-                const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
-                2 + this.depressionCurrentTurnsBuff, false);
+                this.play(this.idleAnim);
 
-                enemy.addNegativeState(depression);
-            }
-            combatManager.nextCharactersTurn();
+                let enemyDepression = enemy.findNegativeState('Depression');
+                if (enemyDepression) enemyDepression.modifyDuration(2);
+                else
+                {
+                    const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                    2 + this.depressionCurrentTurnsBuff, false);
+
+                    enemy.addNegativeState(depression);
+                }
+                combatManager.nextCharactersTurn();		
+
+            });
+            this.play(this.attackAnim);
         }, scene.enemiesQueue);
     }
     Ultimate(scene)
     {
         scene.enemiesQueue.forEach(enemy => {
-            let enemyDepression = enemy.findNegativeState('Depression');
-            if (enemyDepression)
+            this.once('animationcomplete', () =>
             {
-                enemyDepression.modifyDuration(2);
-                enemy.takeDamage(this.Attack * 2);
-
-                if (this.ultBuff)
+                this.play(this.idleAnim);
+                let enemyDepression = enemy.findNegativeState('Depression');
+                if (enemyDepression)
                 {
-                    if (this.ultBuffTurn === 0)
+                    enemyDepression.modifyDuration(2);
+                    enemy.takeDamage(this.Attack * 2);
+
+                    if (this.ultBuff)
                     {
-                        scene.enemiesQueue.forEach(enemy1 => {
-                        enemy1.takeDamage(this.Attack);
-                        })
+                        if (this.ultBuffTurn === 0)
+                        {
+                            scene.enemiesQueue.forEach(enemy1 => {
+                            enemy1.takeDamage(this.Attack);
+                            })
+                        }
+                        else this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
                     }
-                    else this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
                 }
-            }
-            else
-            {
-                const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff, 2, false);
-                enemy.addNegativeState(depression);
-            }
-            combatManager.nextCharactersTurn();
+                else
+                {
+                    const depression = new State('Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff, 2, false);
+                    enemy.addNegativeState(depression);	
+                }
+                combatManager.nextCharactersTurn();		
+            });
+            this.play(this.attackAnim);
         })
     }
     preUpdate(time, delta)

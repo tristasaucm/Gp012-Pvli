@@ -76,24 +76,30 @@ preUpdate(time, delta)
     // Pierde vida en relación a un porcentaje
     takeDamagePercentage (damage)
     {
-        this.Health -= this.Health * damage/100;
-        
-        if (this.Health < 0) this.Health = 0;
+        if (!this.protected)
+        {
+            this.Health -= this.Health * damage/100;
+
+            if (this.Health < 0) this.Health = 0;
+        }
     }
     // Pierde vida en relación a una cantidad fija
     takeDamage (damage)
     {
-        this.scene.tweens.add
-        ({
-            targets: this.Health,
-            Value:this.Health -=damage ,
-            alpha: 255,
-            duration: 300,
-        });
-        //this.Health -= damage;
-        this.showDamage(damage);
+        if (!this.protected)
+        {
+            this.scene.tweens.add
+            ({
+                targets: this.Health,
+                Value:this.Health -=damage ,
+                alpha: 255,
+                duration: 300,
+            });
+            //this.Health -= damage;
+            this.showDamage(damage);
 
-        if (this.Health < 0) this.Health = 0;
+            if (this.Health < 0) this.Health = 0;
+        }
     }
     // El personaje se pone de un color por un instante al recibir daño
     flashColor(colorV) 
@@ -571,7 +577,7 @@ preUpdate(time, delta)
     {
         this.positiveQueue.forEach(positiveState =>
         {
-            if(!positiveState.isApplied() && positiveState.isOnTurnEnd())
+            if (!positiveState.isApplied() && positiveState.isOnTurnEnd())
             {
                 this['apply${positiveState.ID}'](positiveState);
                 positiveState.modifyDuration(-1);
@@ -585,7 +591,7 @@ preUpdate(time, delta)
         });
         this.negativeQueue.forEach(negativeState =>
         {
-            if(!negativeState.isOnTurnEnd() && !negativeState.isApplied())
+            if (!negativeState.isOnTurnEnd() && !negativeState.isApplied())
             {
                 this['apply${negativeState.ID}'](negativeState);
                 negativeState.modifyDuration(-1);

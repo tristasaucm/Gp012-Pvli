@@ -26,7 +26,9 @@ export default class Character extends Phaser.GameObjects.Sprite
      * @param {number} negativeQueue - Array de estados negativos/debuffs
      * @param {number} actionsThisBattle - Nº de veces que ha actuado en el combate actual
      * @param {number} startQueueIndex - Indice inicial en el array de personajes (para saber cual es su barra de vida)
-     * @param {number} codedType - Tipo de enemigo codificado: 0-alegria, 1-ansiedad, 2-trauma, etc.
+     * @param {number} codedType - Tipo de enemigo codificado: 
+     *                             0-alegria, 1-tristeza, 2-miedo, 3-ira, 4-ansiedad, 5-trauma, 6-pesadilla,                          
+     *                             7-auravisual, 8-estres, 9-anorexia(Boss1), 10-bipolaridad, 11-psicosis
 	 */
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index, CodedType)
     {

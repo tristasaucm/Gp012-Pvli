@@ -1,31 +1,31 @@
 # Assets
 
 # Fondos
-ChatGpt
-
+- ChatGpt
+- Tristan
+- Gabriel
 ## Personajes
 
-## Alegria
-Zimin
-
+## Emociones 
+- Zimin
 ## Enemigos
 
-## Aura Visual
+### Aura Visual
 MonoPixelArt
 
 - https://monopixelart.itch.io/golems-pack
 
-## Trauma
+### Trauma
 RVROS
 
 - https://rvros.itch.io/animated-pixel-oculothorax
 
-## Pesadilla
+### Pesadilla
 MONOPIXELART
 
 - https://monopixelart.itch.io/dark-fantasy-enemies-asset-pack
 
-## Ansiedad
+### Ansiedad
 RVROS
 
 - https://rvros.itch.io/animated-pixel-oculothorax
@@ -35,7 +35,15 @@ Clembod
 
 - Itch.io: https://clembod.itch.io
 
+## Boss 2
+chierit
 
+- https://chierit.itch.io/boss-demon-slime
+
+## Boss 3
+chierit
+
+- https://chierit.itch.io/boss-frost-guardian
 ## UI
 Lone_Ghost
 
@@ -44,3 +52,5 @@ Lone_Ghost
 Grabriel
 
 Tristán
+
+Zimin

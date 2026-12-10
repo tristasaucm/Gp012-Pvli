@@ -62,6 +62,9 @@ class CombatManager{
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
 	    });
+		hud.changeChangeButtonFunction(() => { 
+	        
+	    });
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()

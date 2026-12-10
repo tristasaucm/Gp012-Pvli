@@ -145,6 +145,13 @@ class Hud{
             callback();
         });
     }
+    changeChangeButtonFunction(callback) 
+    {
+        this.botonCambio.once("pointerdown", () => {
+            this.botonCambio.setTint(0x42F73B);
+            callback();
+        });
+    }
     enableSkillButtons(character)
     {
         this.updateButtonColors(this.rellenosBotones[character.getCodedType()]);

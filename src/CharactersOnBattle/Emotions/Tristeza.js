@@ -54,6 +54,7 @@ export default class Tristeza extends Character
                         enemy.takeDamage(this.Attack);
                     }
                     combatManager.nextCharactersTurn();
+                    this.scene.sound.play('escopeta');
                 });
                 this.play(this.attackAnim);
             },

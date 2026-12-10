@@ -1,6 +1,7 @@
 import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.js';
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import PesadillaBattle from '../CharactersOnBattle/Enemies/Basic/PesadillaBattle.js';
+import Anorexia from '../CharactersOnBattle/Enemies/Bosses/Anorexia.js'
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';

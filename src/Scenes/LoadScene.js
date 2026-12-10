@@ -142,7 +142,11 @@ export default class load extends Phaser.Scene {
         // JSON
         this.load.json('modsconfig', 'data/mods.json');
         this.load.json('objsconfig', 'data/objects.json');
-        
+        //---Sonidos---
+        this.load.audio('pistola', 'assets/Sounds/Pistola.mp3');
+        this.load.audio('escopeta', 'assets/Sounds/Escopeta.mp3');
+        this.load.audio('granada', 'assets/Sounds/Granada.mp3');
+        this.load.audio('misil', 'assets/Sounds/Misil.mp3');
     }
     create()
     { //Aqui se crean las animaciones

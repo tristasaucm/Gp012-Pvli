@@ -52,8 +52,9 @@ export default class Alegria extends Character
                 {
                     this.play(this.idleAnim);
                     enemy.takeDamage(this.Attack);
+                    this.scene.sound.play('pistola');
                     combatManager.nextCharactersTurn();
-                    hud.gainCrazinessPercentage(20);			
+                    hud.gainCrazinessPercentage(10);			
                 });
                 this.play(this.attackAnim);
             },

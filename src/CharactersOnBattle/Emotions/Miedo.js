@@ -74,7 +74,8 @@ export default class Miedo extends Character
         else if (this.valentiaMissBuff && cargasValentiaIni === 1) this.attackBuff = 1.5;
         else this.attackBuff = 1;
             combatManager.nextCharactersTurn();
-            hud.gainCrazinessPercentage(20);			
+            hud.gainCrazinessPercentage(20);	
+        this.scene.sound.play('granada');		
         });
         this.play(this.attackAnim);
     }

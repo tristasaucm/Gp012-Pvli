@@ -79,8 +79,8 @@ class GameManager
 
         // Creamos la emocion elegida
         if (emotion === "Alegria"){
-            this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Alegria(scene, 'alegria', 1, 30, 100, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 1, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[0] = true;
         }
@@ -197,9 +197,7 @@ class GameManager
             newEmotion.Attack = this.emotionsAliveQueue[i].Attack;
             newEmotion.Speed = this.emotionsAliveQueue[i].Speed;
             newEmotion.actionValue = this.emotionsAliveQueue[i].actionValue;
-
-            // Posicionamos las emociones
-            newEmotion.setPosition(100 + 150*i, 350);
+  
             returnQueue.push(newEmotion)
         }
         return returnQueue;

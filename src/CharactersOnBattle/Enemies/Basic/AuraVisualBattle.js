@@ -23,11 +23,10 @@ export default class AuraVisualBattle extends Character
 
         if (random < probGolpe)
         {
-            scene.emotionsQueue.forEach(emotion => {
+            emotionsQueue.forEach(emotion => {
                 emotion.takeDamage(this.Attack);
             })
         }
-        combatManager.nextCharactersTurn();
 	}
     RandomNumber(min, max)
     {

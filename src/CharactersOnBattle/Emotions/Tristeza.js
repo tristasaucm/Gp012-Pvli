@@ -1,4 +1,5 @@
 import Character from '../Character.js';
+import State from '../../State.js';
 import {combatManager} from '../../Managers/CombatManager.js';
 import {hud} from '../../Hud.js';
 /**

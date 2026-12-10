@@ -29,13 +29,7 @@ class CombatManager{
 			console.log ("[TURNO ENEMIGO]");
 
 			hud.disableSkillButtons();
-			this.charactersQueue[0].once('animationcomplete', () =>
-			{
-				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);	// Volver a idle según el enemigo
-				this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
-				this.nextCharactersTurn();	// Avanzar el turno después
-			});
-			this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
+			this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
 		}
 		else
 		{

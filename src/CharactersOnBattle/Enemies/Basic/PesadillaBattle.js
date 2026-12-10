@@ -1,4 +1,5 @@
 import Character from '../../Character.js';
+import {combatManager} from '../../../Managers/CombatManager.js';
 /**
  * Clase que representa un enemigo goblin
  * @extends Character
@@ -18,7 +19,13 @@ export default class PesadillaBattle extends Character
     }
     action(emotionsQueue, enemiesQueue)  // Método auxiliar para comprobar que la lógica de aVs funciona
 	{
-        emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].takeDamage(this.Attack);
+        this.once('animationcomplete', () =>
+		{
+            this.play(this.idleAnim);
+            emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].takeDamage(this.Attack);
+            combatManager.nextCharactersTurn();
+		});
+		this.play(this.attackAnim);
 	}
     preUpdate(time, delta)
     {

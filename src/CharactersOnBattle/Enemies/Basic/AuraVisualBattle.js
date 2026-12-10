@@ -1,4 +1,5 @@
 import Character from '../../Character.js';
+import {combatManager} from '../../../Managers/CombatManager.js';
 /**
  * Clase que representa un enemigo goblin
  * @extends Character
@@ -21,12 +22,21 @@ export default class AuraVisualBattle extends Character
         let probGolpe = 6;
         let random = this.RandomNumber(1, 6);
 
-        if (random < probGolpe)
-        {
-            emotionsQueue.forEach(emotion => {
-                emotion.takeDamage(this.Attack);
-            })
-        }
+        this.once('animationcomplete', () =>
+		{
+            this.play(this.idleAnim);
+            
+            if (random < probGolpe)
+            {
+                emotionsQueue.forEach(emotion => {
+                    emotion.takeDamage(this.Attack);
+                })
+            }
+            else this.showMiss();
+
+            combatManager.nextCharactersTurn();
+		});
+		this.play(this.attackAnim);
 	}
     RandomNumber(min, max)
     {

@@ -159,6 +159,22 @@ class CombatManager{
 			}if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
 		}
 		Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
+
+		/*this.charactersQueue.sort((a, b) => 
+		{
+			if (a.getCurrentAV() != b.getCurrentAV())
+				return a.getCurrentAV() - b.getCurrentAV();
+
+			if (a.getCurrentSpeed() != b.getCurrentSpeed())
+				return b.getCurrentSpeed() - a.getCurrentSpeed();
+
+			if (a.isEnemy() != b.isEnemy())
+			{
+				if (a.isEnemy() == true) return -1;
+				else return 1;
+			}
+			return a.getactionsThisBattle() - b.getactionsThisBattle();
+    	});*/
 	}
 	chooseTarget(callback, type)
 	{

@@ -123,8 +123,6 @@ export default class Alegria extends Character
                 emotion.setAVto0();
                 emotion.addPositiveState(this.felicidad);
             });
-            combatManager.resortCharactersQueue();
-
             if (!this.ultBuff || !this.ultBuffTurn === 0);
             else if (this.ultBuff) this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;	
 

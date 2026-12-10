@@ -105,14 +105,14 @@ class PanelManager{
         
         //Añadimos los huecos del inventario 
         let imagenes = panelManager.addInventory(battle);
-        let panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
-        let texto=  this.scene.add.text(400, 225 ,"Pausa", 
+        this.panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
+        this.texto=  this.scene.add.text(400, 225 ,"Pausa", 
         {
             fontSize: "64px",
             color: "#5f0000",
             fontStyle: 'bold'
         }).setOrigin(0.5,0.5).setScrollFactor(0, 0);
-        let botonReturnMenu = this.scene.add.text(400, 300 ,"MENU", 
+        this.botonReturnMenu = this.scene.add.text(400, 300 ,"MENU", 
         {
             fontSize: "32px",
             color: "#ffffff",
@@ -120,32 +120,32 @@ class PanelManager{
             padding: { x: 20, y: 10 },
             fontStyle: 'bold'
         });
-        botonReturnMenu.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        botonReturnMenu.setInteractive({ useHandCursor: true })
-        botonReturnMenu.on("pointerover",()=>{ 
-            botonReturnMenu.setStyle({ backgroundColor: "#4488dd" });
+        this.botonReturnMenu.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
+        this.botonReturnMenu.setInteractive({ useHandCursor: true })
+        this.botonReturnMenu.on("pointerover",()=>{ 
+            this.botonReturnMenu.setStyle({ backgroundColor: "#4488dd" });
             this.scene.tweens.add
             ({
-                targets: botonReturnMenu,
+                targets: this.botonReturnMenu,
                 scale: 1,
                 alpha: 255,
                 duration: 100,
             });
         });
-        botonReturnMenu.on("pointerout",()=>{ 
-            botonReturnMenu.setStyle({ backgroundColor: "#2266aa" });
+        this.botonReturnMenu.on("pointerout",()=>{ 
+            this.botonReturnMenu.setStyle({ backgroundColor: "#2266aa" });
              this.scene.tweens.add
             ({
-                targets: botonReturnMenu,
+                targets: this.botonReturnMenu,
                 scale: 0.8,
                 alpha: 255,
                 duration: 100,
             });
         });
-        botonReturnMenu.on("pointerdown",()=>{
+        this.botonReturnMenu.on("pointerdown",()=>{
             this.scene.scene.start("menu");
         });
-        let botonReturnPartida = this.scene.add.text(400, 375 ,"Volver", 
+        this.botonReturnPartida = this.scene.add.text(400, 375 ,"Volver", 
         {
             fontSize: "32px",
             color: "#ffffff",
@@ -153,36 +153,36 @@ class PanelManager{
             padding: { x: 20, y: 10 },
             fontStyle: 'bold'
         });
-        botonReturnPartida.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        botonReturnPartida.setInteractive({ useHandCursor: true })
-        botonReturnPartida.on("pointerover",()=>{ 
-            botonReturnPartida.setStyle({ backgroundColor: "#4488dd" });
+        this.botonReturnPartida.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
+        this.botonReturnPartida.setInteractive({ useHandCursor: true })
+        this.botonReturnPartida.on("pointerover",()=>{ 
+            this.botonReturnPartida.setStyle({ backgroundColor: "#4488dd" });
              this.scene.tweens.add
             ({
-                targets: botonReturnPartida,
+                targets: this.botonReturnPartida,
                 scale: 1,
                 alpha: 255,
                 duration: 100,
             });
         });
-        botonReturnPartida.on("pointerout",()=>{ 
-            botonReturnPartida.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
+        this.botonReturnPartida.on("pointerout",()=>{ 
+            this.botonReturnPartida.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
             this.scene.tweens.add
             ({
-                targets: botonReturnPartida,
+                targets: this.botonReturnPartida,
                 scale: 0.8,
                 alpha: 255,
                 duration: 100,
             });
         });
-        botonReturnPartida.on("pointerdown",()=>{
+        this.botonReturnPartida.on("pointerdown",()=>{
             if(battle){
             hud.enableSkillButtons(combatManager.charactersQueue[0]);
             }
-            botonReturnMenu.destroy();
-            botonReturnPartida.destroy();
-            panel.destroy();
-            texto.destroy();
+            this.botonReturnMenu.destroy();
+            this.botonReturnPartida.destroy();
+            this.panel.destroy();
+            this.texto.destroy();
             imagenes.forEach(objeto=>{
                 objeto.destroy();
             });
@@ -301,10 +301,10 @@ class PanelManager{
                 if(battle){
                 hud.enableSkillButtons(combatManager.charactersQueue[0]);
                 }
-                botonReturnMenu.destroy();
-                botonReturnPartida.destroy();
-                panel.destroy();
-                texto.destroy();
+                this.botonReturnMenu.destroy();
+                this.botonReturnPartida.destroy();
+                this.panel.destroy();
+                this.texto.destroy();
                 imagenes.forEach(objeto=>{
                     objeto.destroy();
                 });

@@ -159,23 +159,10 @@ class CombatManager{
 								if (coinflip < 0.5) found = true; 
 							}
 						}
-
 						else found = true;
-					}
-
-					else if (!act.isEnemy())  // Si 'first' no es 'Enemy' tiene que ser 'Alegria' (próximamente 'Emotion' o algo así)...
-					{
-						if (first.getactionsThisBattle() < act.getactionsThisBattle()) found = true;  // Compara nº de acciones en este combate...
-						else if (first.getactionsThisBattle() == act.getactionsThisBattle())
-						{
-							let coinflip = this.rndPerc.frac();  // Si TODO coincide, "tira una moneda"
-							if (coinflip < 0.5) found = true;  // Si sale menos de 0,5 (se podría poner al revés), 'first' gana la prioridad
-						}
-					}
+                    }
 				}
-			}
-
-			if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
+			}if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
 		}
 		Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
 	}

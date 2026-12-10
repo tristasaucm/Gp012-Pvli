@@ -45,7 +45,7 @@ class PanelManager{
             botonReturnMenu.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
         });
         botonReturnMenu.on("pointerdown",()=>{
-            this.scene.start("menu");
+            this.scene.scene.start("menu");
         });
 
         let botonReturnDungeon = this.scene.add.text(325, 350 ,"Avanzar", 

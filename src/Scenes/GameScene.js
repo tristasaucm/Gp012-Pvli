@@ -2,6 +2,7 @@ import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.j
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import PesadillaBattle from '../CharactersOnBattle/Enemies/Basic/PesadillaBattle.js';
 import AuraVisualBattle from '../CharactersOnBattle/Enemies/Basic/AuraVisualBattle.js';
+import Anorexia from '../CharactersOnBattle/Enemies/Bosses/Anorexia.js'
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
@@ -131,10 +132,17 @@ createEnemies(amount)
         }
         rnd = Math.floor(Math.random() * 3);
     }
+     if(this.emotionsQueue.length < 2){
+        this.enemiesQueue[0].setPosition(600, 300);
+        this.enemiesQueue[1].setPosition(700, 340);
+     }
+     else{
+        this.enemiesQueue[0].setPosition(600, 300);
+        this.enemiesQueue[1].setPosition(700, 340);
+        this.enemiesQueue[2].setPosition(550, 380);
+     }
     
-    this.enemiesQueue[0].setPosition(600, 300);
-    this.enemiesQueue[1].setPosition(700, 340);
-    this.enemiesQueue[2].setPosition(550, 380);
+    
 
     this.storedEnemiesQueue.forEach(enemy => 
     {

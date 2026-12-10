@@ -83,7 +83,8 @@ export default class Miedo extends Character
                 this.showMiss();
             }
             combatManager.nextCharactersTurn();
-            hud.gainCrazinessPercentage(20);			
+            hud.gainCrazinessPercentage(20);	
+        this.scene.sound.play('granada');		
         });
         this.play(this.attackAnim);
     }

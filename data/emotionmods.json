@@ -6,17 +6,17 @@
             "def": "Las cargas de valentía reducen el fallo en un 33%"
         },
         {
-            "methodName": "setValentiaDmgBuffOn",
+            "methodName": "valentiaDmgBuffOn",
             "name": "Golpe valiente",
             "def": "Al acertar con valentía haces un 10% más de daño."
         },
         {
-            "methodName": "setValentiaMissBuffOn",
+            "methodName": "valentiaMissBuffOn",
             "name": "Represalia",
             "def": "Si fallas con 1 carga de valentía tu próximo ataque hace un 50% más de daño."
         },
         {
-            "methodName": "setUltBuffOn",
+            "methodName": "ultBuffOn",
             "name": "Reserva de valor",
             "def": "Cada 2 usos de definitiva, si se ejecuta sin 2 cargas de valentía, recibe 3 (stackeables hasta 4)."
         }
@@ -38,41 +38,36 @@
             "def": "Cada vez que se le aplica la depresión a un enemigo, se le suman 2 turnos en vez de 1."
         },
         {
-            "methodName": "setUltBuffOn",
+            "methodName": "ultBuffOn",
             "name": "Contagio",
             "def": "Cada 2 ultis, se aplica el daño en área del ataque básico a aquellos enemigos que ya tengan depresión."
         }
     ],
     "alegria": [
         {
-            "methodName": "alternatingHealBonus",
+            "methodName": "healAlterningBuffOn",
             "name": "Euforia compartida",
             "def": "Cura un 15% más a sus aliados y un 10% a sí mismo, que se alterna cada turno."
         },
         {
-            "methodName": "increaseHealTargets",
+            "methodName": "doubleHealBuffOn",
             "name": "Doble sonrisa",
             "def": "Puede curar a 2 aliados."
         },
         {
-            "methodName": "reflectHealAsDamage",
+            "methodName": "healDmgBuffOn",
             "name": "Brillo cegador",
             "def": "La mitad de la vida que cura es devuelta como daño al enemigo en frente del curado."
         },
         {
-            "methodName": "enableAoeDamage",
+            "methodName": "aOEDmgBuffOn",
             "name": "Onda expansiva",
             "def": "Aplica daño en área."
         },
         {
-            "methodName": "extraActionOnUlt",
+            "methodName": "ultBuffOn",
             "name": "Frenesí",
             "def": "Cada 2 ultis, puede volver a hacer una acción en ese mismo turno."
-        },
-        {
-            "methodName": "healDamageBuffOption",
-            "name": "Motivación",
-            "def": "La habilidad, además de curar, tiene opción de boostear el daño del aliado en un 10% durante los próximos 2 turnos."
         }
     ],
     "ira": [

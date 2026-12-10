@@ -1,159 +1,159 @@
 {
   "buffs": [
     {
-      "methodName": "gainDamagePercentage",
+      "methodName": "modifyAttackPerc",
       "character": "ira",
       "name": "euforia desatada",
-      "def": "aumenta el ataque de Ira un 40%",
+      "def": "aumenta el ataque de Ira un 40% durante 2 combates",
       "flat": false,
-      "amount": 40,
-      "duration": 1
+      "amount": 1.4,
+      "duration": 2
     },
     {
-      "methodName": "setAV",
+      "methodName": "modifySpeedFlat",
       "character": "miedo",
       "name": "impulso sinaptico",
-      "def": "adelanta el turno de Miedo reduciendo su Action Value en 30 puntos",
+      "def": "aumenta la velocidad de Miedo en 20 puntos durante 3 combates",
       "flat": true,
-      "amount": -30,
-      "duration": 1
+      "amount": 20,
+      "duration": 3
     },
     {
-      "methodName": "loseCraizinessPercentage",
+      "methodName": "AddCraiziness",
       "character": null,
       "name": "serenidad limbica",
       "def": "reduce la barra de locura un 20%",
       "flat": false,
-      "amount": 20,
-      "duration": 1
+      "amount": -20,
+      "duration": -1
     },
     {
-      "methodName": "gainDamagePercentage",
+      "methodName": "modifyDamage",
       "character": "alegria",
       "name": "claridad mental",
-      "def": "aumenta el ataque de Alegria un 25%",
+      "def": "aumenta el daño de Alegria un 25% durante 3 combates",
       "flat": false,
-      "amount": 25,
-      "duration": 1
+      "amount": 1.25,
+      "duration": 3
     }
   ],
   "nerfs": [
     {
-      "methodName": "loseDamagePercentage",
+      "methodName": "modifyAttackPerc",
       "character": "alegria",
       "name": "sindrome del impostor",
-      "def": "reduce el ataque de Alegria un 30%",
+      "def": "reduce el ataque de Alegria un 30% durante 2 combates",
       "flat": false,
-      "amount": 30,
-      "duration": 1
+      "amount": 0.7,
+      "duration": 2
     },
     {
-      "methodName": "setAV",
+      "methodName": "modifySpeedPerc",
       "character": "tristeza",
       "name": "paralisis por analisis",
-      "def": "retrasa a Tristeza sumando 40 puntos de Action Value",
-      "flat": true,
-      "amount": 40,
-      "duration": 1
+      "def": "reduce la velocidad de Tristeza un 25% durante 2 combates",
+      "flat": false,
+      "amount": 0.75,
+      "duration": 2
     },
     {
-      "methodName": "gainCrazinessPercentage",
+      "methodName": "AddCraiziness",
       "character": null,
       "name": "susurros internos",
       "def": "aumenta la barra de locura un 15%",
       "flat": false,
       "amount": 15,
-      "duration": 1
+      "duration": -1
     },
     {
-      "methodName": "loseDamagePercentage",
+      "methodName": "modifyDamage",
       "character": "miedo",
       "name": "niebla mental",
-      "def": "reduce el ataque de Miedo un 20%",
+      "def": "reduce el daño de Miedo un 20% durante 3 combates",
       "flat": false,
-      "amount": 20,
-      "duration": 1
+      "amount": 0.8,
+      "duration": 3
     }
   ],
   "hybrids": {
     "normal": [
       {
         "name": "brote maniaco",
-        "def": "aumenta el ataque de Ira un 60% pero sube la locura un 20%",
+        "def": "aumenta el ataque de Ira un 60% durante 2 combates pero sube la locura un 20%",
         "effects": [
           {
-            "methodName": "gainDamagePercentage",
+            "methodName": "modifyAttackPerc",
             "character": "ira",
             "flat": false,
-            "amount": 60,
-            "duration": 1
+            "amount": 1.6,
+            "duration": 2
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 20,
-            "duration": 1
+            "duration": -1
           }
         ]
       },
       {
         "name": "espiral de ansiedad",
-        "def": "adelanta el Action Value de Miedo en 45 puntos pero reduce su ataque un 25%",
+        "def": "aumenta la velocidad de Miedo en 25 puntos durante 3 combates pero reduce su ataque un 25% durante 2 combates",
         "effects": [
           {
-            "methodName": "setAV",
+            "methodName": "modifySpeedFlat",
             "character": "miedo",
             "flat": true,
-            "amount": -45,
-            "duration": 1
+            "amount": 25,
+            "duration": 3
           },
           {
-            "methodName": "loseDamagePercentage",
+            "methodName": "modifyAttackPerc",
             "character": "miedo",
             "flat": false,
-            "amount": 25,
-            "duration": 1
+            "amount": 0.75,
+            "duration": 2
           }
         ]
       },
       {
         "name": "rabia reprimida",
-        "def": "duplica el ataque de Ira pero sufre 35 puntos de daño directo",
+        "def": "duplica el daño de Ira durante 2 combates pero pierde 35 puntos de vida",
         "effects": [
           {
-            "methodName": "gainDamagePercentage",
+            "methodName": "modifyDamage",
             "character": "ira",
             "flat": false,
-            "amount": 100,
-            "duration": 1
+            "amount": 2.0,
+            "duration": 2
           },
           {
-            "methodName": "takeDamage",
+            "methodName": "modifyHealthFlat",
             "character": "ira",
             "flat": true,
-            "amount": 35,
-            "duration": 1
+            "amount": -35,
+            "duration": -1
           }
         ]
       },
       {
         "name": "hiperfoco obsesivo",
-        "def": "aumenta el ataque de Tristeza un 50% pero retrasa su Action Value en 30 puntos",
+        "def": "aumenta el ataque de Tristeza un 50% pero aumenta el daño que recibe un 25% durante 2 combates",
         "effects": [
           {
-            "methodName": "gainDamagePercentage",
+            "methodName": "modifyAttackPerc",
             "character": "tristeza",
             "flat": false,
-            "amount": 50,
-            "duration": 1
+            "amount": 1.5,
+            "duration": 2
           },
           {
-            "methodName": "setAV",
+            "methodName": "modifyDamageReceived",
             "character": "tristeza",
-            "flat": true,
-            "amount": 30,
-            "duration": 1
+            "flat": false,
+            "amount": 1.25,
+            "duration": 2
           }
         ]
       }
@@ -164,18 +164,18 @@
         "def": "Tristeza recupera un 40% de vida maxima pero aumenta la locura un 25%",
         "effects": [
           {
-            "methodName": "gainHealthPercentage",
+            "methodName": "AddCraiziness",
             "character": "tristeza",
             "flat": false,
             "amount": 40,
-            "duration": 1
+            "duration": -1
           },
           {
             "methodName": "gainCrazinessPercentage",
             "character": null,
             "flat": false,
             "amount": 25,
-            "duration": 1
+            "duration": -1
           }
         ]
       },
@@ -188,14 +188,14 @@
             "character": "alegria",
             "flat": true,
             "amount": 60,
-            "duration": 1
+            "duration": -1
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 20,
-            "duration": 1
+            "duration": -1
           }
         ]
       },
@@ -208,14 +208,14 @@
             "character": "miedo",
             "flat": false,
             "amount": 25,
-            "duration": 1
+            "duration": -1
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 15,
-            "duration": 1
+            "duration": -1
           }
         ]
       },
@@ -228,14 +228,14 @@
             "character": "ira",
             "flat": true,
             "amount": 40,
-            "duration": 1
+            "duration": -1
           },
           {
-            "methodName": "gainCrazinessPercentage",
+            "methodName": "AddCraiziness",
             "character": null,
             "flat": false,
             "amount": 10,
-            "duration": 1
+            "duration": -1
           }
         ]
       }
@@ -243,40 +243,40 @@
   },
   "traps": [
     {
-      "methodName": "takeDamagePercentage",
+      "methodName": "modifyHealthPerc",
       "character": "alegria",
       "name": "pensamiento intrusivo",
-      "def": "inflige un 20% de daño directo a la vida actual de Alegria",
+      "def": "reduce un 20% la vida actual de Alegria",
       "flat": false,
-      "amount": 20,
-      "duration": 1
+      "amount": 0.8,
+      "duration": -1
     },
     {
-      "methodName": "takeDamage",
+      "methodName": "modifyHealthFlat",
       "character": "tristeza",
       "name": "eco del trauma",
-      "def": "Tristeza recibe 30 puntos de daño directo",
+      "def": "Tristeza pierde 30 puntos de vida",
       "flat": true,
-      "amount": 30,
-      "duration": 1
+      "amount": -30,
+      "duration": -1
     },
     {
-      "methodName": "takeDamagePercentage",
+      "methodName": "modifyHealthPerc",
       "character": "ira",
       "name": "espiral autodestructiva",
       "def": "Ira pierde un 30% de su vida actual",
       "flat": false,
-      "amount": 30,
-      "duration": 1
+      "amount": 0.7,
+      "duration": -1
     },
     {
-      "methodName": "takeDamage",
+      "methodName": "modifyHealthFlat",
       "character": "miedo",
       "name": "colapso sinaptico",
-      "def": "Miedo sufre 45 puntos de daño directo",
+      "def": "Miedo pierde 45 puntos de vida",
       "flat": true,
-      "amount": 45,
-      "duration": 1
+      "amount": -45,
+      "duration": -1
     }
   ],
   "nulls": [
@@ -287,7 +287,7 @@
       "def": "sientes una ligera calma, pero no cambia absolutamente nada",
       "flat": true,
       "amount": 0,
-      "duration": 1
+      "duration": -1
     },
     {
       "methodName": "nada",
@@ -296,7 +296,7 @@
       "def": "juras haber pasado por esta sala antes... no ocurre nada",
       "flat": true,
       "amount": 0,
-      "duration": 1
+      "duration": -1
     },
     {
       "methodName": "nada",
@@ -305,7 +305,7 @@
       "def": "ni sientes ni padeces (ningun efecto en combate)",
       "flat": true,
       "amount": 0,
-      "duration": 1
+      "duration": -1
     },
     {
       "methodName": "nada",
@@ -314,7 +314,7 @@
       "def": "pensamientos vacios que no alteran tus emociones",
       "flat": true,
       "amount": 0,
-      "duration": 1
+      "duration": -1
     }
   ]
 }

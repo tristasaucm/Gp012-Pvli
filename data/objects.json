@@ -1,13 +1,11 @@
 {
-    "jar":
-    {
+    "jar": {
         "name": "objeto",
         "def": "Almacena y libera emociones concentradas en momentos críticos"
     },
-    "instant":
-    [
+    "instant": [
         {
-            "methodName": "healPercentage",
+            "methodName": "gainHealthPercentage",
             "name": "Dopamina",
             "def": "Se aplica a una emoción. Restaura un 20% de su vida máxima.",
             "flat": false,
@@ -35,32 +33,20 @@
             "amount": 1
         },
         {
-            "methodName": "doubleNextAccuracy",
-            "name": "Noradrenalina",
-            "def": "Se aplica a una emoción. Duplica sus posibilidades de acertar la próxima acción que realice.",
-            "flat": false,
-            "amount": 100
-        },
-        {
-            "methodName": "increaseNextAoe",
-            "name": "Cortisol",
-            "def": "El próximo ataque de daño directo realizado por una emoción, ve su área de efecto incrementada en 1.",
-            "flat": true,
-            "amount": 1
-        },
-        {
-            "methodName": "reduceEnemyPriority",
-            "name": "Melatonina",
-            "def": "Se aplica a un TIPO de enemigo, y dura hasta el final del combate. Reduce en 1 su prioridad. (Solo se puede usar 1 por combate)",
-            "flat": true,
-            "amount": 1
-        },
-        {
             "methodName": "reduceMadness",
             "name": "Cordura",
             "def": "Baja un 5% la barra de locura.",
             "flat": false,
             "amount": 5
+        },
+        {
+            "methodName": "setAV",
+            "character": "miedo",
+            "name": "Impulso Sináptico",
+            "def": "Adelanta el turno de Miedo reduciendo su Action Value en 30 puntos.",
+            "flat": true,
+            "amount": -30,
+            "duration": 1
         }
     ]
 }

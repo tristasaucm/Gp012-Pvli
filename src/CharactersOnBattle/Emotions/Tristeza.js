@@ -1,3 +1,5 @@
+import State from '../../State.js'
+
 import Character from '../Character.js';
 import State from '../../State.js';
 import {combatManager} from '../../Managers/CombatManager.js';
@@ -27,6 +29,8 @@ export default class Tristeza extends Character
             "Inflige daño a todos los enemigos aplicando “depresión” durante 2 turnos. (Sube la barra de “locura”) aplica depresión a los enemigos que no la tienen y hace el doble de daño a los que ya la tienen"
         ]
 
+        this.depressionEffectBuff = this.depressionMaxTurnsBuff = this.depressionCurrentTurnsBuff = 0;
+
         this.idleAnim = 'tristeza_idle';
         this.attackAnim = 'tristeza_attack';
         this.habilidadAnim = 'tristeza_habilidad';
@@ -38,6 +42,7 @@ export default class Tristeza extends Character
     {
         combatManager.chooseTarget(enemy => 
             {
+                if (enemy.findNegativeState('Depression'))
                 this.once('animationcomplete', () =>
                 {
                     this.play(this.idleAnim);
@@ -61,22 +66,44 @@ export default class Tristeza extends Character
     {
         combatManager.chooseTarget(enemy => 
             {
-                this.depresion = new State('Depresion', 'Attack', 20, 3);
-                enemy.addNegativeState(this.depresion);
+                let enemyDepression = enemy.findNegativeState('Depression');
+                if (enemyDepression) enemyDepression.modifyDuration(2);
+                else
+                {
+                    const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                                                    2 + this.depressionCurrentTurnsBuff, false);
+
+                    enemy.addNegativeState(depression);
+                }
+            },   
                 combatManager.nextCharactersTurn();
-            },
             scene.enemiesQueue);
     }
     Ultimate(scene)
     {
         scene.enemiesQueue.forEach(enemy => {
-            if (enemy.findNegativeState('Depresion'))
+            let enemyDepression = enemy.findNegativeState('Depression');
+            if (enemyDepression)
             {
+                enemyDepression.modifyDuration(2);
                 enemy.takeDamage(this.Attack * 2);
+
+                if (this.ultBuff)
+                {
+                    if (this.ultBuffTurn === 0)
+                    {
+                        scene.enemiesQueue.forEach(enemy1 => {
+                        enemy1.takeDamage(this.Attack);
+                        })
+                    }
+                    else this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
+                }
             }
             else
             {
-                enemy.addNegativeState(this.depresion);
+                const depression = new State(enemy, 'Depression', 0.05 + this.depressionEffectBuff, false, 3 + this.depressionMaxTurnsBuff,
+                                                2, false);
+                enemy.addNegativeState(this.depression);
             }
             combatManager.nextCharactersTurn();
         })
@@ -95,5 +122,27 @@ export default class Tristeza extends Character
     getSkills()
     {
         return this.skills;
+    }
+    doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
+	{
+		enemy.takeDamage(this.BasicAttack());
+	}
+
+    modifyDepressionEffectBuff()
+    {
+        this.depressionBuff += 0.05;
+    }
+    modifyDepressionMaxTurnsBuff()
+    {
+        this.depressionMaxTurnsBuff++;
+    }
+    modifyDepressionCurrentTurnsBuff()
+    {
+        this.depressionCurrentTurnsBuff++;
+    }
+    ultBuffOn()
+    {
+        this.ultBuff = true;
+        this.ultBuffTurn = 0;
     }
 }

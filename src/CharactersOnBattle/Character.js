@@ -41,12 +41,16 @@ export default class Character extends Phaser.GameObjects.Sprite
         this.baseAttack = baseAttack;
         this.baseSpeed = baseSpeed;
         this.baseactionValue = 10000 / this.baseSpeed;
+        this.baseDamage = 1.00;
+        this.baseDamageReceived = 1.00;
 
         /* === STATS === */
         this.Health = this.baseHealth;
         this.Attack = this.baseAttack;
         this.Speed = this.baseSpeed;
         this.actionValue = 10000 / this.Speed;
+        this.damage = 1.00;
+        this.damageReceived = 1.00;
 
         /* === ESTADOS === */
         this.positiveQueue = [];
@@ -176,18 +180,6 @@ preUpdate(time, delta)
 
         onComplete: () => {healText.destroy();}
     };
-    /* === AUMENTO/DECREMENTO DAÑO === */
-
-    // Gana daño en relación a un porcentaje
-    gainDamagePercentage (amount)
-    {
-        this.Attack += this.baseAttack * amount/100; // De momento solo se aumenta su ataque actual (a lo mejor sea mas conveniente tener una variable de daño)
-    }
-    // Gana daño en relación a un porcentaje
-    loseDamagePercentage (amount)
-    {
-        this.Attack -= this.baseAttack * amount/100; // De momento solo se aumenta su ataque actual (a lo mejor sea mas conveniente tener una variable de daño)
-    }
 
     /* === ESTADOS NEGATIVOS/POSITIVOS === */
 
@@ -200,7 +192,7 @@ preUpdate(time, delta)
         }
         if (i == this.negativeQueue.length)
         {
-            this.applyOnlyState(state);
+            //this.applyOnlyState(state);
             this.negativeQueue.push(state);
         }
     }
@@ -214,7 +206,7 @@ preUpdate(time, delta)
         if (i != this.negativeQueue.length)
         {
             this.negativeQueue.splice(i, 1);
-            this.unpplyOnlyState(state);
+            //this.unpplyOnlyState(state);
         }
     }
     removeAllNegativeState() // Eliminar todo los estados negativos
@@ -288,19 +280,23 @@ preUpdate(time, delta)
         
         this.positiveQueue.forEach(positiveState => 
         {
-            if(positiveState.getTurns() == 0)
+            positiveState.onTurnEnd();
+            
+            if(positiveState.getDuration() === 0)
             {
                 this.removePositiveState(positiveState);
+                positiveState.destroy();
             }
-            else positiveState.setTurns(-1);
         });
         this.negativeQueue.forEach(negativeState => 
         {
-            if(negativeState.getTurns() == 0)
+            negativeState.onTurnEnd();
+            
+            if(negativeState.getDuration() === 0)
             {
-                this.removeNegativeState(negativeState);
+                this.removePositiveState(negativeState);
+                negativeState.destroy();
             }
-            else negativeState.setTurns(-1);
         });
     }
     applyOnlyState(state)
@@ -413,4 +409,184 @@ preUpdate(time, delta)
     {
         return this.codedType;
     }
+
+
+    /* === STATS BASE === */
+
+    modifyBaseHealthFlat(amount)
+    {
+        this.baseHealth += amount;
+    }
+    modifyBaseHealthPerc(amount)
+    {
+        this.baseHealth *= amount;
+    }
+
+    modifyBaseAttackFlat(amount)
+    {
+        this.baseAttack += amount;
+    }
+    modifyBaseAttackPerc(amount)
+    {
+        this.baseAttack *= amount;
+    }
+
+    modifyBaseSpeedFlat(amount)
+    {
+        this.baseSpeed += amount;
+    }
+    modifyBaseSpeedPerc(amount)
+    {
+        this.baseSpeed *= amount;
+    }
+
+    modifyBaseActionValue(amount)
+    {
+        this.baseactionValue += amount;
+    }
+
+    modifyBaseDamage(amount)
+    {
+        this.baseDamage *= amount;
+    }
+
+    modifyBaseDamageReceived(amount)
+    {
+        this.baseDamageReceived *= amount;
+    }
+
+    /* === STATS === */
+
+    modifyHealthFlat(amount)
+    {
+        this.Health += amount;
+    }
+    modifyHealthPerc(amount)
+    {
+        this.Health *= amount;
+    }
+
+    modifyAttackFlat(amount)
+    {
+        this.Attack += amount;
+    }
+    modifyAttackPerc(amount)
+    {
+        this.Attack *= amount;
+    }
+
+    modifySpeedFlat(amount)
+    {
+        this.Speed += amount;
+    }
+    modifySpeedPerc(amount)
+    {
+        this.Speed *= amount;
+    }
+
+    modifyActionValue(amount)
+    {
+        this.actionValue += amount;
+        if(this.actionValue < 0) this.actionValue = 0;
+    }
+
+    modifyDamage(amount)
+    {
+        this.damage *= amount;
+    }
+
+    modifyDamageReceived(amount)
+    {
+        this.damageReceived *= amount;
+    }
+
+    modifyStat(statName, amount, isFlat = true)
+    {   
+        if (isFlat) this[statName] += amount;
+        else this[statName] *= amount;
+    }
+
+    onTurnStart()
+    {
+        this.positiveQueue.forEach(positiveState =>
+        {
+            if(!positiveState.isApplied() && !positiveState.isOnTurnEnd())
+            {
+                this['apply${positiveState.ID}'](positiveState);
+                positiveState.modifyDuration(-1);
+                if (positiveState.getDuration() === 0)
+                {
+                    let i = this.positiveQueue.indexOf(positiveState);
+                    this.positiveQueue.splice(i, 1);
+                }
+                positiveState.destroy();
+            }
+        });
+        this.negativeQueue.forEach(negativeState =>
+        {
+            if(!negativeState.isOnTurnEnd() && !negativeState.isApplied())
+            {
+                this['apply${negativeState.ID}'](negativeState);
+                negativeState.modifyDuration(-1);
+                if (negativeState.getDuration() === 0)
+                {
+                    let i = this.negativeQueue.indexOf(negativeState);
+                    this.negativeQueue.splice(i, 1);
+                }
+            }
+        });
+    }
+    onTurnEnd()
+    {
+        this.positiveQueue.forEach(positiveState =>
+        {
+            if(!positiveState.isApplied() && positiveState.isOnTurnEnd())
+            {
+                this['apply${positiveState.ID}'](positiveState);
+                positiveState.modifyDuration(-1);
+                if (positiveState.getDuration() === 0)
+                {
+                    let i = this.positiveQueue.indexOf(positiveState);
+                    this.positiveQueue.splice(i, 1);
+                }
+                positiveState.destroy();
+            }
+        });
+        this.negativeQueue.forEach(negativeState =>
+        {
+            if(!negativeState.isOnTurnEnd() && !negativeState.isApplied())
+            {
+                this['apply${negativeState.ID}'](negativeState);
+                negativeState.modifyDuration(-1);
+                if (negativeState.getDuration() === 0)
+                {
+                    let i = this.negativeQueue.indexOf(negativeState);
+                    this.negativeQueue.splice(i, 1);
+                }
+            }
+        });
+    }
+
+    applyDepression(state)
+    {
+        this.modifyDmg(state.getAmount());
+        this.modifyDmgRec(state.getAmount());
+    }
+    applyPoison(state)
+    {
+        this.modifyCurrentHP(-state.getAmount());
+    }
+    applySleepy()
+    {
+        this.slept = true;
+    }
+    applyPsychoticEffect(state)
+    {
+        this.setPrecission(state.getAmount() * state.getStacks());
+    }
+    applyVomit()
+    {
+        this.protected = true;
+    }
+    
 }

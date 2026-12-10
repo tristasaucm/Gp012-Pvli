@@ -1,0 +1,105 @@
+{
+    "miedo": [
+        {
+            "methodName": "modifyCargaValentiaProbMult",
+            "name": "Valentía precisa",
+            "def": "Las cargas de valentía reducen el fallo en un 33%"
+        },
+        {
+            "methodName": "setValentiaDmgBuffOn",
+            "name": "Golpe valiente",
+            "def": "Al acertar con valentía haces un 10% más de daño."
+        },
+        {
+            "methodName": "setValentiaMissBuffOn",
+            "name": "Represalia",
+            "def": "Si fallas con 1 carga de valentía tu próximo ataque hace un 50% más de daño."
+        },
+        {
+            "methodName": "setUltBuffOn",
+            "name": "Reserva de valor",
+            "def": "Cada 2 usos de definitiva, si se ejecuta sin 2 cargas de valentía, recibe 3 (stackeables hasta 4)."
+        }
+    ],
+    "tristeza": [
+        {
+            "methodName": "modifyDepressionEffectBuff",
+            "name": "Desánimo profundo",
+            "def": "Los enemigos con depresión hacen un 5% menos de daño y reciben un 5% más."
+        },
+        {
+            "methodName": "modifyDepressionMaxTurnsBuff",
+            "name": "Agonía prolongada",
+            "def": "Los enemigos pueden stackear hasta 4 turnos de depresión."
+        },
+        {
+            "methodName": "modifyDepressionCurrentTurnsBuff",
+            "name": "Doble pena",
+            "def": "Cada vez que se le aplica la depresión a un enemigo, se le suman 2 turnos en vez de 1."
+        },
+        {
+            "methodName": "setUltBuffOn",
+            "name": "Contagio",
+            "def": "Cada 2 ultis, se aplica el daño en área del ataque básico a aquellos enemigos que ya tengan depresión."
+        }
+    ],
+    "alegria": [
+        {
+            "methodName": "alternatingHealBonus",
+            "name": "Euforia compartida",
+            "def": "Cura un 15% más a sus aliados y un 10% a sí mismo, que se alterna cada turno."
+        },
+        {
+            "methodName": "increaseHealTargets",
+            "name": "Doble sonrisa",
+            "def": "Puede curar a 2 aliados."
+        },
+        {
+            "methodName": "reflectHealAsDamage",
+            "name": "Brillo cegador",
+            "def": "La mitad de la vida que cura es devuelta como daño al enemigo en frente del curado."
+        },
+        {
+            "methodName": "enableAoeDamage",
+            "name": "Onda expansiva",
+            "def": "Aplica daño en área."
+        },
+        {
+            "methodName": "extraActionOnUlt",
+            "name": "Frenesí",
+            "def": "Cada 2 ultis, puede volver a hacer una acción en ese mismo turno."
+        },
+        {
+            "methodName": "healDamageBuffOption",
+            "name": "Motivación",
+            "def": "La habilidad, además de curar, tiene opción de boostear el daño del aliado en un 10% durante los próximos 2 turnos."
+        }
+    ],
+    "ira": [
+        {
+            "methodName": "summonScalingDamage",
+            "name": "Furia creciente",
+            "def": "La invocación hace un 7% más de daño por cada turno que lleve en combate."
+        },
+        {
+            "methodName": "increaseAoeRange",
+            "name": "Estallido amplio",
+            "def": "El rango de daño en área se incrementa de 3 enemigos a 5."
+        },
+        {
+            "methodName": "freeSummonTargeting",
+            "name": "Caza libre",
+            "def": "La invocación puede atacar a cualquier enemigo a rango del ataque básico de Ira."
+        },
+        {
+            "methodName": "edgeAreaBonusDamage",
+            "name": "Onda de choque",
+            "def": "Los enemigos que estén en los bordes del radio de ataque reciben un 50% más de daño."
+        },
+        {
+            "methodName": "empowerSummonOnUlt",
+            "name": "Descontrol",
+            "def": "Cada 2 ultis, suma 5 turnos a la invocación y su próximo ataque golpea a todos y cura un 10% del daño."
+        }
+    ]
+}

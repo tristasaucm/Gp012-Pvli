@@ -35,22 +35,44 @@ export default class Miedo extends Character
         this.play(this.idleAnim);
 
         this.cargaValentia = 0;
+        this.cargaValentiaProbMult = 0.25;
+
+        this.valentiaDmgBuff = false;
+        this.valentiaDmgMult = 1.1;
+
+        this.valentiaMissBuff = false;
+        this.attackBuff = 1;
+
+        this.ultBuff = false;
     }
     BasicAttack(scene)
     {
+        let cargasValentiaIni = this.cargaValentia;
+        
+        const probGolpe = 0.5 + this.cargaValentia * this.cargaValentiaProbMult;
+        if (this.cargaValentia > 0) this.cargaValentia--;
         this.once('animationcomplete', () =>
         {
             this.play(this.idleAnim);
-            let probGolpe = 0.5 + this.cargaValentia * 0.25;
-            if (this.cargaValentia > 0) this.cargaValentia--;
         
-            let random = Math.random();
-            if (random < probGolpe)
+        const random = Math.random();
+        if (random < probGolpe)
+        {
+            if (this.valentiaDmgBuff && random > 0.5)
             {
                 scene.enemiesQueue.forEach(enemy => {
-                    enemy.takeDamage(this.Attack);
-                })
+                enemy.takeDamage(this.Attack * this.valentiaDmgMult * this.attackBuff);
+            })
             }
+            else
+            {
+                scene.enemiesQueue.forEach(enemy => {
+                enemy.takeDamage(this.Attack * this.attackBuff);
+            })
+            }
+        }
+        else if (this.valentiaMissBuff && cargasValentiaIni === 1) this.attackBuff = 1.5;
+        else this.attackBuff = 1;
             combatManager.nextCharactersTurn();
             hud.gainCrazinessPercentage(20);			
         });
@@ -69,11 +91,18 @@ export default class Miedo extends Character
                 enemy.addNegativeState();
             })
         }
+        else if (this.ultBuff && this.ultBuffTurn === 0)
+        {
+            this.cargaValentia += 3;
+            this.BasicAttack(scene);
+            this.cargaValentia++;
+
+            this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
+        }
         else
         {
-            this.cargaValentia = 2; 
+            this.cargaValentia = 3;
             this.BasicAttack(scene);
-            this.cargaValentia = 2; 
         }
         scene.event.emit("CoordinatedAttack");
     }
@@ -92,4 +121,28 @@ export default class Miedo extends Character
     {
         return this.skills;
     }
+    doSomethingPlayer(enemy)  // Método auxiliar para comprobar que la lógica de aVs funciona
+	{
+		enemy.takeDamage(this.BasicAttack());
+	}
+
+
+    modifyCargaValentiaProbMult()
+    {
+        this.cargaValentiaProbMult += 0.08;
+    }
+    valentiaDmgBuffOn()
+    {
+        this.valentiaDmgBuff = true;
+    }
+    valentiaMissBuffOn()
+    {
+        this.valentiaMissBuff = true;
+    }
+    ultBuffOn()
+    {
+        this.ultBuff = true;
+        this.ultBuffTurn = 0;
+    }
+
 }

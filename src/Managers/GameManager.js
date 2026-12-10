@@ -76,8 +76,8 @@ class GameManager
 
         // Creamos la emocion elegida
         if (emotion === "Alegria"){
-            this.emotionsQueue.push(new Alegria(scene, 'alegria', 1, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 1, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Alegria(scene, 'alegria', 400, 30, 100, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[0] = true;
         }

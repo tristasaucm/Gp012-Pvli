@@ -75,7 +75,6 @@ class Hud{
         let posY = 200;
         const posX = 25;
         let marcoAux;
-        console.log(this.turnsAux)
         this.turnsAux.forEach(element => {
             marcoAux = this.scene.add.image(posX, posY, this.turnosUI[element.getCodedType()]).setScale(0.15).setScrollFactor(0, 0);
             this.actualTurns.push(marcoAux);
@@ -156,6 +155,8 @@ class Hud{
         this.TextoDefinitiva.setVisible(true);
         this.TextoBasico.setVisible(true);
         this.TextoHabilidad.setVisible(true);
+
+        this.botonCambio.setVisible(true);
     }
     disableSkillButtons()
     {
@@ -165,6 +166,8 @@ class Hud{
         this.TextoDefinitiva.setVisible(false)
         this.TextoBasico.setVisible(false);
         this.TextoHabilidad.setVisible(false);
+
+        this.botonCambio.setVisible(false);
     }
     AgregarHudCombate(){
         this.hudCombateAgregado = true;

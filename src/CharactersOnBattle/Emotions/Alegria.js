@@ -63,21 +63,21 @@ export default class Alegria extends Character
     Skill(scene)
     {
         if (!this.doubleHealBuff) combatManager.chooseTarget(ally => 
+        {
+            this.once('animationcomplete', () =>
             {
                 this.healAlly(ally);
-                this.once('animationcomplete', () =>
-                {
-                    this.play(this.idleAnim);
-                });
-                this.play(this.habilidadAnim);
-            },
-            scene.emotionsQueue);
+                this.play(this.idleAnim);
+            });
+            this.play(this.habilidadAnim);
+        },
+        scene.emotionsQueue);
 
         else scene.emotionssQueue.forEach(ally =>
-            {
-                this.healAlly(ally);
-            },
-            scene.emotionsQueue);
+        {
+            this.healAlly(ally);
+        },
+        scene.emotionsQueue);
     }
     // Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen.  (Sube la barra de “locura”)
     Ultimate(scene)

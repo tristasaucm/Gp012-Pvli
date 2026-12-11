@@ -11,7 +11,6 @@ import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
 import {panelManager} from '../Managers/PanelManager.js';
-import Bipolaridad from '../CharactersOnBattle/Enemies/Bosses/Bipolaridad.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -56,16 +55,16 @@ create(){
 
     this.createEmotions(2);
 
-    if(this.emotionsQueue.length < 2)
+    if(this.emotionsQueue.length + this.storedEmotionsQueue.length < 2)
     {
         this.createEnemies(2);
     }
     else this.createEnemies(5);
 
+    gameManager.SetEnemiesQueue(this.enemiesQueue);
+
     // Mete todos los enemigos y personajes
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
-    
-    gameManager.SetEnemiesQueue(this.enemiesQueue);
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
@@ -82,86 +81,90 @@ create(){
 }
 createEnemies(amount)
 {
+    this.enemiesQueue = [];
+    this.storedEnemies = [];
     let enemyIndex = 0;
-    let rnd = Math.floor(Math.random() * 5);
+    let enemies = ['ansiedad', 'trauma', 'pesadilla', 'auravisual', 'estres'];
+    let enemyAmount = [0, 0, 0, 0, 0];
+    let rnd = Phaser.Math.Between(0, enemies.length - 1);
 
     for (let i = 0; i < amount; i++)
     {
         /* == ENEMIGOS RANDOM == */ 
-        
-        if (i < 3)
+        switch (enemies[rnd]) 
         {
-            switch (rnd) 
-            {
-                case (0):
-                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
-                    enemyIndex++;
-                    break;
-                case (1):
-                    this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex));
-                    enemyIndex++;
-                    break;
-                case (2):
-                    this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex));
-                    enemyIndex++;
-                    break;
-                case (3):
-                    this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex));
-                    enemyIndex++;
-                    break;
-                case(4):
-                    this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
-                    enemyIndex++;
-                    break;
-            }
-        }
-        else
-        {
-            switch (rnd) 
-            {
-                case (0):
-                    this.storedEnemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex))
-                    enemyIndex++;
-                    break;
-                case (1):
-                    this.storedEnemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex))
-                    enemyIndex++;
-                    break;
-                case (2):
-                    this.storedEnemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
-                    enemyIndex++;
-                    break;
-                case (3):
-                    this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex))
-                    enemyIndex++;
-                    break;
-                case(4):
-                    this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
-                    enemyIndex++;
-                    break;
-            }
-        }
-        rnd = Math.floor(Math.random() * 3);
-    }
-     if(this.emotionsQueue.length < 2){
-        this.enemiesQueue[0].setPosition(600, 300);
-        this.enemiesQueue[1].setPosition(700, 340);
-     }
-     else{
-        this.enemiesQueue[0].setPosition(600, 300);
-        this.enemiesQueue[1].setPosition(700, 340);
-        this.enemiesQueue[2].setPosition(550, 380);
-     }
-    
-    
+            case ('ansiedad'):
+                if (i < 3) this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
+                else {
+                    let enmy = new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex)
+                    this.storedEnemiesQueue.push(enmy);
+                    enmy.setVisible(false);
+                }
+                enemyIndex++;
+            break;
 
-    this.storedEnemiesQueue.forEach(enemy => 
-    {
-        enemy.setVisible(false);
-    });
+            case ('trauma'):
+                if (i < 3) this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex));
+                else {
+                    let enmy1 = new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex);
+                    this.storedEnemiesQueue.push(enmy1);
+                    enmy1.setVisible(false);
+                }
+                enemyIndex++;
+            break;
+
+            case ('pesadilla'):
+                if (i < 3) this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex));
+                else {
+                    let enmy2 = new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex);
+                    this.storedEnemiesQueue.push(enmy2);
+                    enmy2.setVisible(false);
+                }
+                enemyIndex++;
+            break;
+
+            case ('auravisual'):
+                if (i < 3) this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex));
+                else {
+                    let enmy3 = new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex);
+                    this.storedEnemiesQueue.push(enmy3);
+                    enmy3.setVisible(false);
+                }
+                enemyIndex++;
+            break;
+
+            case('estres'):
+                if (i < 3) this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
+                else {
+                    let enmy4 = new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex);
+                    this.storedEnemiesQueue.push(enmy4);
+                    enmy4.setVisible(false);
+                }
+                enemyIndex++;
+            break;
+        }
+        enemyAmount[rnd]++;
+        if (enemyAmount[rnd] >=2){
+            enemies.splice(rnd, 1);
+            enemyAmount.splice(rnd, 1);
+        }
+        rnd = Phaser.Math.Between(0, enemies.length - 1);
+    }
+
+    if(this.enemiesQueue.length < 2){
+       this.enemiesQueue[0].setPosition(600, 300);
+       this.enemiesQueue[1].setPosition(700, 340);
+    }
+    else{
+       this.enemiesQueue[0].setPosition(600, 300);
+       this.enemiesQueue[1].setPosition(700, 340);
+       this.enemiesQueue[2].setPosition(550, 380);
+    }
 }
 createEmotions(amount)
 {
+    this.emotionsQueue = [];
+    this.storedEmotionsQueue = [];
     let emotionsQueueAux = gameManager.createEmotionsQueue(this);
     let i = 0;
 

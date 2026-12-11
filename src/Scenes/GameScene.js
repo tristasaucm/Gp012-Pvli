@@ -11,7 +11,6 @@ import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
 import {panelManager} from '../Managers/PanelManager.js';
-import Bipolaridad from '../CharactersOnBattle/Enemies/Bosses/Bipolaridad.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -56,7 +55,7 @@ create(){
 
     this.createEmotions(2);
 
-    if(this.emotionsQueue.length < 2)
+    if(this.emotionsQueue.length + this.storedEmotionsQueue.length < 2)
     {
         this.createEnemies(2);
     }

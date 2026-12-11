@@ -15,6 +15,7 @@ class Hud{
         this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
+        this.spriteCambioEmotion = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria'];
 
         // Almacenarán las referencias a las barras visuales
         this.emotionBars = [];
@@ -90,6 +91,37 @@ class Hud{
 
         this.createTurnsUI(charQueue);
     }
+    createCambioEmotion(storedEmotion)
+    {
+        this.actualCambioEmotion = [];
+
+        let se = storedEmotion;
+
+        let posY = 15;
+        const posX = 100;
+        
+        let marcoAux;
+        let i = 0;
+        
+        se.forEach(element => {
+            marcoAux = this.scene.add.image(posX, posY, this.spriteCambioEmotion[element.getCodedType()]).setScale(0.1).setScrollFactor(0, 0);
+            marcoAux.setInteractive({useHandCursor:true});
+            marcoAux.setVisible(false);
+
+            this.actualCambioEmotion.push(marcoAux);
+            posY += 25;
+            ++i;
+        });
+    }
+    updateCambioEmotion(storedEmotion)
+    {
+        this.actualCambioEmotion.forEach(emotion => 
+        {
+            emotion.destroy();
+        });
+
+        this.createCambioEmotion(storedEmotion);
+    }
     setTurnoRival()
     {
         this.scene.tweens.add
@@ -150,6 +182,17 @@ class Hud{
         this.botonCambio.once("pointerdown", () => {
             this.botonCambio.setTint(0x42F73B);
             callback();
+        });
+    }
+    changeChangeEmotionButtonFunction(callback) 
+    {
+        let i = 0;
+        this.actualCambioEmotion.forEach(element => {
+            element.setVisible(true);
+            element.once("pointerdown", () => {
+                element.setTint(0x42F73B);
+                callback(i);
+            });
         });
     }
     enableSkillButtons(character)

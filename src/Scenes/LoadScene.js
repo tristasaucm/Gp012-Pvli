@@ -66,9 +66,9 @@ export default class load extends Phaser.Scene {
         this.load.image('barraPesadilla','assets/hud/Barras Vida (UI)/BarraPesadilla.png');
         this.load.image('fondoBarraPesadilla','assets/hud/Barras Vida (UI)/FondoBarraPesadilla.png');
         this.load.image('barraAuraVisual','assets/hud/Barras Vida (UI)/BarraAuraVisual.png');
-        this.load.image('fondoBarraAuraVisual','assets/hud/Barras Vida (UI)/FondoAuraVisual.png');
-        this.load.image('barraEstres','assets/hud/Barras Vida (UI)/BarraAnsiedad.png');
-        this.load.image('fondoBarraEstres','assets/hud/Barras Vida (UI)/FondoBarraAnsiedad.png');
+        this.load.image('fondoBarraAuraVisual','assets/hud/Barras Vida (UI)/FondoBarraAuraVisual.png');
+        this.load.image('barraEstres','assets/hud/Barras Vida (UI)/BarraEstres.png');
+        this.load.image('fondoBarraEstres','assets/hud/Barras Vida (UI)/FondoBarraEstres.png');
         this.load.image('barraLocura','assets/hud/Barras Vida (UI)/BarraLocura.png');
         this.load.image('fondoBarraLocura','assets/hud/Barras Vida (UI)/FondoBarraLocura.png');
         this.load.image('botonCambio','assets/hud/BotonCambio.png');

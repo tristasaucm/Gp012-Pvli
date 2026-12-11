@@ -53,6 +53,18 @@ class Hud{
             this.emotionBars.push(bar);
         })
     }
+    replaceEnemyHealthBar(index, newCharacter){
+        const oldBar = this.enemyBars[index];
+
+        // Destruir la barra anterior
+        if (oldBar) oldBar.destroy();
+
+        // Crear la nueva barra
+        const newBar = new Bar(this.scene, 500, oldBar.posY, this.fondosBarras[newCharacter.getCodedType() - 3], this.rellenosBarras[newCharacter.getCodedType()], 0, 1.4, 37, 0);
+
+        // Reemplazarla en la misma posicion
+        this.enemyBars[index] = newBar;
+    }
     updateHealthBars() {
         // Actualizamos las barras de los enemigos
         gameManager.EnemiesQueue().forEach(character => {

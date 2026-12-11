@@ -31,6 +31,16 @@ class GameManager
         this.mods = [];
 
         this.emotionMods;
+        this.pause = false
+    }
+    isPause(){
+        return this.pause;
+    }
+    changeUnPause(){
+        this.pause = false;
+    }
+    changePause(){
+        this.pause = true;
     }
     //Metodo para añadir objetos al inventario
     saveInventory(inventory){

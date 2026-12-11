@@ -70,6 +70,7 @@ class PanelManager{
     }
     addLosePanel()
     {
+        gameManager.changePause();
         hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
         this.scene.add.text(400, 250 ,"Derrota", 
@@ -96,11 +97,15 @@ class PanelManager{
         });
         botonReturnMenu.on("pointerdown",()=>{
             this.scene.scene.start("menu");
+            gameManager.changeUnPause();
         });
     }
     addPausePanel(battle = false){
+
         if(battle){
         hud.disableSkillButtons();
+        }else{
+            gameManager.changePause();
         }
         
         //Añadimos los huecos del inventario 
@@ -178,6 +183,8 @@ class PanelManager{
         this.botonReturnPartida.on("pointerdown",()=>{
             if(battle){
             hud.enableSkillButtons(combatManager.charactersQueue[0]);
+            }else{
+                gameManager.changeUnPause();
             }
             this.botonReturnMenu.destroy();
             this.botonReturnPartida.destroy();
@@ -186,6 +193,7 @@ class PanelManager{
             imagenes.forEach(objeto=>{
                 objeto.destroy();
             });
+
         });
     }
     setPauseButton()

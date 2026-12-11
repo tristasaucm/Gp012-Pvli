@@ -82,7 +82,7 @@ export default class Miedo extends Character
                 this.attackBuff = 1;
                 this.showMiss();
             }
-            hud.gainCrazinessPercentage(20);	
+            hud.loseCrazinessPercentage(10);	
             combatManager.nextCharactersTurn();		
         this.scene.sound.play('granada');		
         });
@@ -92,6 +92,7 @@ export default class Miedo extends Character
     {
         if (this.cargaValentia < 2) this.cargaValentia++;
         combatManager.nextCharactersTurn();		
+        hud.gainCrazinessPercentage(20);
     }
     Ultimate(scene)
     {
@@ -116,6 +117,7 @@ export default class Miedo extends Character
             this.BasicAttack(scene);
         }
         combatManager.nextCharactersTurn();		
+        hud.gainCrazinessPercentage(30);
     }
     preUpdate(time, delta)
     {

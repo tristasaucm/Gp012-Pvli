@@ -1,5 +1,6 @@
 import Character from '../Character.js';
 import IraInv from './IraInv.js';
+import {hud} from '../../Hud.js';
 /**
  * Clase que representa un personaje Ira
  * @extends Character
@@ -31,6 +32,7 @@ export default class Ira extends Character
         scene.enemiesQueue.forEach(enemy =>
         {
             enemy.takeDamage(this.Attack);
+            hud.loseCraizinessPercentage(10);
             this.scene.sound.play('misil');	
         })
     }
@@ -43,6 +45,7 @@ export default class Ira extends Character
             if (this.invocationDmgBuff) this.invocation.dmgIncrBuffOn(this.invocationDmgBuffIncr);
             scene.invocationQueue.push(this.invocation);
             this.invocationAlive = true;
+            hud.gainCrazinessPercentage(20);
         }
     }
     Ultimate(scene)
@@ -52,6 +55,7 @@ export default class Ira extends Character
             this.invocation.SetImprovedAttack();
             let invocationTurns = 5;
             this.invocation.SetTurns(invocationTurns);
+            hud.gainCrazinessPercentage(30);
         }
     }
    

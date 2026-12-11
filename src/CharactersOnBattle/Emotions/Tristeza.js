@@ -57,6 +57,7 @@ export default class Tristeza extends Character
                     combatManager.nextCharactersTurn();		
                 });
                 this.play(this.attackAnim);
+                hud.loseCraizinessPercentage(10);
             },
             scene.enemiesQueue);
     }
@@ -78,8 +79,9 @@ export default class Tristeza extends Character
                     enemy.addNegativeState(depression);
                 }
                 combatManager.nextCharactersTurn();		
-
+                 hud.gainCrazinessPercentage(20);
             });
+           
             this.play(this.attackAnim);
         }, scene.enemiesQueue);
     }
@@ -90,7 +92,7 @@ export default class Tristeza extends Character
         this.once('animationcomplete', () =>
         {
             this.play(this.idleAnim);
-
+             hud.gainCrazinessPercentage(30);
             enemies.forEach(enemy =>
             {
                 const dep = enemy.findNegativeState('Depression');
@@ -104,6 +106,7 @@ export default class Tristeza extends Character
                     enemy.takeDamage(this.Attack);
                     enemy.addNegativeState(new State('Depression', 0.95 - this.depressionEffectBuff, false,
                                                     3 + this.depressionMaxTurnsBuff, 2, false));
+
                 }
             });
 
@@ -111,11 +114,13 @@ export default class Tristeza extends Character
         {
             if (this.ultBuffTurn === 0) enemies.forEach(e => e.takeDamage(this.Attack));
             this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;
+            
         }
 
         combatManager.nextCharactersTurn();
+        
         });
-
+       
         this.play(this.attackAnim);
     }
     preUpdate(time, delta)

@@ -400,7 +400,7 @@ class Hud{
         this.TextoDefinitiva.destroy();
         this.botonCambio.destroy();
     }
-    gainCrazinessPercentage (amount)
+    gainCrazinessPercentage(amount)
     {
         gameManager.AddCraiziness(amount/100);
 
@@ -410,7 +410,7 @@ class Hud{
         if (gameManager.getCraiziness() >= 1) panelManager.addLosePanel();
     }
     // Gana vida en relación a una cantidad fija
-    loseCraizinessPercentage (amount)
+    loseCraizinessPercentage(amount)
     {
         gameManager.AddCraiziness(-amount/100);
         this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());

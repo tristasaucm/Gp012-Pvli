@@ -43,6 +43,8 @@ Los géneros del juego son: Exploración de mazmorras, combate por turnos, estra
 ## Enlace a la página web
 [Juego](https://tristasaucm.github.io/Gp012-Pvli/)
 
+[itch](https://tristasa.itch.io/mental-breakdown)
+
 ## Redes sociales
 
  <div class="logosRedes">

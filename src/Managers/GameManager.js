@@ -97,8 +97,8 @@ class GameManager
             this.emotionAvailable[0] = true;
         }
         else if (emotion === "Tristeza"){
-            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 20, 60, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 20, 60, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[1] = true;
         }

@@ -50,17 +50,14 @@ class CombatManager{
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
-			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN HABILIDAD == */
 	    hud.changeHabilityButtonFunction(() => {
 	        this.charactersQueue[0].Skill(this);
-			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN DEFINITIVA == */
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
-			this.charactersQueue[0].onTurnEnd();
 	    });
 		hud.changeChangeButtonFunction(() => { 
 			hud.updateCambioEmotion(this.storedEmotionsQueue);

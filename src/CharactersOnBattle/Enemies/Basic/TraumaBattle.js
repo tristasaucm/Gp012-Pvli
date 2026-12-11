@@ -23,7 +23,7 @@ export default class TraumaBattle extends Character
         this.once('animationcomplete', () =>
 		{
             this.play(this.idleAnim);
-            let poison = new State('Poison', 10, false, 3, 3, true);
+            let poison = new State('Poison', 10, false, 3, 3, false);
             emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].addNegativeState(poison);
             combatManager.nextCharactersTurn();
 		});

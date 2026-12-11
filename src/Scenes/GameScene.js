@@ -11,6 +11,7 @@ import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
 import {panelManager} from '../Managers/PanelManager.js';
+import Bipolaridad from '../CharactersOnBattle/Enemies/Bosses/Bipolaridad.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene

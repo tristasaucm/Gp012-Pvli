@@ -15,16 +15,23 @@ export default class Ira extends Character
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 3);
         this.skills = [
-            { nombre: "Ataque básico"},
-            { nombre: "Habilidad"},
-            { nombre: "Definitiva"}
+            "Inflige daño en área a los enemigos.",
+            "Crea una invocación que ataca de forma coordinada con los ataques de los aliados durante 3 turnos.",
+            "Mejora la invocación: Los ataques se vuelven en área y prolonga la duración de la invocación a 5 turnos. "
         ]
+        this.idleAnim = 'ira_idle';
+        this.attackAnim = 'ira_attack';
+        this.habilidadAnim = 'ira_habilidad';
+        this.dieAnim = 'ira_die';
+
         this.invocationAlive = false;
         this.invocationTurns = 0;
 
 
         this.invocationDmgBuff = false;
         this.invocationDmgBuffIncr = 1.00;
+
+        this.play(this.idleAnim);
     }
     BasicAttack(scene)
     {
@@ -36,6 +43,7 @@ export default class Ira extends Character
     }
     Skill(scene)
     {
+        /*
         if (!this.invocationAlive)
         {
             let invocationTurns = 3;
@@ -43,16 +51,17 @@ export default class Ira extends Character
             if (this.invocationDmgBuff) this.invocation.dmgIncrBuffOn(this.invocationDmgBuffIncr);
             scene.invocationQueue.push(this.invocation);
             this.invocationAlive = true;
-        }
+        }*/
     }
     Ultimate(scene)
     {
+        /*
         if (this.invocationAlive)
         {
             this.invocation.SetImprovedAttack();
             let invocationTurns = 5;
             this.invocation.SetTurns(invocationTurns);
-        }
+        }*/
     }
    
     preUpdate(time, delta)

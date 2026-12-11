@@ -60,8 +60,10 @@ class CombatManager{
 	        this.charactersQueue[0].Ultimate(this);
 	    });
 		hud.changeChangeButtonFunction(() => { 
-	        
-	    });
+			hud.updateCambioEmotion(this.storedEmotionsQueue);
+			hud.changeChangeEmotionButtonFunction((index) => 
+				this.changeEmotion(index));
+		});
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
@@ -235,6 +237,28 @@ class CombatManager{
 			this.resortCharactersQueue();
 			this.storedEmotionsQueue.shift();
 		}
+	}
+	changeEmotion(index)
+	{
+		let x = this.charactersQueue[0].x;
+		let y = this.charactersQueue[0].y;
+
+		this.charactersQueue.push(this.storedEmotionsQueue[index]);
+		this.emotionsQueue.push(this.storedEmotionsQueue[index]);
+
+		this.storedEmotionsQueue[index].setPosition(x, y);
+		this.storedEmotionsQueue[index].setVisible(true);
+		this.storedEmotionsQueue[index].setIndex(this.charactersQueue[0].getIndex());
+
+		this.storedEmotionsQueue.splice(index, 1);
+		this.storedEmotionsQueue.push(this.charactersQueue[0]);
+		this.charactersQueue[0].setVisible(false);
+		this.charactersQueue.shift();
+
+		hud.updateCambioEmotion(this.storedEmotionsQueue);
+		hud.updateHealthBars();
+
+		this.nextCharactersTurn();
 	}
 }
 export const combatManager = new CombatManager();

@@ -24,17 +24,20 @@ class CombatManager{
 	actualTurn()
 	{
 		console.log (this.charactersQueue);
+		this.charactersQueue[0].onTurnStart()
 		if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
 		{
 			console.log ("[TURNO ENEMIGO]");
 
 			hud.disableSkillButtons();
-			this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+			if (!this.charactersQueue[0].getSlept()) this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+			else this.nextCharactersTurn();
 		}
 		else
 		{
 			console.log ("[TURNO JUGADOR]");
-			this.changeAndShowButtonSkills();
+			if (!this.charactersQueue[0].getSlept()) this.changeAndShowButtonSkills();
+			else this.nextCharactersTurn();
 		}
 		hud.updateTurnsUI(this.charactersQueue);
 	}
@@ -47,14 +50,17 @@ class CombatManager{
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
+			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN HABILIDAD == */
 	    hud.changeHabilityButtonFunction(() => {
 	        this.charactersQueue[0].Skill(this);
+			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN DEFINITIVA == */
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
+			this.charactersQueue[0].onTurnEnd();
 	    });
 		hud.changeChangeButtonFunction(() => { 
 	        
@@ -63,6 +69,7 @@ class CombatManager{
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
 	{
+		this.charactersQueue[0].onTurnEnd();
 		hud.updateHealthBars();
 		this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
 		this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)

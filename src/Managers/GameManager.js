@@ -29,6 +29,8 @@ class GameManager
         this.salasParaCombate = Phaser.Math.Between(3, 5);
 
         this.mods = [];
+
+        this.emotionMods;
     }
     //Metodo para añadir objetos al inventario
     saveInventory(inventory){
@@ -200,7 +202,7 @@ class GameManager
             newEmotion.Attack = this.emotionsAliveQueue[i].Attack;
             newEmotion.Speed = this.emotionsAliveQueue[i].Speed;
             newEmotion.actionValue = this.emotionsAliveQueue[i].actionValue;
-  
+
             returnQueue.push(newEmotion)
         }
         return returnQueue;

@@ -1,5 +1,6 @@
 import Character from '../../Character.js';
 import {combatManager} from '../../../Managers/CombatManager.js';
+import State from './../../../State.js';
 /**
  * Clase que representa un enemigo goblin
  * @extends Character
@@ -22,7 +23,8 @@ export default class PesadillaBattle extends Character
         this.once('animationcomplete', () =>
 		{
             this.play(this.idleAnim);
-            emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].takeDamage(this.Attack);
+            let sleepy = new State('Sleepy', 0, false, 1, 1, false);
+            emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].addNegativeState(sleepy);
             combatManager.nextCharactersTurn();
 		});
 		this.play(this.attackAnim);

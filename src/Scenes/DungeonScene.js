@@ -16,6 +16,7 @@ export default class Selection extends Phaser.Scene {
 		super({ key: 'Dungeon' }); //seteamos el nobmre de la escena para el SceneManager
         this.posX = 0;
         this.posY = 0;
+        this.preBattle = false;
     
 	}
     init({battle = false, salaAntesCombate = 'Sala1', posXAntesCombate = 0, posYAntesCombate = 0}){
@@ -394,6 +395,55 @@ export default class Selection extends Phaser.Scene {
                 }
             });
         }
+
+        else if (this.preBattle)
+        {
+            const emotionsModsData = this.cache.json.get('emotionmods');
+            
+            let jars = this.player.getEmotionJars();
+
+            let rndMiedo = Phaser.Math.Between(0, 3);
+            let rndTristeza = Phaser.Math.Between(0, 3);
+            let rndAlegria = Phaser.Math.Between(0, 4);
+            let rndIra = Phaser.Math.Between(0, 3);
+
+            let emocion = gameManager.emotionsQueue[0];
+
+            const posPaneles = map.findObject('Objetos', (obj) => obj.name === 'PanelesEleccion');
+            let posPanel1X = posPaneles.x*globalScale - 130;
+            const posPanelesY =  posPaneles.y*globalScale;
+            for (let i = 0; i < 3; i++)
+            {
+                let panel = this.add.rectangle(0, 0, 128, 256, 0xffffff, 0.8);
+                let title = this.add.text(0, -25, emotionsModsData[i],
+                {
+                    fontSize: '20px',
+                    color: '#b010e0',
+                    fontStyle: 'bold',
+                    align: 'center',
+                }
+                ).setOrigin(0.5);
+
+                let description = this.add.text(0, 25, modsHUD[i].def,
+                {
+                    fontSize: '12px',
+                    color: '#dddddd',
+                    align: 'center',
+                    wordWrap:
+                    {
+                        width: 256,
+                        useAdvancedWrap: true
+                    }
+                }
+                ).setOrigin(0.5);
+
+                this.containers.push(this.add.container(posPanel1X + 261 * i, posPanelesY, [panel, title, description]));
+
+                this.physics.add.existing(panel);
+            }
+
+        }
+
         hud.init(this);
     }
 
@@ -434,7 +484,7 @@ export default class Selection extends Phaser.Scene {
         let auxName;
 
         let jarSpawnPerc = 50;
-        let rnd = Phaser.Math.Between(0, 7);
+        let rnd = Phaser.Math.Between(0, 5);
 
         if (coinflip < jarSpawnPerc) auxName = this.objsData.jar.name;
         else auxName = this.objsData.instant[rnd].name;

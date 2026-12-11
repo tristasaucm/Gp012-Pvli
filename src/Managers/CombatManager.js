@@ -216,7 +216,7 @@ class CombatManager{
 			this.storedEnemiesQueue[0].setPosition(x, y);
 			this.storedEnemiesQueue[0].setVisible(true);
 			this.storedEnemiesQueue[0].setIndex(enemy.getIndex());
-			
+			hud.replaceEnemyHealthBar(enemy.getIndex(), this.storedEnemiesQueue[0]);
 			hud.updateHealthBars();
 			this.resortCharactersQueue();
 			this.storedEnemiesQueue.shift();

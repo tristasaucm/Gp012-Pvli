@@ -6,7 +6,8 @@ export default class Bar extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, fondo, relleno, angle, scale, offsetRellenoX, offsetRellenoY)
     {
         super(scene, x, y);
-       
+        this.posX = x;
+        this.posY = y;
         this.scene.add.existing(this);
         // Agregarlos a la escena
         this.fondoBarra = this.scene.add.image(x, y, fondo).setOrigin(0, 0).setAngle(angle).setScale(scale);
@@ -26,6 +27,10 @@ export default class Bar extends Phaser.GameObjects.Sprite {
     preUpdate()
     {
 
+    }
+    destroy() {
+        this.fondoBarra.destroy();
+        this.rellenoBarra.destroy();
     }
     updateFillPercentage(newPercentage)
     {

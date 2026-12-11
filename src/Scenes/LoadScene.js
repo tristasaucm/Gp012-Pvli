@@ -172,6 +172,8 @@ export default class load extends Phaser.Scene {
         this.load.audio('escopeta', 'assets/Sounds/Escopeta.mp3');
         this.load.audio('granada', 'assets/Sounds/Granada.mp3');
         this.load.audio('misil', 'assets/Sounds/Misil.mp3');
+        this.load.audio('victoria', 'assets/Sounds/SonidoVictoria.mp3');
+        this.load.audio('derrota', 'assets/Sounds/GameOver.mp3');
     }
     create()
     { 
@@ -391,5 +393,7 @@ export default class load extends Phaser.Scene {
         	frameRate: 6,
         	repeat: 0,
     	});
+       
+        
     }
 }

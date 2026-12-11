@@ -20,6 +20,7 @@ class PanelManager{
     }
     addVictoryPanel()
     {
+        this.scene.sound.play('victoria');
         hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
         this.scene.add.text(400, 250 ,"Victoria", 
@@ -70,6 +71,7 @@ class PanelManager{
     }
     addLosePanel()
     {
+         this.scene.sound.play('derrota');
         gameManager.changePause();
         hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);

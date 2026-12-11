@@ -72,6 +72,7 @@ create(){
     /* == HUD Y FONDOS == */
     hud.init(this, true);
     hud.createTurnsUI(this.charactersQueue)
+    hud.createCambioEmotion(this.storedEmotionsQueue)
     panelManager.init(this);
     panelManager.setPauseButton();
 

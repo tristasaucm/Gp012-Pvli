@@ -31,6 +31,16 @@ class GameManager
         this.mods = [];
 
         this.emotionMods;
+        this.pause = false
+    }
+    isPause(){
+        return this.pause;
+    }
+    changeUnPause(){
+        this.pause = false;
+    }
+    changePause(){
+        this.pause = true;
     }
     //Metodo para añadir objetos al inventario
     saveInventory(inventory){
@@ -90,8 +100,8 @@ class GameManager
             this.emotionAvailable[0] = true;
         }
         else if (emotion === "Tristeza"){
-            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 20, 60, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 20, 60, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[1] = true;
         }
@@ -156,9 +166,12 @@ class GameManager
         this.salasvisitadas = [];
     }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
-    SetEmotionsQueue(emotions)
+    SetEmotionsQueue(emotions, storedEmotions)
     {
         this.emotionsAliveQueue = emotions;
+        storedEmotions.forEach(emotion => {
+            this.emotionsAliveQueue.push(emotion);
+        });
         let emotionFound = [!this.emotionAvailable[0], !this.emotionAvailable[1], !this.emotionAvailable[2], !this.emotionAvailable[3]];
         let auxEmotionsQueue = [];
         

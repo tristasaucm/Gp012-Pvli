@@ -57,7 +57,7 @@ export default class Alegria extends Character
                     this.play(this.idleAnim);
                     enemy.takeDamage(this.Attack);
                     this.scene.sound.play('pistola');
-                    hud.gainCrazinessPercentage(10);	
+                    hud.loseCraizinessPercentage(10);
                     combatManager.nextCharactersTurn();		
                 });
                 this.play(this.attackAnim);
@@ -74,9 +74,8 @@ export default class Alegria extends Character
                     enemy.takeDamage(this.Attack);
                 },
                 scene.emotionsQueue);
-                hud.gainCrazinessPercentage(20);
                 this.scene.sound.play('pistola');
-                hud.gainCrazinessPercentage(10);
+                hud.loseCrazinessPercentage(10);
                 combatManager.nextCharactersTurn();					
             });
             this.play(this.attackAnim);
@@ -94,6 +93,7 @@ export default class Alegria extends Character
                 combatManager.nextCharactersTurn();	
             });
             this.play(this.habilidadAnim);
+             hud.gainCrazinessPercentage(20);
         },
         scene.emotionsQueue);
         else 
@@ -109,7 +109,10 @@ export default class Alegria extends Character
                 combatManager.nextCharactersTurn();		
             });
             this.play(this.habilidadAnim);
+             hud.gainCrazinessPercentage(20);
+            
         }
+       
         if (this.healDmgBuff) scene.enemiesQueue[this.RandomNumber(0, enemiesQueue.length - 1)].takeDamage(this.healing / 2);
     }
     // Adelanta la acción de todos los aliados y les aplica “felicidad” aumentando el daño que hacen.  (Sube la barra de “locura”)
@@ -127,8 +130,10 @@ export default class Alegria extends Character
             else if (this.ultBuff) this.ultBuffTurn = (this.ultBuffTurn + 1) % 3;	
 
             combatManager.nextCharactersTurn();		
+             hud.gainCrazinessPercentage(30);
         });
         this.play(this.habilidadAnim);
+       
     }
     preUpdate(time, delta)
     {
@@ -184,6 +189,5 @@ export default class Alegria extends Character
         if (this.alternateHealBuff) this.alternateHeal = -(this.alternateHeal - 1);
 
         ally.removeAllNegativeState();
-        hud.loseCraizinessPercentage(20);
     }
 }

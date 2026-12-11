@@ -190,7 +190,7 @@ preUpdate(time, delta)
     // Enseña la curación recibida
     showHeal(heal) 
     {
-        this.flashColor(0x00ff00);   
+        this.flashColor(0xff0000);
 
         let healText = this.scene.add.text
         (
@@ -223,7 +223,7 @@ preUpdate(time, delta)
     addNegativeState(state) // Añadir un estado negativo
     {
         let i = 0;
-        while (i < this.negativeQueue.length && this.negativeQueue[i].id != state.id)
+        while (i < this.negativeQueue.length && this.negativeQueue[i].getID() != state.getID())
         {
             i++;
         }
@@ -236,7 +236,7 @@ preUpdate(time, delta)
     removeNegativeState(state) // Eliminar un estado negativo específico
     {
         let i = 0;
-        while (i < this.negativeQueue.length && this.negativeQueue[i].id != state.id)
+        while (i < this.negativeQueue.length && this.negativeQueue[i].getID() != state.getID())
         {
             i++;
         }
@@ -253,7 +253,7 @@ preUpdate(time, delta)
     addPositiveState(state) // Añadir un estado positivo
     {
         let i = 0;
-        while (i < this.positiveQueue.length && this.positiveQueue[i].id != state.id)
+        while (i < this.positiveQueue.length && this.positiveQueue[i].getID() != state.getID())
         {
             i++;
         }
@@ -266,7 +266,7 @@ preUpdate(time, delta)
     removePositiveState(state) // Eliminar un estado positivo
     {
         let i = 0;
-        while (i < this.positiveQueue.length && this.positiveQueue[i].id != state.id)
+        while (i < this.positiveQueue.length && this.positiveQueue[i].getID() != state.getID())
         {
             i++;
         }
@@ -287,29 +287,11 @@ preUpdate(time, delta)
     }
     findNegativeState(id)
     {
-        const found = false;
-        let i = 0;
-
-        while (i < this.negativeQueue.length && !found)
-        {
-            if (this.negativeQueue[i].id == id) found = true;
-            else i++;
-        }
-
-        return found;
+        return this.negativeQueue.find(state => state.getID() === id);
     }
     findPositiveState(id)
     {
-        const found = false;
-        let i = 0;
-
-        while (i < this.positiveQueue.length && !found)
-        {
-            if (this.positiveQueue[i].id == id) found = true;
-            else i++;
-        }
-
-        return found;
+        return this.positiveQueue.find(state => state.getID() === id);
     }
     subtractStatesTurns()
     {
@@ -594,7 +576,7 @@ preUpdate(time, delta)
         });
         this.negativeQueue.forEach(negativeState =>
         {
-            if (!negativeState.isApplied() && !negativeState.isOnTurnEnd())
+            if (!negativeState.isApplied() && negativeState.isOnTurnEnd())
             {
                 this[`apply${negativeState.getID()}`](negativeState);
                 negativeState.modifyDuration(-1);
@@ -620,7 +602,8 @@ preUpdate(time, delta)
     }
     applyPoison(state)
     {
-        this.gainHealthPercentage(-state.getAmount());
+        this.showDamage(state.getAmount());
+        this.takeDamagePercentage(state.getAmount());
     }
     applySleepy()
     {

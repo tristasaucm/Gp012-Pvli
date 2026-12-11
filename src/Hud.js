@@ -10,7 +10,7 @@ class Hud{
     {
         this.scene = null;
 
-        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraBoss1', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
+        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
         this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma', 'barraPesadilla', 'barraAuraVisual', 'barraEstres', 'barraAnorexia', 'barraBipolaridad', 'barraPsicosis'];
         this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoIra', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
@@ -418,7 +418,7 @@ class Hud{
         this.TextoDefinitiva.destroy();
         this.botonCambio.destroy();
     }
-    gainCrazinessPercentage (amount)
+    gainCrazinessPercentage(amount)
     {
         gameManager.AddCraiziness(amount/100);
 
@@ -428,7 +428,7 @@ class Hud{
         if (gameManager.getCraiziness() >= 1) panelManager.addLosePanel();
     }
     // Gana vida en relación a una cantidad fija
-    loseCraizinessPercentage (amount)
+    loseCraizinessPercentage(amount)
     {
         gameManager.AddCraiziness(-amount/100);
         this.BarraLocura.updateFillPercentage(gameManager.getCraiziness());

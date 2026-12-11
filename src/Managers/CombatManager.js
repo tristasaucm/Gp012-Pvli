@@ -50,17 +50,14 @@ class CombatManager{
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
-			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN HABILIDAD == */
 	    hud.changeHabilityButtonFunction(() => {
 	        this.charactersQueue[0].Skill(this);
-			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN DEFINITIVA == */
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
-			this.charactersQueue[0].onTurnEnd();
 	    });
 		hud.changeChangeButtonFunction(() => { 
 			hud.updateCambioEmotion(this.storedEmotionsQueue);
@@ -117,7 +114,7 @@ class CombatManager{
 		this.enemiesQueue = processQueue(this.enemiesQueue);
 		this.emotionsQueue = processQueue(this.emotionsQueue);
 		this.charactersQueue = processQueue(this.charactersQueue);
-		gameManager.SetEmotionsQueue(this.emotionsQueue);
+		gameManager.SetEmotionsQueue(this.emotionsQueue, this.storedEmotionsQueue);
 		gameManager.SetEnemiesQueue(this.enemiesQueue);
 	}
 	// Actualiza el action value de todos los personajes

@@ -57,8 +57,8 @@ class CombatManager{
 	        this.charactersQueue[0].Ultimate(this);
 	    });
 		hud.changeChangeButtonFunction(() => { 
-	        
-	    });
+			hud.cambioEmotion(this.storedEmotionsQueue);
+		});
 	}
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()

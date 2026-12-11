@@ -15,6 +15,7 @@ class Hud{
         this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
+        this.spriteCambioEmotion = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria'];
 
         // Almacenarán las referencias a las barras visuales
         this.emotionBars = [];
@@ -383,6 +384,20 @@ class Hud{
         this.TextoBasicoDesc = skills[0];
         this.TextoHabilidadDesc = skills[1];
         this.TextoDefinitivaDesc = skills[2];
+    }
+    cambioEmotion(storedEmotion)
+    {
+        let se = storedEmotion;
+
+        let posY = 50;
+        const posX = 50;
+        
+        let marcoAux;
+        
+        se.forEach(element => {
+            marcoAux = this.scene.add.image(posX, posY, this.turnosUI[element.getCodedType()]).setScale(0.1).setScrollFactor(0, 0);
+            posY += 25;
+        });
     }
 }
 export const hud = new Hud();

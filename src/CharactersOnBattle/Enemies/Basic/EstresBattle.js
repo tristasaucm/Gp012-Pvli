@@ -8,7 +8,7 @@ import {combatManager} from '../../../Managers/CombatManager.js';
 export default class EstresBattle extends Character{
      constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
-        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 5);
+        super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 8);
         this.idleAnim = 'estres_idle';
         this.hurtAnim = 'estres_hurt';
         this.attackAnim = 'estres_attack';

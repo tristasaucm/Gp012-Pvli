@@ -91,6 +91,37 @@ class Hud{
 
         this.createTurnsUI(charQueue);
     }
+    createCambioEmotion(storedEmotion)
+    {
+        this.actualCambioEmotion = [];
+
+        let se = storedEmotion;
+
+        let posY = 15;
+        const posX = 100;
+        
+        let marcoAux;
+        let i = 0;
+        
+        se.forEach(element => {
+            marcoAux = this.scene.add.image(posX, posY, this.spriteCambioEmotion[element.getCodedType()]).setScale(0.1).setScrollFactor(0, 0);
+            marcoAux.setInteractive({useHandCursor:true});
+            marcoAux.setVisible(false);
+
+            this.actualCambioEmotion.push(marcoAux);
+            posY += 25;
+            ++i;
+        });
+    }
+    updateCambioEmotion(storedEmotion)
+    {
+        this.actualCambioEmotion.forEach(emotion => 
+        {
+            emotion.destroy();
+        });
+
+        this.createCambioEmotion(storedEmotion);
+    }
     setTurnoRival()
     {
         this.scene.tweens.add
@@ -151,6 +182,17 @@ class Hud{
         this.botonCambio.once("pointerdown", () => {
             this.botonCambio.setTint(0x42F73B);
             callback();
+        });
+    }
+    changeChangeEmotionButtonFunction(callback) 
+    {
+        let i = 0;
+        this.actualCambioEmotion.forEach(element => {
+            element.setVisible(true);
+            element.once("pointerdown", () => {
+                element.setTint(0x42F73B);
+                callback(i);
+            });
         });
     }
     enableSkillButtons(character)
@@ -384,20 +426,6 @@ class Hud{
         this.TextoBasicoDesc = skills[0];
         this.TextoHabilidadDesc = skills[1];
         this.TextoDefinitivaDesc = skills[2];
-    }
-    cambioEmotion(storedEmotion)
-    {
-        let se = storedEmotion;
-
-        let posY = 50;
-        const posX = 50;
-        
-        let marcoAux;
-        
-        se.forEach(element => {
-            marcoAux = this.scene.add.image(posX, posY, this.turnosUI[element.getCodedType()]).setScale(0.1).setScrollFactor(0, 0);
-            posY += 25;
-        });
     }
 }
 export const hud = new Hud();

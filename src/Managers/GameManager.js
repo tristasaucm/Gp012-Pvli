@@ -156,9 +156,12 @@ class GameManager
         this.salasvisitadas = [];
     }
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
-    SetEmotionsQueue(emotions)
+    SetEmotionsQueue(emotions, storedEmotions)
     {
         this.emotionsAliveQueue = emotions;
+        storedEmotions.forEach(emotion => {
+            this.emotionsAliveQueue.push(emotion);
+        });
         let emotionFound = [!this.emotionAvailable[0], !this.emotionAvailable[1], !this.emotionAvailable[2], !this.emotionAvailable[3]];
         let auxEmotionsQueue = [];
         

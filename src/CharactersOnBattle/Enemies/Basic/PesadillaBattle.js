@@ -24,7 +24,7 @@ export default class PesadillaBattle extends Character
 		{
             this.play(this.idleAnim);
             let sleepy = new State('Sleepy', 0, false, 2, 2, false);
-            emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].addNegativeState(sleepy).takeDamage(this.Attack);
+            emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].addNegativeState(sleepy);
             combatManager.nextCharactersTurn();
 		});
 		this.play(this.attackAnim);

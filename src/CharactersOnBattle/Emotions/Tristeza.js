@@ -92,7 +92,7 @@ export default class Tristeza extends Character
         this.once('animationcomplete', () =>
         {
             this.play(this.idleAnim);
-             hud.gainCrazinessPercentage(30);
+             //hud.gainCrazinessPercentage(30);
             enemies.forEach(enemy =>
             {
                 const dep = enemy.findNegativeState('Depression');

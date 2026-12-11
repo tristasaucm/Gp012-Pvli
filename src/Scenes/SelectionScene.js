@@ -65,5 +65,41 @@ export default class Selection extends Phaser.Scene {
                 this.scene.start("Dungeon");
             });
         }
+         let Combate = this.add.text(400, 500, "Combate", { 
+            fontSize: "32px",
+            color: "#ffffff",
+            backgroundColor: "#2266aa",
+            padding: { x: 10, y: 7 }
+        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+        // Al pasar el mouse por encima
+        Combate.on("pointerover", () => {
+            Combate.setStyle({ backgroundColor: "#4488dd" });
+            this.tweens.add
+            ({
+                targets: Combate,
+                scale: 1.2,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        // Al retirar el mouse
+        Combate.on("pointerout", () => {
+            Combate.setStyle({ backgroundColor: "#2266aa" });
+            this.tweens.add
+            ({
+                targets: Combate,
+                scale: 1,
+                alpha: 255,
+                duration: 100,
+            });
+        });
+        // Al hacer click
+        Combate.on("pointerdown", () => {
+            gameManager.selectFirstEmotion(emocionesDesbloqueadas[0], this);
+            gameManager.saveEmotion("tristeza", this);
+            gameManager.saveEmotion("miedo", this);
+            gameManager.saveEmotion("ira", this);
+            this.scene.start("game", {currentSala:"Sala2", posmazX:360, posmazY:780});
+        });
     }
 }

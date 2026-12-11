@@ -2,6 +2,7 @@ import AnsiedadBattle from '../CharactersOnBattle/Enemies/Basic/AnsiedadBattle.j
 import TraumaBattle from '../CharactersOnBattle/Enemies/Basic/TraumaBattle.js';
 import PesadillaBattle from '../CharactersOnBattle/Enemies/Basic/PesadillaBattle.js';
 import AuraVisualBattle from '../CharactersOnBattle/Enemies/Basic/AuraVisualBattle.js';
+import EstresBattle from '../CharactersOnBattle/Enemies/Basic/EstresBattle.js';
 import Anorexia from '../CharactersOnBattle/Enemies/Bosses/Anorexia.js'
 import Alegria from '../CharactersOnBattle/Emotions/Alegria.js';
 import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
@@ -80,7 +81,7 @@ create(){
 createEnemies(amount)
 {
     let enemyIndex = 0;
-    let rnd = Math.floor(Math.random() * 4);
+    let rnd = Math.floor(Math.random() * 5);
 
     for (let i = 0; i < amount; i++)
     {
@@ -91,19 +92,23 @@ createEnemies(amount)
             switch (rnd) 
             {
                 case (0):
-                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex))
+                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
                     enemyIndex++;
                     break;
                 case (1):
-                    this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex))
+                    this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex));
                     enemyIndex++;
                     break;
                 case (2):
-                    this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex))
+                    this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex));
                     enemyIndex++;
                     break;
                 case (3):
-                    this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex))
+                    this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex));
+                    enemyIndex++;
+                    break;
+                case(4):
+                    this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
                     enemyIndex++;
                     break;
             }
@@ -126,6 +131,10 @@ createEnemies(amount)
                     break;
                 case (3):
                     this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex))
+                    enemyIndex++;
+                    break;
+                case(4):
+                    this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
                     enemyIndex++;
                     break;
             }

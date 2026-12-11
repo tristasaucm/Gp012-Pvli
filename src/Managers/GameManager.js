@@ -35,6 +35,15 @@ class GameManager
 
         this.boss = false;
     }
+    isPause(){
+        return this.pause;
+    }
+    changeUnPause(){
+        this.pause = false;
+    }
+    changePause(){
+        this.pause = true;
+    }
     //Metodo para añadir objetos al inventario
     saveInventory(inventory){
         if(this.inventory.length < 5){

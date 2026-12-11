@@ -55,6 +55,7 @@ create(){
 
     this.createEmotions(2);
 
+    if (gameManager.getBoss()) this.createBoss();
     if(this.emotionsQueue.length + this.storedEmotionsQueue.length < 2)
     {
         this.createEnemies(2);
@@ -182,5 +183,11 @@ createEmotions(amount)
     {
         emotion.setVisible(false);
     });
+}
+
+createBoss()
+{
+    this.enemiesQueue.push(new Bipolaridad(this, 'bipolaridad', 300, 100, 150, 0));
+    this.enemiesQueue[0].setPosition(600, 150);
 }
 }

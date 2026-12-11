@@ -1,9 +1,9 @@
-import Boss from './Boss.js';
+import Character from './../../Character.js';
 /**
  * Clase que representa un enemigo jefe Bipolaridad
- * @extends Boss
+ * @extends Character
  */
-export default class Anorexia extends Boss
+export default class Anorexia extends Character
 {
     constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
@@ -20,13 +20,13 @@ export default class Anorexia extends Boss
     }
     action(emotionsQueue, enemiesQueue)
     {
-
         if (this.act === 0) this.baseAttack(emotionsQueue, enemiesQueue);
         else if (this.act === 1) this.ability(emotionsQueue, enemiesQueue);
         else if (this.act === 2) this.ultimate(emotionsQueue, enemiesQueue);
-        else this.ultimateemotionsQueue, enemiesQueue();
 
         this.act = (this.act + 1) % 3;
+
+        combatManager.nextCharactersTurn();
     }
     baseAttack(emotionsQueue,enemiesQueue)
     {
@@ -62,5 +62,10 @@ export default class Anorexia extends Boss
             enemie.addPositiveState(vomit);
         });
         combatManager.nextCharactersTurn();
+    }
+
+    isEnemy()
+    {
+        return true;
     }
 }

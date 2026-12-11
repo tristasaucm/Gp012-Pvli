@@ -3,6 +3,7 @@ import Tristeza from '../CharactersOnBattle/Emotions/Tristeza.js';
 import Miedo from '../CharactersOnBattle/Emotions/Miedo.js';
 import Ira from '../CharactersOnBattle/Emotions/Ira.js';
 import Mod from '../Mod.js'
+import { panelManager } from './PanelManager.js';
 /**
  * Clase que se encarga de manejar datos del juego
  */
@@ -31,7 +32,8 @@ class GameManager
         this.mods = [];
 
         this.emotionMods;
-        this.pause = false
+
+        this.boss = false;
     }
     isPause(){
         return this.pause;
@@ -255,6 +257,17 @@ class GameManager
     aumentaCombatesRealizados(){
         this.combatesRealizados += 1;
         this.emocionSalvada = false;
+
+        if (this.combatesRealizados === 8) this.boss = true;
+        else if (this.boss) panelManager.addVictoryPanel();
+    }
+    getCombatesRealizados()
+    {
+        return this.combatesRealizados;
+    }
+    getBoss()
+    {
+        return this.boss
     }
     tocaSalvarEmocion(){
         let combatesSuficientes = (this.combatesRealizados == 3 || this.combatesRealizados == 5 || this.combatesRealizados == 7);

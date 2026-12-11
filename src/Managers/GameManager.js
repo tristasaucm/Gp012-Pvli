@@ -90,20 +90,20 @@ class GameManager
             this.emotionAvailable[0] = true;
         }
         else if (emotion === "Tristeza"){
-            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[1] = true;
         }
         else if (emotion === "Miedo"){
-            this.emotionsQueue.push(new Miedo(scene, 'miedo', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Miedo(scene, 'miedo', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Miedo(scene, 'miedo', 400, 30, 80, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Miedo(scene, 'miedo', 400, 30, 80, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[2] = true;
         }
         else{
-            this.emotionsQueue.push(new Ira(scene, 'ira', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Ira(scene, 'ira', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Ira(scene, 'ira', 400, 30, 20, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Ira(scene, 'ira', 400, 30, 20, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[3] = true;
         }
@@ -119,24 +119,24 @@ class GameManager
             this.emocionSalvada = true;
         }
         else if (emotion === 'tristeza' && !this.emotionAvailable[1]){
-            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Tristeza(scene, 'tristeza', 400, 30, 60, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[1] = true;
             this.emotionUnlocked[1] = true;
             this.emocionSalvada = true;
         }
         else if (emotion === 'miedo' && !this.emotionAvailable[2]){
-            this.emotionsQueue.push(new Miedo(scene, 'miedo', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Miedo(scene, 'miedo', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Miedo(scene, 'miedo', 400, 30, 80, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Miedo(scene, 'miedo', 400, 30, 80, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[2] = true;
             this.emotionUnlocked[2] = true;
             this.emocionSalvada = true;
         }
         else if (emotion === 'ira' && !this.emotionAvailable[3]) {
-            this.emotionsQueue.push(new Ira(scene, 'ira', 400, 30, 100, this.nextCharacterIndex));
-            this.emotionsAliveQueue.push(new Ira(scene, 'ira', 400, 30, 100, this.nextCharacterIndex));
+            this.emotionsQueue.push(new Ira(scene, 'ira', 400, 30, 20, this.nextCharacterIndex));
+            this.emotionsAliveQueue.push(new Ira(scene, 'ira', 400, 30, 20, this.nextCharacterIndex));
             this.nextCharacterIndex++;
             this.emotionAvailable[3] = true;
             this.emotionUnlocked[3] = true;

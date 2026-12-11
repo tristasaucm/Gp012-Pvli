@@ -10,8 +10,8 @@ class Hud{
     {
         this.scene = null;
 
-        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma'];
-        this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma'];
+        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraBoss1', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
+        this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma', 'barraPesadilla', 'barraAuraVisual', 'barraEstres', 'barraAnorexia', 'barraBipolaridad', 'barraPsicosis'];
         this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
@@ -39,8 +39,8 @@ class Hud{
         // Creamos barras de los enemigos
         gameManager.EnemiesQueue().forEach(character => {
             // Es enemigo -> Creamos barra en el lado de la ansiedad
-            let posY = 60 + (this.enemyBars.length * 40);
-            let bar = new Bar(this.scene, 550, posY, this.fondosBarras[character.getCodedType()-3], this.rellenosBarras[character.getCodedType()], 0, 1.4, 43, 0);
+            let posY = 50 + (this.enemyBars.length * 55);
+            let bar = new Bar(this.scene, 500, posY, this.fondosBarras[character.getCodedType()-3], this.rellenosBarras[character.getCodedType()], 0, 1.4, 37, 0);
             this.enemyBars.push(bar);
         });
         // Creamos barras de las emociones

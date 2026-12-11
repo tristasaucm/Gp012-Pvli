@@ -47,13 +47,13 @@ export default class load extends Phaser.Scene {
         this.load.image('caraMiedo','assets/hud/Barras/CaraMiedo.png');
         this.load.image('caraIra','assets/hud/Barras/CaraIra.png');
 
-        // Barras Boses: new Bar: PosX = 500 | PosY = 40 | Angle = 0 | Scale = 1.4 | OffsetX = 37 | OffsetY = 0 
-        this.load.image('fondoBarraBoss1','assets/hud/Barras Vida (UI)/FondoBarraBoss1.png');
-        this.load.image('barraBoss1','assets/hud/Barras Vida (UI)/BarraBoss1.png');
-        this.load.image('fondoBarraBoss2','assets/hud/Barras Vida (UI)/FondoBarraBoss2.png');
-        this.load.image('barraBoss2','assets/hud/Barras Vida (UI)/BarraBoss2.png');
-        this.load.image('fondoBarraBoss3','assets/hud/Barras Vida (UI)/FondoBarraBoss3.png');
-        this.load.image('barraBoss3','assets/hud/Barras Vida (UI)/BarraBoss3.png');
+        // Barras enemigos: new Bar: PosX = 500 | PosY = 40 | Angle = 0 | Scale = 1.4 | OffsetX = 37 | OffsetY = 0 
+        this.load.image('fondoBarraAnorexia','assets/hud/Barras Vida (UI)/FondoBarraBoss1.png');
+        this.load.image('barraAnorexia','assets/hud/Barras Vida (UI)/BarraBoss1.png');
+        this.load.image('fondoBarraBipolaridad','assets/hud/Barras Vida (UI)/FondoBarraBoss2.png');
+        this.load.image('barraBipolaridad','assets/hud/Barras Vida (UI)/BarraBoss2.png');
+        this.load.image('fondoBarraPsicosis','assets/hud/Barras Vida (UI)/FondoBarraBoss3.png');
+        this.load.image('barraPsicosis','assets/hud/Barras Vida (UI)/BarraBoss3.png');
         this.load.image('fondoBarra','assets/hud/Barras/FondoBarras.png');
         this.load.image('barraAlegria','assets/hud/Barras/BarraAlegria.png');
         this.load.image('barraTristeza','assets/hud/Barras/BarraTristeza.png');
@@ -63,6 +63,12 @@ export default class load extends Phaser.Scene {
         this.load.image('fondoBarraAnsiedad','assets/hud/Barras Vida (UI)/FondoBarraAnsiedad.png');
         this.load.image('barraTrauma','assets/hud/Barras Vida (UI)/BarraTrauma.png');
         this.load.image('fondoBarraTrauma','assets/hud/Barras Vida (UI)/FondoBarraTrauma.png');
+        this.load.image('barraPesadilla','assets/hud/Barras Vida (UI)/BarraPesadilla.png');
+        this.load.image('fondoBarraPesadilla','assets/hud/Barras Vida (UI)/FondoBarraPesadilla.png');
+        this.load.image('barraAuraVisual','assets/hud/Barras Vida (UI)/BarraAuraVisual.png');
+        this.load.image('fondoBarraAuraVisual','assets/hud/Barras Vida (UI)/FondoAuraVisual.png');
+        this.load.image('barraEstres','assets/hud/Barras Vida (UI)/BarraAnsiedad.png');
+        this.load.image('fondoBarraEstres','assets/hud/Barras Vida (UI)/FondoBarraAnsiedad.png');
         this.load.image('barraLocura','assets/hud/Barras Vida (UI)/BarraLocura.png');
         this.load.image('fondoBarraLocura','assets/hud/Barras Vida (UI)/FondoBarraLocura.png');
         this.load.image('botonCambio','assets/hud/BotonCambio.png');

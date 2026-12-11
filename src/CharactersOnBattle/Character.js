@@ -602,7 +602,8 @@ preUpdate(time, delta)
     }
     applyPoison(state)
     {
-        this.gainHealthPercentage(-state.getAmount());
+        this.showDamage(state.getAmount());
+        this.takeDamagePercentage(state.getAmount());
     }
     applySleepy()
     {

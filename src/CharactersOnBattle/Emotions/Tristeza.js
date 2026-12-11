@@ -97,7 +97,7 @@ export default class Tristeza extends Character
                 if (dep)
                 {
                     dep.modifyDuration(2);
-                    enemy.takeDamage(this.Attack * 1.5);
+                    enemy.takeDamage(this.Attack * 1.1);
                 }
                 else
                 {

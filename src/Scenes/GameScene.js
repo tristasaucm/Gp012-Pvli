@@ -94,7 +94,7 @@ createEnemies(amount)
             switch (rnd) 
             {
                 case (0):
-                    this.enemiesQueue.push(new Bipolaridad(this, 'ansiedad', 200, 20, 80, enemyIndex));
+                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
                     enemyIndex++;
                     break;
                 case (1):

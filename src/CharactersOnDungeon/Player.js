@@ -174,11 +174,15 @@ export default class Player extends Phaser.GameObjects.Container {
                 }
             });
         }
+       
         
         // FlipX de todos los sprites
         this.emociones.forEach(sprite => {
             sprite.setFlipX(this.xDir < 0);
         });
+        }
+         else {
+            this.body.Velocity = 0;
         }
         
     }

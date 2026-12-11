@@ -36,8 +36,11 @@ class GameManager
     isPause(){
         return this.pause;
     }
+    changeUnPause(){
+        this.pause = false;
+    }
     changePause(){
-        this.pause = !this.pause;
+        this.pause = true;
     }
     //Metodo para añadir objetos al inventario
     saveInventory(inventory){

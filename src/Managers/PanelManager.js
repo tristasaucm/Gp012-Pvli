@@ -97,6 +97,7 @@ class PanelManager{
         });
         botonReturnMenu.on("pointerdown",()=>{
             this.scene.scene.start("menu");
+            gameManager.changeUnPause();
         });
     }
     addPausePanel(battle = false){
@@ -183,7 +184,7 @@ class PanelManager{
             if(battle){
             hud.enableSkillButtons(combatManager.charactersQueue[0]);
             }else{
-                gameManager.changePause();
+                gameManager.changeUnPause();
             }
             this.botonReturnMenu.destroy();
             this.botonReturnPartida.destroy();

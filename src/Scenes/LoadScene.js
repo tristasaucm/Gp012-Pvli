@@ -119,6 +119,10 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('miedoIdle', 'assets/Characters/Miedo/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
         this.load.spritesheet('miedoAttack', 'assets/Characters/Miedo/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
 
+        /* === IRA === */
+        this.load.spritesheet('iraIdle', 'assets/Characters/Ira/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
+
+
         /* === ANSIEDAD === */
         this.load.spritesheet('ansiedadIdle', 'assets/Enemies/Ansiedad/Idle/IdleSheet.png', { frameWidth: 32, frameHeight: 16 });
         this.load.spritesheet('ansiedadAttack', 'assets/Enemies/Ansiedad/Attack/AttackSheet.png', { frameWidth: 32, frameHeight: 25 });
@@ -247,7 +251,7 @@ export default class load extends Phaser.Scene {
         /* == IRA == */
         this.anims.create({
         	key: 'ira_idle',
-        	frames: this.anims.generateFrameNumbers('alegriaIdle', { start: 0, end: 4 }),
+        	frames: this.anims.generateFrameNumbers('iraIdle', { start: 0, end: 4 }),
         	frameRate: 6,
         	repeat: -1,
     	});

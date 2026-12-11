@@ -9,10 +9,10 @@ export default class EstresBattle extends Character{
      constructor (scene, imgKey, baseHealth, baseAttack, baseSpeed, index)
     {
         super(scene, imgKey, baseHealth, baseAttack, baseSpeed, index, 5);
-        this.idleAnim = 'ansiedad_idle';
-        this.hurtAnim = 'ansiedad_hurt';
-        this.attackAnim = 'ansiedad_attack';
-        this.dieAnim = 'ansiedad_die';
+        this.idleAnim = 'estres_idle';
+        this.hurtAnim = 'estres_hurt';
+        this.attackAnim = 'estres_attack';
+        this.dieAnim = 'estres_die';
 
         this.play(this.idleAnim);
     }
@@ -48,12 +48,12 @@ export default class EstresBattle extends Character{
     }
     getHurtAnim()
     {
-        this.play('ansiedad_hurt');
+        this.play('estres_hurt');
     }
     dieAnim()
     {
-        this.play('ansiedad_die');
-        this.on('animationcomplete-ansiedad_die', () => 
+        this.play('estres_die');
+        this.on('animationcomplete-estres_die', () => 
         {
             
         });

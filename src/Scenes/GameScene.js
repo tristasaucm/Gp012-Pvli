@@ -11,6 +11,7 @@ import {hud} from '../Hud.js';
 import {gameManager} from '../Managers/GameManager.js';
 import {combatManager} from '../Managers/CombatManager.js';
 import {panelManager} from '../Managers/PanelManager.js';
+import Bipolaridad from '../CharactersOnBattle/Enemies/Bosses/Bipolaridad.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -92,7 +93,7 @@ createEnemies(amount)
             switch (rnd) 
             {
                 case (0):
-                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
+                    this.enemiesQueue.push(new Bipolaridad(this, 'ansiedad', 200, 20, 80, enemyIndex));
                     enemyIndex++;
                     break;
                 case (1):

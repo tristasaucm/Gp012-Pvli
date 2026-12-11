@@ -41,6 +41,7 @@ export default class load extends Phaser.Scene {
         this.load.image('ira','assets/Characters/Alegria/Alegria.png');
         this.load.image('ansiedad','assets/Enemies/Ansiedad/Idle/slime-idle-0.png')
         this.load.image('trauma','assets/Enemies/Trauma/Idle/oculothorax-idle-00.png')
+        this.load.image('bipolaridad', 'assets/Enemies/Boss2/Sprite.png');
         //---HUD del combate---
         this.load.image('caraAlegria','assets/hud/Barras/CaraAlegria.png');
         this.load.image('caraTristeza','assets/hud/Barras/CaraTristeza.png');
@@ -152,6 +153,12 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('estresAttack', 'assets/Enemies/Estres/Attack/AttackSheet.png', { frameWidth: 29, frameHeight: 30 });
         this.load.spritesheet('estresDie', 'assets/Enemies/Estres/Die/DieSheet.png', { frameWidth: 20, frameHeight: 20 });
         this.load.spritesheet('estresHurt', 'assets/Enemies/Estres/Hurt/HurtSheet.png', { frameWidth: 25, frameHeight: 20 });
+        
+        /* === BIPOLARIDAD === */
+        this.load.spritesheet('bipolaridadIdle', 'assets/Enemies/Boss2/Idle/IdleSheet.png', { frameWidth: 288, frameHeight: 160 });
+        this.load.spritesheet('bipolaridadAttack', 'assets/Enemies/Boss2/Attack/AttackSheet.png', { frameWidth: 307, frameHeight: 160 });
+        this.load.spritesheet('bipolaridadDie', 'assets/Enemies/Boss2/Die/DieSheet.png', { frameWidth: 288, frameHeight: 160 });
+        this.load.spritesheet('bipolaridadHurt', 'assets/Enemies/Boss2/Hurt/HurtSheet.png', { frameWidth: 288, frameHeight: 160 });
         
         //Mira cuando la carga a terminado y se carga el menu
          this.load.on('complete', () => {
@@ -393,7 +400,31 @@ export default class load extends Phaser.Scene {
         	frameRate: 6,
         	repeat: 0,
     	});
-       
-        
+
+        /* === BIPOLARIDAD === */
+        this.anims.create({
+        	key: 'bipolaridad_idle',
+        	frames: this.anims.generateFrameNumbers('bipolaridadIdle', { start: 0, end: 5 }),
+        	frameRate: 8,
+        	repeat: -1,
+    	});
+        this.anims.create({
+        	key: 'bipolaridad_attack',
+        	frames: this.anims.generateFrameNumbers('bipolaridadAttack', { start: 0, end: 14 }),
+        	frameRate: 8,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'bipolaridad_die',
+        	frames: this.anims.generateFrameNumbers('bipolaridadDie', { start: 0, end: 21 }),
+        	frameRate: 5,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'bipolaridad_hurt',
+        	frames: this.anims.generateFrameNumbers('bipolaridadHurt', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
     }
 }

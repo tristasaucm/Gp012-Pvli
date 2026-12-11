@@ -12,10 +12,10 @@ class Hud{
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
         this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma', 'barraPesadilla', 'barraAuraVisual', 'barraEstres', 'barraAnorexia', 'barraBipolaridad', 'barraPsicosis'];
-        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
+        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoIra', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla', 'marcoAuraVisual', 'marcoEstres', 'marcoAnorexia'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
-        this.spriteCambioEmotion = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria'];
+        this.spriteCambioEmotion = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoIra'];
 
         // Almacenarán las referencias a las barras visuales
         this.emotionBars = [];
@@ -248,6 +248,7 @@ class Hud{
             duration: 100,
         });
         this.TextoBasico.setText(this.TextoBasicoDesc);
+        this.TextoBasico.setScale(0.1);
         this.scene.tweens.add
         ({
             targets: this.TextoBasico,
@@ -266,6 +267,7 @@ class Hud{
             duration: 100,
         });
         this.TextoBasico.setText("Ataque Básico");
+        this.TextoBasico.setScale(1);
         this.scene.tweens.add
         ({
             targets: this.TextoBasico,
@@ -288,6 +290,7 @@ class Hud{
             duration: 100,
         });
         this.TextoHabilidad.setText(this.TextoHabilidadDesc);
+        this.TextoHabilidad.setScale(0.5);
         //Quitar el texto de habilidad para poner las estadisticas
         this.scene.tweens.add
         ({
@@ -306,6 +309,7 @@ class Hud{
             duration: 100,
         });
         this.TextoHabilidad.setText("Habilidad");
+        this.TextoHabilidad.setScale(1);
         //Poner de nuevo aqui el texto de habilidad
         this.scene.tweens.add
         ({
@@ -329,6 +333,7 @@ class Hud{
             duration: 100,
         });
         this.TextoDefinitiva.setText(this.TextoDefinitivaDesc);
+        this.TextoDefinitiva.setScale(0.5);
         //Quitar texto de definitiva y poner lo que hace
         this.scene.tweens.add
         ({
@@ -347,6 +352,7 @@ class Hud{
             duration: 100,
         });
         this.TextoDefinitiva.setText("Definitiva");
+        this.TextoDefinitiva.setScale(1);
         //Aqui poner el texto de nuevo de definitiva
         this.scene.tweens.add
         ({

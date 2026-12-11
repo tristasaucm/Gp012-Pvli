@@ -81,8 +81,8 @@ export default class Tristeza extends Character
                 combatManager.nextCharactersTurn();		
                  hud.gainCrazinessPercentage(20);
             });
-           
-            this.play(this.attackAnim);
+            this.play(this.habilidadAnim);
+            
         }, scene.enemiesQueue);
     }
     Ultimate(scene)

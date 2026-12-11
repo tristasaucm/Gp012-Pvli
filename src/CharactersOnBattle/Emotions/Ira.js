@@ -1,5 +1,6 @@
 import Character from '../Character.js';
 import IraInv from './IraInv.js';
+import {combatManager} from '../../Managers/CombatManager.js';
 import {hud} from '../../Hud.js';
 /**
  * Clase que representa un personaje Ira
@@ -36,12 +37,17 @@ export default class Ira extends Character
     }
     BasicAttack(scene)
     {
-        scene.enemiesQueue.forEach(enemy =>
+        this.once('animationcomplete', () =>
         {
-            enemy.takeDamage(this.Attack);
-            hud.loseCraizinessPercentage(10);
-            this.scene.sound.play('misil');	
-        })
+            this.play(this.idleAnim);
+            scene.enemiesQueue.forEach(enemy =>
+            {
+                enemy.takeDamage(this.Attack);
+                this.scene.sound.play('misil');	
+            })
+            combatManager.nextCharactersTurn();					
+        });
+        this.play(this.attackAnim);
     }
     Skill(scene)
     {

@@ -132,6 +132,7 @@ class CombatManager{
 	// Orden de prioridades: aV actual, velocidad actual, enemigo > emoción, y menor nº de acciones en este combate. Si todo esto coincide, se lanza una moneda
 	resortCharactersQueue()
 	{
+		/*
 		let i = 0;
 		let found = false;
 
@@ -165,8 +166,8 @@ class CombatManager{
 			}if (!found) i++;  // Nunca se comprueba si 'act' tiene más aV que 'first', pero es análogo a que 'found' sea 'false' en este punto del código
 		}
 		Phaser.Utils.Array.MoveTo(this.charactersQueue, first, i);  // Método de Phaser que "inserta" un elemento de un array en una posición (i) de ese mismo array
-
-		/*this.charactersQueue.sort((a, b) => 
+		*/
+		this.charactersQueue.sort((a, b) => 
 		{
 			if (a.getCurrentAV() != b.getCurrentAV())
 				return a.getCurrentAV() - b.getCurrentAV();
@@ -180,7 +181,7 @@ class CombatManager{
 				else return 1;
 			}
 			return a.getactionsThisBattle() - b.getactionsThisBattle();
-    	});*/
+    	});
 	}
 	chooseTarget(callback, type)
 	{

@@ -80,9 +80,13 @@ export default class load extends Phaser.Scene {
         this.load.image('marcoAlegria', 'assets/TurnsUI/Alegria.png');
         this.load.image('marcoTristeza', 'assets/TurnsUI/Tristeza.png');
         this.load.image('marcoMiedo', 'assets/TurnsUI/Miedo.png');
+        this.load.image('marcoIra', 'assets/TurnsUI/Ira.png');
         this.load.image('marcoTrauma', 'assets/TurnsUI/Trauma.png');
         this.load.image('marcoAnsiedad', 'assets/TurnsUI/Ansiedad.png');
         this.load.image('marcoPesadilla', 'assets/TurnsUI/Pesadilla.png');
+        this.load.image('marcoAuraVisual', 'assets/TurnsUI/AuraVisual.png');
+        this.load.image('marcoEstres', 'assets/TurnsUI/Estres.png');
+        this.load.image('marcoAnorexia', 'assets/TurnsUI/Anorexia.png');
 
         //Carga del tilemap
         this.load.image('Tiles','assets/Tilemap/TilemapSalas.png');
@@ -115,6 +119,8 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('tristezaIdle', 'assets/Characters/Tristeza/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
         this.load.spritesheet('tristezaWalk', 'assets/Characters/Tristeza/Walk/WalkSheet.png', { frameWidth: 48, frameHeight: 48});
         this.load.spritesheet('tristezaAttack', 'assets/Characters/Tristeza/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('tristezaHabilidad', 'assets/Characters/Tristeza/Habilidad/HabilidadSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('tristezaDie', 'assets/Characters/Tristeza/Die/DieSheet.png', { frameWidth: 48, frameHeight: 48});
 
         /* === MIEDO === */
         this.load.spritesheet('miedoIdle', 'assets/Characters/Miedo/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
@@ -122,7 +128,8 @@ export default class load extends Phaser.Scene {
 
         /* === IRA === */
         this.load.spritesheet('iraIdle', 'assets/Characters/Ira/Idle/IdleSheet.png', { frameWidth: 48, frameHeight: 48});
-
+        this.load.spritesheet('iraAttack', 'assets/Characters/Ira/Attack/AttackSheet.png', { frameWidth: 48, frameHeight: 48});
+        this.load.spritesheet('iraDie', 'assets/Characters/Ira/Die/DieSheet.png', { frameWidth: 48, frameHeight: 48});
 
         /* === ANSIEDAD === */
         this.load.spritesheet('ansiedadIdle', 'assets/Enemies/Ansiedad/Idle/IdleSheet.png', { frameWidth: 32, frameHeight: 16 });
@@ -225,6 +232,12 @@ export default class load extends Phaser.Scene {
         	repeat: -1,
     	});
         this.anims.create({
+        	key: 'tristeza_die',
+        	frames: this.anims.generateFrameNumbers('tristezaDie', { start: 0, end: 6 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+        this.anims.create({
         	key: 'tristeza_walk',
         	frames: this.anims.generateFrameNumbers('tristezaWalk', { start: 0, end: 6 }),
         	frameRate: 10,
@@ -233,6 +246,12 @@ export default class load extends Phaser.Scene {
         this.anims.create({
         	key: 'tristeza_attack',
         	frames: this.anims.generateFrameNumbers('tristezaAttack', { start: 0, end: 6 }),
+        	frameRate: 6,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'tristeza_habilidad',
+        	frames: this.anims.generateFrameNumbers('tristezaHabilidad', { start: 0, end: 4 }),
         	frameRate: 6,
         	repeat: 0,
     	});
@@ -265,10 +284,16 @@ export default class load extends Phaser.Scene {
         	repeat: -1,
     	});
         this.anims.create({
-        	key: 'ira_walk',
-        	frames: this.anims.generateFrameNumbers('alegriaWalk', { start: 0, end: 5 }),
+        	key: 'ira_attack',
+        	frames: this.anims.generateFrameNumbers('iraAttack', { start: 0, end: 6 }),
         	frameRate: 10,
-        	repeat: -1,
+        	repeat: 0,
+    	});
+        this.anims.create({
+        	key: 'ira_die',
+        	frames: this.anims.generateFrameNumbers('iraDie', { start: 0, end: 4 }),
+        	frameRate: 6,
+        	repeat: 0,
     	});
 
         /* == ANSIEDAD == */
@@ -364,7 +389,7 @@ export default class load extends Phaser.Scene {
     	});
         this.anims.create({
         	key: 'auravisual_die',
-        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 0, end: 12 }),
+        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 0, end: 10 }),
         	frameRate: 5,
         	repeat: 0,
     	});

@@ -54,3 +54,24 @@ Este documento describe la organización del código de la versión actual. El d
 * **[CombatManager](src/managers/CombatManager.js):** Controla toda la lógica del combate y es el principal engranaje que une todo el combate.
 * **[PanelManager](src/Managers/PanelManager.js):** Lleva el menú de pausa, la representación del inventario y los paneles de victoria y derrota.
 
+## 6. Herencia de Clases En Combate
+```mermaid
+flowchart TD
+    Character["Character.js"] --> Emotions["/Emotions"]
+    Character --> Enemies["/Enemies"]
+    Enemies --> Basic["/Basic"]
+    Basic --> Ansiedad["AnsiedadBattle.js"]
+    Basic --> AuraVisual["AuraVisualBattle.js"]
+    Basic --> Pesadilla["PesadillaBattle.js"]
+    Basic --> Trauma["TraumaBattle.js"]
+    Enemies --> Bosses["/Bosses"]
+    Bosses --> Boss[Boss.js]
+    Boss --> Anorexia[Anorexia.js]
+    Boss --> Bipolaridad[Bipolaridad.js]
+    Boss --> Psicosis[Psicosis.js]
+    Emotions --> Alegria[Alegria.js]
+    Emotions --> Tristeza[Tristeza.js]
+    Emotions --> Miedo[Miedo.js]
+    Emotions --> Ira[Ira.js]
+   
+```

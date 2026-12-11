@@ -15,7 +15,7 @@ export default class AnsiedadBattle extends Character
         this.attackAnim = 'ansiedad_attack';
         this.dieAnim = 'ansiedad_die';
 
-        this.healing = baseHealth * 10/100;
+        this.healing = baseHealth * 5/100;
 
         this.play(this.idleAnim);
     }

@@ -144,8 +144,8 @@ export default class load extends Phaser.Scene {
         this.load.spritesheet('auravisualHurt', 'assets/Enemies/AuraVisual/Hurt/HurtSheet.png', { frameWidth: 90, frameHeight:64});
  
         /* === ESTRES === */
-        this.load.spritesheet('estresIdle', 'assets/Enemies/Estres/Idle/IdleSheet.png', { frameWidth: 15, frameHeight: 14 });
-        this.load.spritesheet('estresAttack', 'assets/Enemies/Estres/Attack/AttackSheet.png', { frameWidth: 30, frameHeight: 30 });
+        this.load.spritesheet('estresIdle', 'assets/Enemies/Estres/Idle/IdleSheet.png', { frameWidth: 16, frameHeight: 14 });
+        this.load.spritesheet('estresAttack', 'assets/Enemies/Estres/Attack/AttackSheet.png', { frameWidth: 29, frameHeight: 30 });
         this.load.spritesheet('estresDie', 'assets/Enemies/Estres/Die/DieSheet.png', { frameWidth: 20, frameHeight: 20 });
         this.load.spritesheet('estresHurt', 'assets/Enemies/Estres/Hurt/HurtSheet.png', { frameWidth: 25, frameHeight: 20 });
         
@@ -371,13 +371,13 @@ export default class load extends Phaser.Scene {
     	});
         this.anims.create({
         	key: 'estres_attack',
-        	frames: this.anims.generateFrameNumbers('estresAttack', { start: 0, end: 13 }),
+        	frames: this.anims.generateFrameNumbers('estresAttack', { start: 0, end: 6 }),
         	frameRate: 8,
         	repeat: 0,
     	});
         this.anims.create({
         	key: 'estres_die',
-        	frames: this.anims.generateFrameNumbers('estresDie', { start: 0, end: 7 }),
+        	frames: this.anims.generateFrameNumbers('estresDie', { start: 0, end: 6 }),
         	frameRate: 5,
         	repeat: 0,
     	});

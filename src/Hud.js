@@ -10,7 +10,7 @@ class Hud{
     {
         this.scene = null;
 
-        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraBoss1', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
+        this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
         this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma', 'barraPesadilla', 'barraAuraVisual', 'barraEstres', 'barraAnorexia', 'barraBipolaridad', 'barraPsicosis'];
         this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoAlegria', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];

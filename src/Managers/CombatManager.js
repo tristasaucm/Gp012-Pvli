@@ -24,6 +24,7 @@ class CombatManager{
 	actualTurn()
 	{
 		console.log (this.charactersQueue);
+		this.charactersQueue[0].onTurnStart()
 		if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
 		{
 			console.log ("[TURNO ENEMIGO]");
@@ -33,6 +34,7 @@ class CombatManager{
 			{
 				this.charactersQueue[0].play(this.charactersQueue[0].idleAnim);	// Volver a idle según el enemigo
 				this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+				this.charactersQueue[0].onTurnEnd();
 				this.nextCharactersTurn();	// Avanzar el turno después
 			});
 			this.charactersQueue[0].play(this.charactersQueue[0].attackAnim);
@@ -53,14 +55,17 @@ class CombatManager{
 	    /* == BOTÓN BÁSICO == */
 	    hud.changeBasicButtonFunction(() => {
 	        this.charactersQueue[0].BasicAttack(this);
+			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN HABILIDAD == */
 	    hud.changeHabilityButtonFunction(() => {
 	        this.charactersQueue[0].Skill(this);
+			this.charactersQueue[0].onTurnEnd();
 	    });
 	    /* == BOTÓN DEFINITIVA == */
 	    hud.changeDefinitiveButtonFunction(() => { 
 	        this.charactersQueue[0].Ultimate(this);
+			this.charactersQueue[0].onTurnEnd();
 	    });
 		hud.changeChangeButtonFunction(() => { 
 	        

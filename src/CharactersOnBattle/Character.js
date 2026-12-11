@@ -537,39 +537,34 @@ preUpdate(time, delta)
         this.damageReceived *= amount;
     }
 
-    /*modifyStat(statName, amount, isFlat = true)
-    {   
-        if (isFlat) this[statName] += amount;
-        else this[statName] *= amount;
-    }*/
-
     onTurnStart()
     {
         this.positiveQueue.forEach(positiveState =>
         {
-            if(!positiveState.isApplied() && !positiveState.isOnTurnEnd())
+            if (!positiveState.isApplied() && !positiveState.isOnTurnEnd())
             {
                 this['apply${positiveState.ID}'](positiveState);
                 positiveState.modifyDuration(-1);
-                if (positiveState.getDuration() === 0)
-                {
-                    let i = this.positiveQueue.indexOf(positiveState);
-                    this.positiveQueue.splice(i, 1);
-                }
-                positiveState.destroy();
+            }
+            if (positiveState.getDuration() === 0)
+            {
+                let i = this.positiveQueue.indexOf(positiveState);
+                this.positiveQueue.splice(i, 1);
+                this['unapply${negativeState.ID}'](positiveState);
             }
         });
         this.negativeQueue.forEach(negativeState =>
         {
-            if(!negativeState.isOnTurnEnd() && !negativeState.isApplied())
+            if (!negativeState.isApplied() && !negativeState.isOnTurnEnd())
             {
                 this['apply${negativeState.ID}'](negativeState);
                 negativeState.modifyDuration(-1);
-                if (negativeState.getDuration() === 0)
-                {
-                    let i = this.negativeQueue.indexOf(negativeState);
-                    this.negativeQueue.splice(i, 1);
-                }
+            }
+            if (negativeState.getDuration() === 0)
+            {
+                let i = this.negativeQueue.indexOf(negativeState);
+                this.negativeQueue.splice(i, 1);
+                this['unapply${negativeState.ID}'](negativeState);
             }
         });
     }
@@ -581,25 +576,26 @@ preUpdate(time, delta)
             {
                 this['apply${positiveState.ID}'](positiveState);
                 positiveState.modifyDuration(-1);
-                if (positiveState.getDuration() === 0)
-                {
-                    let i = this.positiveQueue.indexOf(positiveState);
-                    this.positiveQueue.splice(i, 1);
-                }
-                positiveState.destroy();
+            }
+            if (positiveState.getDuration() === 0)
+            {
+                let i = this.positiveQueue.indexOf(positiveState);
+                this.positiveQueue.splice(i, 1);
+                this['unapply${negativeState.ID}'](positiveState);
             }
         });
         this.negativeQueue.forEach(negativeState =>
         {
-            if (!negativeState.isOnTurnEnd() && !negativeState.isApplied())
+            if (!negativeState.isApplied() && !negativeState.isOnTurnEnd())
             {
                 this['apply${negativeState.ID}'](negativeState);
                 negativeState.modifyDuration(-1);
-                if (negativeState.getDuration() === 0)
-                {
-                    let i = this.negativeQueue.indexOf(negativeState);
-                    this.negativeQueue.splice(i, 1);
-                }
+            }
+            if (negativeState.getDuration() === 0)
+            {
+                let i = this.negativeQueue.indexOf(negativeState);
+                this.negativeQueue.splice(i, 1);
+                this['unapply${negativeState.ID}'](negativeState);
             }
         });
     }
@@ -624,6 +620,28 @@ preUpdate(time, delta)
     applyVomit()
     {
         this.protected = true;
+    }
+
+    unapplyDepression(state)
+    {
+        this.modifyDamage(1/state.getAmount());
+        this.modifyDamageReceived(1/state.getAmount());
+    }
+    unapplyPoison(state)
+    {
+        
+    }
+    unapplySleepy()
+    {
+        this.slept = false;
+    }
+    unapplyPsychoticEffect(state)
+    {
+        this.setPrecission(state.getAmount() * state.getStacks());
+    }
+    unapplyVomit()
+    {
+        this.protected = false;
     }
     
 }

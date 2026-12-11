@@ -16,6 +16,7 @@ export default class Selection extends Phaser.Scene {
 		super({ key: 'Dungeon' }); //seteamos el nobmre de la escena para el SceneManager
         this.posX = 0;
         this.posY = 0;
+        this.preBattle = false;
     
 	}
     init({battle = false, salaAntesCombate = 'Sala1', posXAntesCombate = 0, posYAntesCombate = 0}){

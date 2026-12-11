@@ -85,8 +85,8 @@ createEnemies(amount)
     this.enemiesQueue = [];
     this.storedEnemies = [];
     let enemyIndex = 0;
-    let enemies = ['ansiedad', 'trauma', 'pesadilla', 'auravisual', 'estres'];
-    let enemyAmount = [0, 0, 0, 0, 0];
+    let enemies = ['ansiedad', 'trauma', 'pesadilla', 'estres'];
+    let enemyAmount = [0, 0, 0, 0];
     let rnd = Phaser.Math.Between(0, enemies.length - 1);
 
     for (let i = 0; i < amount; i++)
@@ -151,16 +151,13 @@ createEnemies(amount)
         }
         rnd = Phaser.Math.Between(0, enemies.length - 1);
     }
-
-    if(this.enemiesQueue.length < 2){
-       this.enemiesQueue[0].setPosition(600, 300);
-       this.enemiesQueue[1].setPosition(700, 340);
-    }
-    else{
-       this.enemiesQueue[0].setPosition(600, 300);
-       this.enemiesQueue[1].setPosition(700, 340);
-       this.enemiesQueue[2].setPosition(550, 380);
-    }
+    let rndx = 550;
+    let rndy = 300;
+    this.enemiesQueue.forEach(element => {
+        rndx = 550 + Phaser.Math.Between(0,150);
+        rndy = 300 + Phaser.Math.Between(0,70);
+        element.setPosition(rndx, rndy);
+    });
 }
 createEmotions(amount)
 {

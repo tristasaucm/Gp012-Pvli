@@ -95,7 +95,7 @@ preUpdate(time, delta)
             this.scene.tweens.add
             ({
                 targets: this.Health,
-                Value:this.Health -=damage ,
+                Value:
                 alpha: 255,
                 duration: 300,
             });

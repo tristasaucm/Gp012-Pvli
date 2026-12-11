@@ -1,10 +1,7 @@
 import Character from '../Character.js';
 import IraInv from './IraInv.js';
-<<<<<<< HEAD
 import {combatManager} from '../../Managers/CombatManager.js';
-=======
 import {hud} from '../../Hud.js';
->>>>>>> main
 /**
  * Clase que representa un personaje Ira
  * @extends Character

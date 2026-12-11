@@ -83,6 +83,9 @@ export default class load extends Phaser.Scene {
         this.load.image('marcoTrauma', 'assets/TurnsUI/Trauma.png');
         this.load.image('marcoAnsiedad', 'assets/TurnsUI/Ansiedad.png');
         this.load.image('marcoPesadilla', 'assets/TurnsUI/Pesadilla.png');
+        this.load.image('marcoAuraVisual', 'assets/TurnsUI/AuraVisual.png');
+        this.load.image('marcoEstres', 'assets/TurnsUI/Estres.png');
+        this.load.image('marcoAnorexia', 'assets/TurnsUI/Anorexia.png');
 
         //Carga del tilemap
         this.load.image('Tiles','assets/Tilemap/TilemapSalas.png');
@@ -377,7 +380,7 @@ export default class load extends Phaser.Scene {
     	});
         this.anims.create({
         	key: 'auravisual_die',
-        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 0, end: 12 }),
+        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 0, end: 10 }),
         	frameRate: 5,
         	repeat: 0,
     	});

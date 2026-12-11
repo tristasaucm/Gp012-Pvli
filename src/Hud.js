@@ -12,7 +12,7 @@ class Hud{
 
         this.fondosBarras = ['fondoBarra', 'fondoBarraAnsiedad', 'fondoBarraTrauma', 'fondoBarraPesadilla', 'fondoBarraAuraVisual', 'fondoBarraEstres', 'fondoBarraAnorexia', 'fondoBarraBipolaridad', 'fondoBarraPsicosis'];
         this.rellenosBarras = ['barraAlegria', 'barraTristeza', 'barraMiedo', 'barraIra', 'barraAnsiedad', 'barraTrauma', 'barraPesadilla', 'barraAuraVisual', 'barraEstres', 'barraAnorexia', 'barraBipolaridad', 'barraPsicosis'];
-        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoIra', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla'];
+        this.turnosUI = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoIra', 'marcoAnsiedad', 'marcoTrauma', 'marcoPesadilla', 'marcoAuraVisual', 'marcoEstres', 'marcoAnorexia'];
         this.carasEmociones = ['caraAlegria', 'caraTristeza', 'caraMiedo', 'caraIra'];
         this.rellenosBotones = [0xFFFF85, 0x2B83FF, 0x952BFF, 0xDB000B];
         this.spriteCambioEmotion = ['marcoAlegria', 'marcoTristeza', 'marcoMiedo', 'marcoIra'];

@@ -118,7 +118,7 @@ export default class Alegria extends Character
         this.once('animationcomplete', () =>
         {
             this.play(this.idleAnim);
-            this.felicidad = new State('Felicidad', 'Attack', 50, 3);
+            this.felicidad = new State('Happiness', 1.05, false, 1, 1, false);
             scene.emotionsQueue.forEach(emotion => {
                 emotion.setAVto0();
                 emotion.addPositiveState(this.felicidad);
@@ -168,7 +168,6 @@ export default class Alegria extends Character
     aOEDmgBuffOn()
     {
         this.aOEDmg = true;
-        this.skills[0] = "Inflige daño a todos los enemigos."
     }
     ultBuffOn()
     {

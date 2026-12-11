@@ -484,7 +484,7 @@ export default class Selection extends Phaser.Scene {
         let auxName;
 
         let jarSpawnPerc = 50;
-        let rnd = Phaser.Math.Between(0, 7);
+        let rnd = Phaser.Math.Between(0, 5);
 
         if (coinflip < jarSpawnPerc) auxName = this.objsData.jar.name;
         else auxName = this.objsData.instant[rnd].name;

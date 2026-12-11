@@ -53,6 +53,8 @@ export default class Character extends Phaser.GameObjects.Sprite
         this.actionValue = 10000 / this.Speed;
         this.damage = 1.00;
         this.damageReceived = 1.00;
+        this.slept = false;
+        this.protected = false;
 
         /* === ESTADOS === */
         this.positiveQueue = [];
@@ -549,28 +551,28 @@ preUpdate(time, delta)
         {
             if (!positiveState.isApplied() && !positiveState.isOnTurnEnd())
             {
-                this['apply${positiveState.ID}'](positiveState);
+                this[`apply${positiveState.getID()}`](positiveState);
                 positiveState.modifyDuration(-1);
             }
             if (positiveState.getDuration() === 0)
             {
                 let i = this.positiveQueue.indexOf(positiveState);
                 this.positiveQueue.splice(i, 1);
-                this['unapply${negativeState.ID}'](positiveState);
+                this[`unapply${positiveState.getID()}`](positiveState);
             }
         });
         this.negativeQueue.forEach(negativeState =>
         {
             if (!negativeState.isApplied() && !negativeState.isOnTurnEnd())
             {
-                this['apply${negativeState.ID}'](negativeState);
+                this[`apply${negativeState.getID()}`](negativeState);
                 negativeState.modifyDuration(-1);
             }
             if (negativeState.getDuration() === 0)
             {
                 let i = this.negativeQueue.indexOf(negativeState);
                 this.negativeQueue.splice(i, 1);
-                this['unapply${negativeState.ID}'](negativeState);
+                this[`unapply${negativeState.getID()}`](negativeState);
             }
         });
     }
@@ -580,40 +582,45 @@ preUpdate(time, delta)
         {
             if (!positiveState.isApplied() && positiveState.isOnTurnEnd())
             {
-                this['apply${positiveState.ID}'](positiveState);
+                this[`apply${positiveState.getID()}`](positiveState);
                 positiveState.modifyDuration(-1);
             }
             if (positiveState.getDuration() === 0)
             {
                 let i = this.positiveQueue.indexOf(positiveState);
                 this.positiveQueue.splice(i, 1);
-                this['unapply${negativeState.ID}'](positiveState);
+                this[`unapply${positiveState.getID()}`](positiveState);
             }
         });
         this.negativeQueue.forEach(negativeState =>
         {
             if (!negativeState.isApplied() && !negativeState.isOnTurnEnd())
             {
-                this['apply${negativeState.ID}'](negativeState);
+                this[`apply${negativeState.getID()}`](negativeState);
                 negativeState.modifyDuration(-1);
             }
             if (negativeState.getDuration() === 0)
             {
                 let i = this.negativeQueue.indexOf(negativeState);
                 this.negativeQueue.splice(i, 1);
-                this['unapply${negativeState.ID}'](negativeState);
+                this[`unapply${negativeState.getID()}`](negativeState);
             }
         });
     }
 
+    applyHappiness(state)
+    {
+        this.modifyDamage(state.getAmount());
+        this.modifyDamageReceived(state.getAmount());
+    }
     applyDepression(state)
     {
-        this.modifyDmg(state.getAmount());
-        this.modifyDmgRec(state.getAmount());
+        this.modifyDamage(state.getAmount());
+        this.modifyDamageReceived(state.getAmount());
     }
     applyPoison(state)
     {
-        this.modifyCurrentHP(-state.getAmount());
+        this.gainHealthPercentage(-state.getAmount());
     }
     applySleepy()
     {
@@ -628,6 +635,11 @@ preUpdate(time, delta)
         this.protected = true;
     }
 
+    unapplyHappiness(state)
+    {
+        this.modifyDamage(1/state.getAmount());
+        this.modifyDamageReceived(1/state.getAmount());
+    }
     unapplyDepression(state)
     {
         this.modifyDamage(1/state.getAmount());
@@ -648,6 +660,11 @@ preUpdate(time, delta)
     unapplyVomit()
     {
         this.protected = false;
+    }
+
+    getSlept()
+    {
+        return this.slept;
     }
     
 }

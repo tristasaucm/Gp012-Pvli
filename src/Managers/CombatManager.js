@@ -30,12 +30,14 @@ class CombatManager{
 			console.log ("[TURNO ENEMIGO]");
 
 			hud.disableSkillButtons();
-			this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+			if (!this.charactersQueue[0].getSlept()) this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
+			else this.nextCharactersTurn();
 		}
 		else
 		{
 			console.log ("[TURNO JUGADOR]");
-			this.changeAndShowButtonSkills();
+			if (!this.charactersQueue[0].getSlept()) this.changeAndShowButtonSkills();
+			else this.nextCharactersTurn();
 		}
 		hud.updateTurnsUI(this.charactersQueue);
 	}
@@ -67,6 +69,7 @@ class CombatManager{
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
 	{
+		this.charactersQueue[0].onTurnEnd();
 		hud.updateHealthBars();
 		this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
 		this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)

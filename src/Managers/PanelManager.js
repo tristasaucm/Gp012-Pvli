@@ -48,25 +48,28 @@ class PanelManager{
             this.scene.scene.start("menu");
         });
 
-        let botonReturnDungeon = this.scene.add.text(325, 350 ,"Avanzar", 
+        if (!gameManager.getBoss())
         {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 },
-            fontStyle: 'bold'
-        });
-        botonReturnDungeon.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        botonReturnDungeon.setInteractive({ useHandCursor: true })
-        botonReturnDungeon.on("pointerover",()=>{ 
-            botonReturnDungeon.setScale(1).setStyle({ backgroundColor: "#4488dd" });
-        });
-        botonReturnDungeon.on("pointerout",()=>{ 
-            botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
-        });
-        botonReturnDungeon.on("pointerdown",()=>{
-            this.scene.scene.start("Dungeon",{battle:true, salaAntesCombate:this.scene.sala, posXAntesCombate:this.scene.posmazX, posYAntesCombate:this.scene.posmazY});
-        });
+            let botonReturnDungeon = this.scene.add.text(325, 350 ,"Avanzar", 
+            {
+                fontSize: "32px",
+                color: "#ffffff",
+                backgroundColor: "#2266aa",
+                padding: { x: 20, y: 10 },
+                fontStyle: 'bold'
+            });
+            botonReturnDungeon.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
+            botonReturnDungeon.setInteractive({ useHandCursor: true })
+            botonReturnDungeon.on("pointerover",()=>{ 
+                botonReturnDungeon.setScale(1).setStyle({ backgroundColor: "#4488dd" });
+            });
+            botonReturnDungeon.on("pointerout",()=>{ 
+                botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
+            });
+            botonReturnDungeon.on("pointerdown",()=>{
+                this.scene.scene.start("Dungeon",{battle:true, salaAntesCombate:this.scene.sala, posXAntesCombate:this.scene.posmazX, posYAntesCombate:this.scene.posmazY});
+            });
+        }
     }
     addLosePanel()
     {

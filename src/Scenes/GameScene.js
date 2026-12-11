@@ -56,7 +56,8 @@ create(){
 
     this.createEmotions(2);
 
-    if(this.emotionsQueue.length < 2)
+    if (gameManager.getBoss()) this.createBoss();
+    else if(this.emotionsQueue.length < 2)
     {
         this.createEnemies(2);
     }
@@ -94,7 +95,7 @@ createEnemies(amount)
             switch (rnd) 
             {
                 case (0):
-                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
+                    this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 300, 40, 80, enemyIndex));
                     enemyIndex++;
                     break;
                 case (1):
@@ -179,5 +180,11 @@ createEmotions(amount)
     {
         emotion.setVisible(false);
     });
+}
+
+createBoss()
+{
+    this.enemiesQueue.push(new Bipolaridad(this, 'bipolaridad', 300, 100, 150, 0));
+    this.enemiesQueue[0].setPosition(600, 150);
 }
 }

@@ -6,35 +6,35 @@
     "instant": [
         {
             "methodName": "gainHealthPercentage",
-            "name": "Dopamina",
+            "name": "objeto",
             "def": "Se aplica a una emoción. Restaura un 20% de su vida máxima.",
             "flat": false,
             "amount": 20
         },
         {
             "methodName": "removeAllNegativeState",
-            "name": "Oxitocina",
+            "name": "objeto",
             "def": "Se aplica a una emoción. Elimina cualquier condición negativa que se le haya aplicado.",
             "flat": true,
             "amount": 0
         },
         {
             "methodName": "boostNextDamage",
-            "name": "Adrenalina",
+            "name": "objeto",
             "def": "Se aplica a una emoción. Si en su próxima acción realiza daño directo, este se ve incrementado un 20%.",
             "flat": false,
             "amount": 20
         },
         {
             "methodName": "blockNextDamage",
-            "name": "GABA",
+            "name": "objeto",
             "def": "Se aplica a una emoción. Bloquea la próxima fuente de daño directo que reciba (incluido trampas fuera de combate).",
             "flat": true,
             "amount": 1
         },
         {
             "methodName": "reduceMadness",
-            "name": "Cordura",
+            "name": "objeto",
             "def": "Baja un 5% la barra de locura.",
             "flat": false,
             "amount": 5
@@ -42,7 +42,7 @@
         {
             "methodName": "setAV",
             "character": "miedo",
-            "name": "Impulso Sináptico",
+            "name": "objeto",
             "def": "Adelanta el turno de Miedo reduciendo su Action Value en 30 puntos.",
             "flat": true,
             "amount": -30,

@@ -110,7 +110,8 @@ export default class Player extends Phaser.GameObjects.Container {
     //En el preupdate se actualiza el motor de fisicas solo no hay que llamarlo en la escena
     preUpdate(time, delta)
     {
-        // Calculamos la direccion y distancia al punto
+        if(!gameManager.isPause()){
+            // Calculamos la direccion y distancia al punto
         let xdir = this.pointx -this.body.center.x;
         let ydir = this.pointy -this.body.center.y;
 
@@ -178,6 +179,8 @@ export default class Player extends Phaser.GameObjects.Container {
         this.emociones.forEach(sprite => {
             sprite.setFlipX(this.xDir < 0);
         });
+        }
+        
     }
     actualizarEmociones()
     {

@@ -1,3 +1,4 @@
+import Button from '../Button.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -39,37 +40,7 @@ export default class Credits extends Phaser.Scene{
 			fontSize: "20px",
         });
 
-        let botonBackMenu = this.add.text(200, 500 ,"MENU", {
-		    fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 }
-		});
-        botonBackMenu.setOrigin(0.5,0.5);
-        botonBackMenu.setInteractive({ useHandCursor: true });
-
-        botonBackMenu.on("pointerover",()=>{
-            this.tweens.add
-            ({
-                targets: botonBackMenu,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-            botonBackMenu.setStyle({ backgroundColor: "#4488dd" });
-        });
-        botonBackMenu.on("pointerout",()=>{
-             this.tweens.add
-            ({
-                targets: botonBackMenu,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-            botonBackMenu.setStyle({ backgroundColor: "#2266aa" });
-        });
-        botonBackMenu.on("pointerdown",()=>{
-            this.scene.start("menu");
-        });
+        // Boton para volver al menu
+        let botonBackMenu = new Button(this, 200, 500, "MENU", "32px", () =>{this.scene.start("menu");});
     }
 }

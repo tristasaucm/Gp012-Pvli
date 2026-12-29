@@ -1,6 +1,7 @@
 import {hud} from '../Hud.js';
 import {gameManager }from './GameManager.js';
 import {combatManager }from './CombatManager.js';
+import Button from '../Button.js';
 /*
     Clase que crea paneles
 */
@@ -23,58 +24,26 @@ class PanelManager{
         this.scene.sound.play('victoria');
         hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
-        this.scene.add.text(400, 250 ,"Victoria", 
+        this.scene.add.text(400, 250 ,"Combate superado", 
         {
             fontSize: "64px",
             color: "#005f15",
             fontStyle: 'bold'
         }).setOrigin(0.5,0.5);
-        let botonReturnMenu = this.scene.add.text(500, 350 ,"MENU", 
-        {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 },
-            fontStyle: 'bold'
-        });
-        botonReturnMenu.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        botonReturnMenu.setInteractive({ useHandCursor: true })
-        botonReturnMenu.on("pointerover",()=>{ 
-            botonReturnMenu.setScale(1).setStyle({ backgroundColor: "#4488dd" });
-        });
-        botonReturnMenu.on("pointerout",()=>{ 
-            botonReturnMenu.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
-        });
-        botonReturnMenu.on("pointerdown",()=>{
-            this.scene.scene.start("menu");
-        });
+
+        // Boton de vuelta al menu
+        let botonReturnMenu = new Button(this.scene, 500, 350, "MENU", "32px",()=>{this.scene.scene.start("menu");});
 
         if (!gameManager.getBoss())
         {
-            let botonReturnDungeon = this.scene.add.text(325, 350 ,"Avanzar", 
-            {
-                fontSize: "32px",
-                color: "#ffffff",
-                backgroundColor: "#2266aa",
-                padding: { x: 20, y: 10 },
-                fontStyle: 'bold'
-            });
-            botonReturnDungeon.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-            botonReturnDungeon.setInteractive({ useHandCursor: true })
-            botonReturnDungeon.on("pointerover",()=>{ 
-                botonReturnDungeon.setScale(1).setStyle({ backgroundColor: "#4488dd" });
-            });
-            botonReturnDungeon.on("pointerout",()=>{ 
-                botonReturnDungeon.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
-            });
-            botonReturnDungeon.on("pointerdown",()=>{
+            let botonReturnDungeon = new button(this.scene, 325, 350, "Avanzar", "32px", ()=>{
                 this.scene.scene.start("Dungeon",{battle:true, salaAntesCombate:this.scene.sala, posXAntesCombate:this.scene.posmazX, posYAntesCombate:this.scene.posmazY});
             });
         }
     }
     addLosePanel()
     {
-         this.scene.sound.play('derrota');
+        this.scene.sound.play('derrota');
         gameManager.changePause();
         hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
@@ -84,37 +53,19 @@ class PanelManager{
             color: "#5f0000",
             fontStyle: 'bold'
         }).setOrigin(0.5,0.5);
-        let botonReturnMenu = this.scene.add.text(400, 350 ,"MENU", 
-        {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 },
-            fontStyle: 'bold'
-        });
-        botonReturnMenu.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        botonReturnMenu.setInteractive({ useHandCursor: true })
-        botonReturnMenu.on("pointerover",()=>{ 
-            botonReturnMenu.setScale(1).setStyle({ backgroundColor: "#4488dd" });
-        });
-        botonReturnMenu.on("pointerout",()=>{ 
-            botonReturnMenu.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
-        });
-        botonReturnMenu.on("pointerdown",()=>{
+        
+        let botonReturnMenu = new Button(this.scene, 400, 350, "MENU", "32px", ()=>{
             this.scene.scene.start("menu");
             gameManager.changeUnPause();
         });
     }
     addPausePanel(battle = false){
 
-        if(battle){
-        hud.disableSkillButtons();
-        }else{
-            gameManager.changePause();
-        }
+        if(battle){ hud.disableSkillButtons();}
+        else{ gameManager.changePause();}
         
         //Añadimos los huecos del inventario 
-        let imagenes = panelManager.addInventory(battle);
+        let imagenes = this.addInventory(battle);
         this.panel =  this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
         this.texto=  this.scene.add.text(400, 225 ,"Pausa", 
         {
@@ -122,75 +73,13 @@ class PanelManager{
             color: "#5f0000",
             fontStyle: 'bold'
         }).setOrigin(0.5,0.5).setScrollFactor(0, 0);
-        this.botonReturnMenu = this.scene.add.text(400, 300 ,"MENU", 
-        {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 },
-            fontStyle: 'bold'
-        });
-        this.botonReturnMenu.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        this.botonReturnMenu.setInteractive({ useHandCursor: true })
-        this.botonReturnMenu.on("pointerover",()=>{ 
-            this.botonReturnMenu.setStyle({ backgroundColor: "#4488dd" });
-            this.scene.tweens.add
-            ({
-                targets: this.botonReturnMenu,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-        this.botonReturnMenu.on("pointerout",()=>{ 
-            this.botonReturnMenu.setStyle({ backgroundColor: "#2266aa" });
-             this.scene.tweens.add
-            ({
-                targets: this.botonReturnMenu,
-                scale: 0.8,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-        this.botonReturnMenu.on("pointerdown",()=>{
-            this.scene.scene.start("menu");
-        });
-        this.botonReturnPartida = this.scene.add.text(400, 375 ,"Volver", 
-        {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 },
-            fontStyle: 'bold'
-        });
-        this.botonReturnPartida.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-        this.botonReturnPartida.setInteractive({ useHandCursor: true })
-        this.botonReturnPartida.on("pointerover",()=>{ 
-            this.botonReturnPartida.setStyle({ backgroundColor: "#4488dd" });
-             this.scene.tweens.add
-            ({
-                targets: this.botonReturnPartida,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-        this.botonReturnPartida.on("pointerout",()=>{ 
-            this.botonReturnPartida.setScale(0.8).setStyle({ backgroundColor: "#2266aa" });
-            this.scene.tweens.add
-            ({
-                targets: this.botonReturnPartida,
-                scale: 0.8,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-        this.botonReturnPartida.on("pointerdown",()=>{
-            if(battle){
-            hud.enableSkillButtons(combatManager.charactersQueue[0]);
-            }else{
-                gameManager.changeUnPause();
-            }
+
+        // Boton de vuelta al menu
+        this.botonReturnMenu = new Button(this.scene, 400, 300, "MENU", "32px", () =>{this.scene.scene.start("menu");});
+        // Boton de vuelta a la partida
+        this.botonReturnPartida = new Button(this.scene, 400, 375, "Volver", "32px", () =>{
+            if(battle){ hud.enableSkillButtons(combatManager.charactersQueue[0]);}
+            else{ gameManager.changeUnPause();}
             this.botonReturnMenu.destroy();
             this.botonReturnPartida.destroy();
             this.panel.destroy();
@@ -198,53 +87,12 @@ class PanelManager{
             imagenes.forEach(objeto=>{
                 objeto.destroy();
             });
-
         });
     }
     setPauseButton()
     {
-        /* == BOTÓN MENU == */
-        this.scene.pointer = this.scene.input.activePointer;
-    
-        const botonPausa = this.scene.add.text(760, 25, "[]", {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 5, y: 5 }
-        });
-
-        botonPausa.setOrigin(0.5);
-        botonPausa.setInteractive({ useHandCursor: true });
-
-        // Al pasar el ratón por encima
-        botonPausa.on("pointerover", () => {
-            botonPausa.setStyle({ backgroundColor: "#4488dd" });
-            this.scene.tweens.add
-            ({
-                targets: botonPausa,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al retirar el ratón
-        botonPausa.on("pointerout", () => {
-            botonPausa.setStyle({ backgroundColor: "#2266aa" });
-            this.scene.tweens.add
-            ({
-                targets: botonPausa,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al pulsar el botón
-        botonPausa.on("pointerdown", () => {
-            panelManager.addPausePanel(true);
-        });
-        
+        /* == Boton de pausa == */
+        const botonPausa = new Button(this.scene, 760, 25, "[]", "32px", () =>{this.addPausePanel(true);});
     }
     addInventory(battle){
         //console.log(gameManager.getInventory());
@@ -279,41 +127,11 @@ class PanelManager{
             //Añadimos el boton de soltar que destruye el objeto
             let texto = "Soltar";
             if(battle){
-                texto = "Usar"
+                texto = "Usar";
             }
-            let botondeleteobjeto = this.scene.add.text(200+i*120, 550 ,texto, 
-            {
-                fontSize: "32px",
-                color: "#ffffff",
-                backgroundColor: "#2266aa",
-                padding: { x: 20, y: 10 },
-                fontStyle: 'bold'
-            });
-            botondeleteobjeto.setScale(0.8).setOrigin(0.5,0.5).setScrollFactor(0,0);
-            botondeleteobjeto.setInteractive({ useHandCursor: true })
-            botondeleteobjeto.on("pointerover",()=>{ 
-                botondeleteobjeto.setStyle({ backgroundColor: "#4488dd" });
-                
-                this.scene.tweens.add
-                ({
-                    targets: botondeleteobjeto,
-                    scale: 1,
-                    alpha: 255,
-                    duration: 100,
-                });
-            });
-            botondeleteobjeto.on("pointerout",()=>{ 
-                botondeleteobjeto.setStyle({ backgroundColor: "#2266aa" });
-                this.scene.tweens.add
-                ({
-                    targets: botondeleteobjeto,
-                    scale: 0.8,
-                    alpha: 255,
-                    duration: 100,
-                });
-            });
-            botondeleteobjeto.on("pointerdown",()=>{
+            let botondeleteobjeto = new Button(this.scene, 200+i*120, 550, texto, "32px", () =>{
                 gameManager.deleteInventoryPos(i);
+                gameManager.changeUnPause();
                 //Destruimos las cosas 
                 if(battle){
                 hud.enableSkillButtons(combatManager.charactersQueue[0]);
@@ -326,7 +144,6 @@ class PanelManager{
                 imagenes.forEach(objeto=>{
                     objeto.destroy();
                 });
-                
             });
             imagenes.push(objeto);
             imagenes.push(botondeleteobjeto);

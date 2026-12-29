@@ -1,4 +1,5 @@
 import { gameManager } from '../Managers/GameManager.js';
+import Button from '../Button.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -29,76 +30,22 @@ export default class Selection extends Phaser.Scene {
 
         let emocionesDesbloqueadas = gameManager.getUnlockedEmotions();
 
+        // Botones de eleccion de emocion
         for (let i = 0; i < emocionesDesbloqueadas.length; i++)
         {
-            let boton = this.add.text(150 + 170*i, 300, emocionesDesbloqueadas[i], {
-                fontSize: "24px",
-                color: "#ffffff",
-                backgroundColor: "#2266aa",
-                padding: { x: 10, y: 7 }
-            }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-            // Al pasar el mouse por encima
-            boton.on("pointerover", () => {
-                boton.setStyle({ backgroundColor: "#4488dd" });
-                this.tweens.add
-                ({
-                    targets: boton,
-                    scale: 1.2,
-                    alpha: 255,
-                    duration: 100,
-                });
-            });
-            // Al retirar el mouse
-            boton.on("pointerout", () => {
-                boton.setStyle({ backgroundColor: "#2266aa" });
-                this.tweens.add
-                ({
-                    targets: boton,
-                    scale: 1,
-                    alpha: 255,
-                    duration: 100,
-                });
-            });
-            // Al hacer click
-            boton.on("pointerdown", () => {
+            let boton = new Button(this, 150 + 170*i, 300, emocionesDesbloqueadas[i], "24px", () =>{
                 gameManager.selectFirstEmotion(emocionesDesbloqueadas[i], this);
                 this.scene.start("Dungeon");
             });
         }
-         let Combate = this.add.text(400, 500, "Combate", { 
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 10, y: 7 }
-        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-        // Al pasar el mouse por encima
-        Combate.on("pointerover", () => {
-            Combate.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
-            ({
-                targets: Combate,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-        // Al retirar el mouse
-        Combate.on("pointerout", () => {
-            Combate.setStyle({ backgroundColor: "#2266aa" });
-            this.tweens.add
-            ({
-                targets: Combate,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-        // Al hacer click
-        Combate.on("pointerdown", () => {
+        // Boton para ir dirrectamente a un combate
+        let Combate = new Button(this,400, 500, "Combate", "32px", () =>{
             gameManager.selectFirstEmotion(emocionesDesbloqueadas[0], this);
-            gameManager.saveEmotion("tristeza", this);
-            gameManager.saveEmotion("miedo", this);
-            gameManager.saveEmotion("ira", this);
+            console.log("Primera emoción seleccionada");
+            gameManager.saveEmotion('tristeza', this);
+            gameManager.saveEmotion('miedo', this);
+            gameManager.saveEmotion('ira', this);
+            console.log("Emociones:", gameManager.getUnlockedEmotions());
             this.scene.start("game", {currentSala:"Sala2", posmazX:360, posmazY:780});
         });
     }

@@ -1,4 +1,5 @@
-import { gameManager } from '../Managers/GameManager.js'
+import { gameManager } from '../Managers/GameManager.js';
+import Button from '../Button.js';
 /**
  * Escena principal.
  * @extends Phaser.Scene
@@ -35,122 +36,14 @@ export default class Menu extends Phaser.Scene {
 
 		/* === BOTONES === */
     
-	    const botonJugar = this.add.text(200, 300, "JUGAR", {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 }
-        });
+        // Boton empezar partida
+	    const botonJugar = new Button(this, 200, 300, "JUGAR", "32px", () =>{this.scene.start("Selection");});
 
-        botonJugar.setOrigin(0.5);
-        botonJugar.setInteractive({ useHandCursor: true });
+        // Boton escena creditos
+		const botonCreditos = new Button(this, 200, 400, "CREDITOS", "32px", () =>{this.scene.start("credits");});
 
-        // Al pasar el ratón por encima
-        botonJugar.on("pointerover", () => {
-            botonJugar.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
-            ({
-                targets: botonJugar,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al retirar el ratón
-        botonJugar.on("pointerout", () => {
-            botonJugar.setStyle({ backgroundColor: "#2266aa" });
-            this.tweens.add
-            ({
-                targets: botonJugar,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al pulsar el botón
-        botonJugar.on("pointerdown", () => {
-            this.scene.start("Selection");
-        });
-
-		const botonCreditos = this.add.text(200, 400, "CREDITOS", {
-		    fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 20, y: 10 }
-		})
-
-		botonCreditos.setOrigin(0.5);
-        botonCreditos.setInteractive({ useHandCursor: true });
-
-        // Al pasar el ratón por encima
-        botonCreditos.on("pointerover", () => {
-            botonCreditos.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
-            ({
-                targets: botonCreditos,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al retirar el ratón
-        botonCreditos.on("pointerout", () => {
-            botonCreditos.setStyle({ backgroundColor: "#2266aa" });
-             this.tweens.add
-            ({
-                targets: botonCreditos,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al pulsar el botón
-        botonCreditos.on("pointerdown", () => {
-            this.scene.start("credits");
-        });
         //Boton para pantalla completa
-        const botonPantCompleta = this.add.text(760, 565, "[]", {
-            fontSize: "32px",
-            color: "#ffffff",
-            backgroundColor: "#2266aa",
-            padding: { x: 5, y: 5 }
-        });
-
-        botonPantCompleta.setOrigin(0.5);
-        botonPantCompleta.setInteractive({ useHandCursor: true });
-
-        // Al pasar el ratón por encima
-        botonPantCompleta.on("pointerover", () => {
-            botonPantCompleta.setStyle({ backgroundColor: "#4488dd" });
-            this.tweens.add
-            ({
-                targets: botonPantCompleta,
-                scale: 1.2,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al retirar el ratón
-        botonPantCompleta.on("pointerout", () => {
-            botonPantCompleta.setStyle({ backgroundColor: "#2266aa" });
-            this.tweens.add
-            ({
-                targets: botonPantCompleta,
-                scale: 1,
-                alpha: 255,
-                duration: 100,
-            });
-        });
-
-        // Al pulsar el botón
-        botonPantCompleta.on("pointerdown", () => {
-            this.scale.toggleFullscreen();
-        });
+        const botonPantCompleta = new Button(this, 760, 565, "[]", "32px", () =>{this.scale.toggleFullscreen();});
 	}
 
 }

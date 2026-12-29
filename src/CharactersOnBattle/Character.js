@@ -164,9 +164,10 @@ preUpdate(time, delta)
             y: damageText.y - 60,
             alpha: 0,
             duration: 800,
+            onComplete: () => {damageText.destroy();}
         });
 
-        onComplete: () => {damageText.destroy();}
+        
     };
 
     /* === AUMENTO DE VIDA === */

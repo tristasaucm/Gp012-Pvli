@@ -24,7 +24,7 @@ class PanelManager{
         this.scene.sound.play('victoria');
         hud.disableSkillButtons();
         this.scene.add.image(400,300,'fondomenu').setOrigin(0.5,0.5).setScale(0.1).setScrollFactor(0, 0);
-        this.scene.add.text(400, 250 ,"Combate superado", 
+        this.scene.add.text(400, 250 ,"Victoria", 
         {
             fontSize: "64px",
             color: "#005f15",
@@ -36,7 +36,7 @@ class PanelManager{
 
         if (!gameManager.getBoss())
         {
-            let botonReturnDungeon = new button(this.scene, 325, 350, "Avanzar", "32px", ()=>{
+            let botonReturnDungeon = new Button(this.scene, 325, 350, "Avanzar", "32px", ()=>{
                 this.scene.scene.start("Dungeon",{battle:true, salaAntesCombate:this.scene.sala, posXAntesCombate:this.scene.posmazX, posYAntesCombate:this.scene.posmazY});
             });
         }

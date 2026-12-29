@@ -151,13 +151,12 @@ createEnemies(amount)
         }
         rnd = Phaser.Math.Between(0, enemies.length - 1);
     }
-    let rndx = 550;
-    let rndy = 300;
-    this.enemiesQueue.forEach(element => {
-        rndx = 550 + Phaser.Math.Between(0,150);
-        rndy = 300 + Phaser.Math.Between(0,70);
-        element.setPosition(rndx, rndy);
-    });
+    // Posiciones de los enemigos
+    if (this.enemiesQueue[0]) this.enemiesQueue[0].setPosition(500, 270);
+
+    if (this.enemiesQueue[1]) this.enemiesQueue[1].setPosition(600, 420);
+
+    if (this.enemiesQueue[2]) this.enemiesQueue[2].setPosition(700, 270);
 }
 createEmotions(amount)
 {

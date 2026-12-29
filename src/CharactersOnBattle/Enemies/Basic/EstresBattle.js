@@ -26,7 +26,6 @@ export default class EstresBattle extends Character{
             if(random< probGolpe)
             {
                 emotionsQueue[this.RandomNumber(0, emotionsQueue.length - 1)].takeDamage(this.Attack);
-                combatManager.nextCharactersTurn();
             }else this.showMiss();
 
             combatManager.nextCharactersTurn();

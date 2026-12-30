@@ -33,7 +33,7 @@ class CombatManager{
 		{
 			console.log ("[TURNO ENEMIGO]");	// NOTA : LIMPIAR LOS CONSOLE LOG
 			// Se deshabilitan los botones de habilidades
-			huddisableSkillButtons();
+			hud.disableSkillButtons();
 			// Si tienen el estado "Dormido" no actúan
 			if (!this.charactersQueue[0].getSlept()) this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue); // NOTA : GETSLEPT DEBERIA IR EN EL CHARACTER
 			else this.nextCharactersTurn(); // NOTA : ESTA FUNCIÓN ESTÁ DISPERSADA POR TODO EL CÓDIGO Y NO DEBERÍA SER ASÍ

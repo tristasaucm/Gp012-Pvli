@@ -45,38 +45,51 @@ init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
     this.charactersQueue = [];
     this.storedEmotionsQueue = [];
     this.storedEnemiesQueue = [];
-    this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
 }
 create(){
-    // Reiniciamos el array de salas visitadas
+    // Reiniciamos el array de salas visitadas para la sala de batalla
     gameManager.ResetSalasVisitadas();
+
     // Fondo del juego
     this.add.image(0,0,'fondojuego').setOrigin(0,0).setDisplaySize(this.scale.width, this.scale.height);
 
+    // Se crean 2 emociones porque solo se pueden ver un máximo de 2 emociones a la vez en batalla
     this.createEmotions(2);
 
+    // Crea un boss si es sala de boss
     if (gameManager.getBoss()) this.createBoss();
-    if(this.emotionsQueue.length + this.storedEmotionsQueue.length < 2)
+    else
     {
-        this.createEnemies(2);
+        // Si hay menos de 2 emociones en batalla entonces solo se crean 2 enemigos para balancear el combate
+        if(this.emotionsQueue.length + this.storedEmotionsQueue.length < 2)
+        {
+            this.createEnemies(2);  // NOTA : Hacer mejor esto
+        }
+        else this.createEnemies(5);
     }
-    else this.createEnemies(5);
-
+    
     gameManager.SetEnemiesQueue(this.enemiesQueue);
 
-    // Mete todos los enemigos y personajes
+    // Mete todos los enemigos y personajes a los turnos
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
 
     // Reordena segun el action value
     this.charactersQueue.sort((a, b) => a.getCurrentAV() - b.getCurrentAV());
 
     /* == HUD Y FONDOS == */
+
     hud.init(this, true);
+    
+    // Inicia la UI de barra de turnos
     hud.createTurnsUI(this.charactersQueue)
+    // Cuando le das al botón de cambio de personaje aparecen los paneles de los personajes fuera de batalla
     hud.createCambioEmotion(this.storedEmotionsQueue)
+
     panelManager.init(this);
+    // Crea un botón de pausa
     panelManager.setPauseButton();
 
+    // Se inicia el combate
     combatManager.init(this.charactersQueue, this.emotionsQueue, this.enemiesQueue, this.storedEnemiesQueue, this.storedEmotionsQueue);
     combatManager.actualTurn();  // Primer turno del combate, le toca actuar al personaje en la posición [0] de 'charactersQueue'
 }
@@ -84,9 +97,13 @@ createEnemies(amount)
 {
     this.enemiesQueue = [];
     this.storedEnemies = [];
+    // Para saber la barra de vida correspondiente de cada enemigo
     let enemyIndex = 0;
+    // Todos los enemigos que pueden estar en batalla
     let enemies = ['ansiedad', 'trauma', 'pesadilla', 'estres'];
+    // Contador de cada tipo de enemigo para que no hayan demasiado repetidos
     let enemyAmount = [0, 0, 0, 0];
+    
     let rnd = Phaser.Math.Between(0, enemies.length - 1);
 
     for (let i = 0; i < amount; i++)
@@ -94,9 +111,11 @@ createEnemies(amount)
         /* == ENEMIGOS RANDOM == */ 
         switch (enemies[rnd]) 
         {
+            // NOTA : enmy global
             case ('ansiedad'):
                 if (i < 3) this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
-                else {
+                else 
+                {
                     let enmy = new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex)
                     this.storedEnemiesQueue.push(enmy);
                     enmy.setVisible(false);
@@ -106,7 +125,8 @@ createEnemies(amount)
 
             case ('trauma'):
                 if (i < 3) this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex));
-                else {
+                else 
+                {
                     let enmy1 = new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex);
                     this.storedEnemiesQueue.push(enmy1);
                     enmy1.setVisible(false);
@@ -116,7 +136,8 @@ createEnemies(amount)
 
             case ('pesadilla'):
                 if (i < 3) this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex));
-                else {
+                else 
+                {
                     let enmy2 = new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex);
                     this.storedEnemiesQueue.push(enmy2);
                     enmy2.setVisible(false);
@@ -126,7 +147,8 @@ createEnemies(amount)
 
             case ('auravisual'):
                 if (i < 3) this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex));
-                else {
+                else 
+                {
                     let enmy3 = new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex);
                     this.storedEnemiesQueue.push(enmy3);
                     enmy3.setVisible(false);
@@ -136,7 +158,8 @@ createEnemies(amount)
 
             case('estres'):
                 if (i < 3) this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
-                else {
+                else 
+                {
                     let enmy4 = new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex);
                     this.storedEnemiesQueue.push(enmy4);
                     enmy4.setVisible(false);
@@ -144,8 +167,10 @@ createEnemies(amount)
                 enemyIndex++;
             break;
         }
+        // NOTA IMPORTANTE : SE ELIMINA UN ENEMIGO PERO EL CONTADOR DE CREAR ENEMIGOS SIGUE AVANZANDO
         enemyAmount[rnd]++;
-        if (enemyAmount[rnd] >=2){
+        if (enemyAmount[rnd] >=2)
+        {
             enemies.splice(rnd, 1);
             enemyAmount.splice(rnd, 1);
         }
@@ -161,7 +186,7 @@ createEnemies(amount)
 createEmotions(amount)
 {
     this.emotionsQueue = [];
-    this.storedEmotionsQueue = [];
+    this.storedEmotions = [];
     let emotionsQueueAux = gameManager.createEmotionsQueue(this);
     let i = 0;
 

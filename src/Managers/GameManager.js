@@ -196,7 +196,7 @@ class GameManager
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
     SetEnemiesQueue(enemies)
     {
-        this.enemiesQueue = enemies;
+        this.enemiesQueue = enemies; // NOTA : solo sirve para HUD, mejor pasarlo a HUD
     }
     // Devuelve la lista de emociones 
     createEmotionsQueue(scene)

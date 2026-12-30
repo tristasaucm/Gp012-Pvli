@@ -14,7 +14,8 @@ class CombatManager{
 		this.enemiesQueue = [];
 		this.rndPerc = new Phaser.Math.RandomDataGenerator();  // Generador de números aleatorios de Phaser
     }
-	init(characters, emotions, enemies, storedEnemies, storedEmotions){
+	init(characters, emotions, enemies, storedEnemies, storedEmotions)
+	{
 		this.charactersQueue = characters;
 		this.emotionsQueue = emotions;
 		this.enemiesQueue = enemies;
@@ -23,19 +24,23 @@ class CombatManager{
 	}
 	actualTurn()
 	{
-		console.log (this.charactersQueue);
+		console.log (this.charactersQueue);   // NOTA : LIMPIAR LOS CONSOLE LOG
+
+		// Actualiza los estados de comienzo de turno
 		this.charactersQueue[0].onTurnStart()
+
 		if (this.charactersQueue[0].isEnemy())  // Vemos si el personaje más rapido es un enemigo (si no, será siempre una emoción)
 		{
-			console.log ("[TURNO ENEMIGO]");
-
-			hud.disableSkillButtons();
-			if (!this.charactersQueue[0].getSlept()) this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue);
-			else this.nextCharactersTurn();
+			console.log ("[TURNO ENEMIGO]");	// NOTA : LIMPIAR LOS CONSOLE LOG
+			// Se deshabilitan los botones de habilidades
+			huddisableSkillButtons();
+			// Si tienen el estado "Dormido" no actúan
+			if (!this.charactersQueue[0].getSlept()) this.charactersQueue[0].action(this.emotionsQueue, this.enemiesQueue); // NOTA : GETSLEPT DEBERIA IR EN EL CHARACTER
+			else this.nextCharactersTurn(); // NOTA : ESTA FUNCIÓN ESTÁ DISPERSADA POR TODO EL CÓDIGO Y NO DEBERÍA SER ASÍ
 		}
 		else
 		{
-			console.log ("[TURNO JUGADOR]");
+			console.log ("[TURNO JUGADOR]");	// NOTA : LIMPIAR LOS CONSOLE LOG
 			if (!this.charactersQueue[0].getSlept()) this.changeAndShowButtonSkills();
 			else this.nextCharactersTurn();
 		}
@@ -57,8 +62,9 @@ class CombatManager{
 	    });
 	    /* == BOTÓN DEFINITIVA == */
 	    hud.changeDefinitiveButtonFunction(() => { 
-	        this.charactersQueue[0].Ultimate(this);
+	        this.charactersQueue[0].Ultimate(this);  // NOTA : A VECES LAS DEFINITIVAS NO EXISTEN
 	    });
+		/* == BOTÓN CAMBIO PERSONAJE == */
 		hud.changeChangeButtonFunction(() => { 
 			hud.updateCambioEmotion(this.storedEmotionsQueue);
 			hud.changeChangeEmotionButtonFunction((index) => 
@@ -68,11 +74,16 @@ class CombatManager{
 	// Serie de funciones para calcular el siguiente turno
 	nextCharactersTurn()
 	{
+		// Actualiza el estado del personaje que acaba de actuar
 		this.charactersQueue[0].onTurnEnd();
+		// Actualiza la barra de vida de todos
 		hud.updateHealthBars();
-		this.cleanDeadCharacters(); // Eliminamos los personajes que esten muertos
-		this.updateaVs();  // Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)
-		this.resortCharactersQueue();  // Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
+		// Eliminamos los personajes que esten muertos
+		this.cleanDeadCharacters(); 
+		// Modificamos los aVs de todos los personajes para que la cola avance "virtualmente" (aún no se cambia ninguna posición)
+		this.updateaVs();  
+		// Ahora sí, se reordena la lista para colocar al que acaba de actuar dónde le toca, y determinar quién actua ahora
+		this.resortCharactersQueue();  
 		if (this.charactersQueue[0].isEnemy()) hud.setTurnoRival();
 		else hud.setTurnoJugador();
 		if (!this.enemiesQueue.length == 0 && !this.emotionsQueue.length == 0) this.actualTurn();
@@ -81,15 +92,15 @@ class CombatManager{
 			else panelManager.addLosePanel();
 		}
 	}
-	cleanDeadCharacters() 
+	cleanDeadCharacters()  // NOTA : CAMBIAR TODO
 	{
 		// Funcion auxiliar para procesar cualquier array de personajes
-		const processQueue = (queue) => {
+		const processQueue = (queue) => {  // NOTA : LET MEJOR QUE CONST?
 			return queue.filter(character => 
 			{
 				if (!character.isAlive()) {
 					// Destruye el sprite / objeto visual en Phaser para que desaparezca
-					if (character.active) {
+					if (character.active) { // NOTA : REVISAR ESTA COSA LLAMADA ACTIVE
 						
 						character.once('animationcomplete', () =>
 						{
@@ -100,7 +111,7 @@ class CombatManager{
 							else this.updateEmotion(character);
 
 							character.destroy();
-							hud.updateTurnsUI(this.charactersQueue);
+							hud.updateTurnsUI(this.charactersQueue); // NOTA : A LO MEJOR CONVIENE QUITARLO
 						});
 						character.play(character.dieAnim);
 					}
@@ -169,26 +180,32 @@ class CombatManager{
 		*/
 		this.charactersQueue.sort((a, b) => 
 		{
+			// Ordena por aV
 			if (a.getCurrentAV() != b.getCurrentAV())
 				return a.getCurrentAV() - b.getCurrentAV();
-
+			// Ordena por velocidad
 			if (a.getCurrentSpeed() != b.getCurrentSpeed())
 				return b.getCurrentSpeed() - a.getCurrentSpeed();
-
+			// Ordena si es enemigo o aliado
 			if (a.isEnemy() != b.isEnemy())
 			{
-				if (a.isEnemy() == true) return -1;
+				if (a.isEnemy()) return -1;
 				else return 1;
 			}
+			// Ordena por la cantidad de acciones
 			return a.getactionsThisBattle() - b.getactionsThisBattle();
+
+			// NOTA : COIN AQUI
     	});
 	}
 	chooseTarget(callback, type)
 	{
+		// Type depende de si se pide elegir un aliado o un enemigo
 		type.forEach(target => {
 
 			target.removeAllListeners("pointerdown");
 			target.setInteractive();
+			// NOTA : target.useHandCursor(true);
 			target.once("pointerdown", () => 
 			{
 				type.forEach(e => 
@@ -197,6 +214,7 @@ class CombatManager{
 					e.removeAllListeners("pointerdown");
 				});
 				hud.disableSkillButtons();
+				// Emoción usa habilidad sobre el target
 				callback(target);
 			});
 		});

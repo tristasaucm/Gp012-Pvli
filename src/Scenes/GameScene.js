@@ -30,7 +30,7 @@ constructor()
     this.enemiesQueue = [];
     this.charactersQueue = [];
 
-    this.storedEmotionQueue = [];
+    this.storedEmotionsQueue = [];
     this.storedEnemiesQueue = [];
 }
 init({posmazX = 100,posmazY = 300,currentSala = 0,data}){
@@ -60,15 +60,23 @@ create(){
     if (gameManager.getBoss()) this.createBoss();
     else
     {
-        // Si hay menos de 2 emociones en batalla entonces solo se crean 2 enemigos para balancear el combate
-        if(this.emotionsQueue.length + this.storedEmotionsQueue.length < 2)
+        // Creamos una cantidad de enemigos dependiendo de la cantidad de emociones que tengas
+        let cantEmociones = this.emotionsQueue.length + this.storedEmotionsQueue.length;
+        switch (cantEmociones) 
         {
-            this.createEnemies(2);  // NOTA : Hacer mejor esto
+            case 1: this.createEnemies(2);
+                break;
+            case 2: this.createEnemies(3);
+                break;
+            case 3: this.createEnemies(4);
+                break;
+            case 4: this.createEnemies(5);
+                break;
         }
-        else this.createEnemies(5);
     }
     
     gameManager.SetEnemiesQueue(this.enemiesQueue);
+    gameManager.SetEmotionsQueue(this.emotionsQueue, this.storedEmotionsQueue);
 
     // Mete todos los enemigos y personajes a los turnos
     this.charactersQueue = [...this.emotionsQueue, ...this.enemiesQueue];
@@ -100,80 +108,56 @@ createEnemies(amount)
     // Para saber la barra de vida correspondiente de cada enemigo
     let enemyIndex = 0;
     // Todos los enemigos que pueden estar en batalla
-    let enemies = ['ansiedad', 'trauma', 'pesadilla', 'estres'];
+    let enemies = ['ansiedad', 'trauma', 'pesadilla', 'auravisual', 'estres'];
     // Contador de cada tipo de enemigo para que no hayan demasiado repetidos
-    let enemyAmount = [0, 0, 0, 0];
+    let enemyAmount = [0, 0, 0, 0, 0];
     
     let rnd = Phaser.Math.Between(0, enemies.length - 1);
 
     for (let i = 0; i < amount; i++)
     {
-        /* == ENEMIGOS RANDOM == */ 
-        switch (enemies[rnd]) 
+        /* == ENEMIGOS RANDOM == */
+        // Solo creamos otro si hay menos de 2 enemigos del mismo tipo para evitar muchos enemigos iguales
+        if (enemyAmount[rnd] < 2)
         {
-            // NOTA : enmy global
-            case ('ansiedad'):
-                if (i < 3) this.enemiesQueue.push(new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex));
-                else 
-                {
-                    let enmy = new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex)
-                    this.storedEnemiesQueue.push(enmy);
-                    enmy.setVisible(false);
-                }
-                enemyIndex++;
-            break;
-
-            case ('trauma'):
-                if (i < 3) this.enemiesQueue.push(new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex));
-                else 
-                {
-                    let enmy1 = new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex);
-                    this.storedEnemiesQueue.push(enmy1);
-                    enmy1.setVisible(false);
-                }
-                enemyIndex++;
-            break;
-
-            case ('pesadilla'):
-                if (i < 3) this.enemiesQueue.push(new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex));
-                else 
-                {
-                    let enmy2 = new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex);
-                    this.storedEnemiesQueue.push(enmy2);
-                    enmy2.setVisible(false);
-                }
-                enemyIndex++;
-            break;
-
-            case ('auravisual'):
-                if (i < 3) this.enemiesQueue.push(new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex));
-                else 
-                {
-                    let enmy3 = new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex);
-                    this.storedEnemiesQueue.push(enmy3);
-                    enmy3.setVisible(false);
-                }
-                enemyIndex++;
-            break;
-
-            case('estres'):
-                if (i < 3) this.enemiesQueue.push(new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex));
-                else 
-                {
-                    let enmy4 = new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex);
-                    this.storedEnemiesQueue.push(enmy4);
-                    enmy4.setVisible(false);
-                }
-                enemyIndex++;
-            break;
+            let enmy = null;
+            switch (enemies[rnd]) 
+            {
+                case ('ansiedad'):
+                    enmy = new AnsiedadBattle(this, 'ansiedad', 200, 20, 80, enemyIndex);
+                break;
+            
+                case ('trauma'):
+                    enmy = new TraumaBattle(this, 'trauma', 100, 15, 90, enemyIndex);
+                break;
+            
+                case ('pesadilla'):
+                    enmy = new PesadillaBattle(this, 'pesadilla', 120, 20, 75, enemyIndex);
+                break;
+            
+                case ('auravisual'):
+                    enmy = new AuraVisualBattle(this, 'auravisual', 120, 20, 75, enemyIndex);
+                break;
+            
+                case('estres'):
+                    enmy = new EstresBattle(this, 'estres', 120, 20, 75, enemyIndex);
+                break;
+            }
+            // Si hay menos de 3 lo metemos al de enemigos activos
+            if (i < 3) this.enemiesQueue.push(enmy);
+            // Si no, se mete al de enemigos almacenados
+            else {
+                this.storedEnemiesQueue.push(enmy);
+                enmy.setVisible(false);
+            }
+            enemyIndex++;
+            enemyAmount[rnd]++;
         }
-        // NOTA IMPORTANTE : SE ELIMINA UN ENEMIGO PERO EL CONTADOR DE CREAR ENEMIGOS SIGUE AVANZANDO
-        enemyAmount[rnd]++;
-        if (enemyAmount[rnd] >=2)
+        else
         {
-            enemies.splice(rnd, 1);
-            enemyAmount.splice(rnd, 1);
+            i--;
         }
+        // Random para el proximo enemigo
         rnd = Phaser.Math.Between(0, enemies.length - 1);
     }
     // Posiciones de los enemigos

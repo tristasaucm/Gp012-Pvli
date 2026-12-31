@@ -25,14 +25,10 @@ export default class AuraVisualBattle extends Character
         this.once('animationcomplete', () =>
 		{
             this.play(this.idleAnim);
-            
             if (random < probGolpe)
             {
-                emotionsQueue.forEach(emotion => {
-                    emotion.takeDamage(this.Attack);
-                })
-            }
-            else this.showMiss();
+                emotionsQueue.forEach(emotion => { emotion.takeDamage(this.Attack); });
+            }else this.showMiss();
 
             combatManager.nextCharactersTurn();
 		});
@@ -57,7 +53,7 @@ export default class AuraVisualBattle extends Character
     dieAnim()
     {
         this.play('auravisual_die');
-        this.on('animationcomplete-ansiedad_die', () => 
+        this.on('animationcomplete-auravisual_die', () => 
         {
             
         });

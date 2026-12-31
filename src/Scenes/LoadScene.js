@@ -389,7 +389,7 @@ export default class load extends Phaser.Scene {
     	});
         this.anims.create({
         	key: 'auravisual_die',
-        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 0, end: 10 }),
+        	frames: this.anims.generateFrameNumbers('auravisualDie', { start: 10, end: 0 }),
         	frameRate: 5,
         	repeat: 0,
     	});

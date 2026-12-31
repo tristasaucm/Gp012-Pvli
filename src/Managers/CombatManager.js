@@ -94,39 +94,34 @@ class CombatManager{
 	}
 	cleanDeadCharacters()  // NOTA : CAMBIAR TODO
 	{
-		// Funcion auxiliar para procesar cualquier array de personajes
-		const processQueue = (queue) => {  // NOTA : LET MEJOR QUE CONST?
-			return queue.filter(character => 
-			{
-				if (!character.isAlive()) {
-					// Destruye el sprite / objeto visual en Phaser para que desaparezca
-					if (character.active) { // NOTA : REVISAR ESTA COSA LLAMADA ACTIVE
-						
-						character.once('animationcomplete', () =>
-						{
-							if(character.isEnemy())
-							{
-								this.updateEnemies(character);
-							}
-							else this.updateEmotion(character);
-
-							character.destroy();
-							hud.updateTurnsUI(this.charactersQueue); // NOTA : A LO MEJOR CONVIENE QUITARLO
-						});
-						character.play(character.dieAnim);
-					}
-					return false; // Lo elimina del array
-				}
-				return true; // Lo mantiene en el array si sigue vivo
-			});
-		};
-		
 		// Aplicamos la limpieza a todas las colas
-		this.enemiesQueue = processQueue(this.enemiesQueue);
-		this.emotionsQueue = processQueue(this.emotionsQueue);
-		this.charactersQueue = processQueue(this.charactersQueue);
+		this.enemiesQueue = this.cleanQueue(this.enemiesQueue);
+		this.emotionsQueue = this.cleanQueue(this.emotionsQueue);
+		this.charactersQueue = this.cleanQueue(this.charactersQueue);
 		gameManager.SetEmotionsQueue(this.emotionsQueue, this.storedEmotionsQueue);
 		gameManager.SetEnemiesQueue(this.enemiesQueue);
+	}
+	// Devuelve el mismo array sin los personajes muertos
+	cleanQueue(queue)
+	{
+		let queueAux = [];
+		queue.forEach(element => {
+			if (!element.isAlive()) 
+			{
+				element.once('animationcomplete', () =>
+				{
+					if(element.isEnemy()) this.updateEnemies(element);
+					else this.updateEmotion(element);
+
+					element.destroy();
+					hud.updateTurnsUI(this.charactersQueue); // NOTA : A LO MEJOR CONVIENE QUITARLO
+				});
+				element.play(element.dieAnim);
+			}
+			// Lo mantenemos en el array si sigue vivo
+			else queueAux.push(element);
+		});
+		return queueAux;
 	}
 	// Actualiza el action value de todos los personajes
 	updateaVs()

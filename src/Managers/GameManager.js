@@ -170,15 +170,13 @@ class GameManager
     // Cambia la lista de enemigos del siguiente combate por una que le das por parametro
     SetEmotionsQueue(emotions, storedEmotions)
     {
-        this.emotionsAliveQueue = emotions;
-        storedEmotions.forEach(emotion => {
-            this.emotionsAliveQueue.push(emotion);
-        });
+        this.emotionsAliveQueue = [...emotions, ...storedEmotions];
+
         let emotionFound = [!this.emotionAvailable[0], !this.emotionAvailable[1], !this.emotionAvailable[2], !this.emotionAvailable[3]];
         let auxEmotionsQueue = [];
         
         // Comprobamos y guardamos que emociones estan en el array nuevo
-        emotions.forEach(emocion => {
+        this.emotionsAliveQueue.forEach(emocion => {
             auxEmotionsQueue.push(emocion);
             emotionFound[emocion.codedType] = true;
         });
